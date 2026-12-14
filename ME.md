@@ -1,0 +1,37 @@
+# About Myles: the profile behind the site
+
+Read this before any task. It's how the site should sound and what it should show.
+Grow it: when Myles tells you something new about himself, add it here (in its own commit).
+
+## Basics (OK to show)
+- Myles Barrett, game developer.
+- Graduate of the University of Utah. College and degree are fine to show.
+- Domain: www.mylesbarrett.com (GitHub Pages, repo Lax-Greenbacks.github.io).
+
+## Audience, in priority order
+1. Myles himself: the site is his own corner of the web.
+2. His friends.
+3. Recruiters, last but real: the site has to stay professional and tasteful.
+
+## Interests and personality
+- Super Smash Bros. Melee: competes in tournaments, and tracks his sets since 2015 (e.g. Genesis 3, Genesis X).
+- Speedrunning.
+- Photography (Flickr, Instagram).
+- Making games: Frog Game, a tile RPG, bounce-ball, PuzzleGame, Alchemy Meadow.
+- _TODO: ask Myles for more (hobbies, favorite games, what he's working on now)._
+
+## Look and feel
+- Everything about the redesign is open.
+- **Favorite color is green.** Use natural greens (moss, sage, forest, fern), not neon.
+- Colors must be **easy on the eyes**: soft contrast for backgrounds, readable text (WCAG AA minimum).
+- Professional and tasteful, but with personality. It should feel like *his* site, not a template.
+
+## Privacy rules (hard)
+- Keep personal details to a minimum. No home address, phone, birthday, family, or current employer unless Myles adds it here.
+- OK: name, college, degree, gaming stats (Melee results, speedrun times), his projects, his public socials already on the site.
+- When in doubt, leave it out and ask.
+
+## Open questions for Myles
+- Top 3–5 projects to feature, and anything to retire?
+- Contact: keep the email on the homepage, or switch to a contact link?
+- A site he admires, for reference?

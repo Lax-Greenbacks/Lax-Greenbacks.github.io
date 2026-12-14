@@ -1,0 +1,5 @@
+exclude:
+  - ME.md
+  - BACKLOG.md
+  - CLAUDE.md
+  - "*.psd"
