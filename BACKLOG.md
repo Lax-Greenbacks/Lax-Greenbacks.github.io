@@ -48,7 +48,14 @@ Status: `[ ]` todo · `[~]` branch pushed, waiting on Myles · `[x]` merged
 - Data lives in `data/gaming-stats.json`, one entry per game:
   `{ "platform": "steam|xbox|playstation|switch", "title", "hours", "achievementsEarned", "achievementsTotal", "lastPlayed", "source": "api|manual" }`.
   Switch has no achievements: show "—", never 0%.
-- **Rule from Myles: games with less than 2 hours played don't count.** Leave them out of the list *and* out of every total
+- **Rule from Myles: a game played on several platforms is ONE entry with the hours added together**
+  (e.g. Fortnite on PlayStation + Xbox). Match titles after normalizing them: case, ™/®/©, punctuation, and platform
+  suffixes like "PS4", "PS5", "for Xbox One", "Xbox Series X|S", "(PlayStation 5)". Keep a hand-editable
+  `data/title-aliases.json` for names that still don't match; log unmatched near-duplicates in the report for Myles to confirm.
+  Show which platforms on the row (small platform badges) and a per-platform hours breakdown on hover/expand.
+  Achievements are separate lists per platform, so don't add them up: the row shows the best platform's completion %,
+  and the breakdown shows each platform's own %. Platform totals at the top still count each platform's own hours.
+- **Rule from Myles: games with less than 2 hours played don't count.** Apply it **after** combining platforms (1.5 h on PS + 1 h on Xbox = 2.5 h, counts). Leave them out of the list *and* out of every total
   (hours and completion %). Apply it in one place (when the page loads the data) so every platform follows it.
   Games whose hours are unknown (some Xbox titles) stay in, marked "—", and don't add to the hours total.
 - Top of page: total hours (all platforms) and per-platform totals, overall completion %. Below: one combined list of games,
