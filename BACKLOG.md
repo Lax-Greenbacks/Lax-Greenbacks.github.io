@@ -46,8 +46,8 @@ Status: `[ ]` todo · `[~]` branch pushed, waiting on Myles · `[x]` merged
 - New page `games.html`, linked in the nav: **hours played across Steam, Xbox, PlayStation and Switch, all in one place**,
   plus **achievement / trophy completion %**.
 - Data lives in `data/gaming-stats.json`, one entry per game:
-  `{ "platform": "steam|xbox|playstation|switch", "title", "hours", "achievementsEarned", "achievementsTotal", "lastPlayed", "source": "api|manual" }`.
-  Switch has no achievements: show "—", never 0%.
+  `{ "platform": "steam|xbox|playstation|switch|3ds|wiiu", "title", "hours", "achievementsEarned", "achievementsTotal", "lastPlayed", "source": "api|manual" }`.
+  Nintendo platforms (Switch, 3DS, Wii U) have no achievements: show "—", never 0%.
 - **Rule from Myles: a game played on several platforms is ONE entry with the hours added together**
   (e.g. Fortnite on PlayStation + Xbox). Match titles after normalizing them: case, ™/®/©, punctuation, and platform
   suffixes like "PS4", "PS5", "for Xbox One", "Xbox Series X|S", "(PlayStation 5)". Keep a hand-editable
@@ -86,3 +86,12 @@ Status: `[ ]` todo · `[~]` branch pushed, waiting on Myles · `[x]` merged
 ### 11. [ ] Refresh stats on a schedule
 - `tools/collect-all.js` runs whichever collectors have keys, then regenerates `data/gaming-stats.json`.
 - From then on, A1 runs it at the start of the first run each Monday and ships the updated data file on its own `a1/stats-<date>` branch.
+
+### 12. [ ] Nintendo hours from screenshots (Switch, 3DS, Wii U)
+- Nintendo has no API. Myles's Nintendo Store app shows play history with hours for Switch, 3DS and Wii U.
+- Myles drops screenshots of that play-history screen into `C:\Users\Myles\.a1\nintendo\` (outside the repo;
+  screenshots may show account details, so never copy them into the repo).
+- Read every screenshot (look at the images), and write one row per game into `data/manual-games.json` with the right
+  platform (`switch`, `3ds`, `wiiu`), hours, and `"source": "nintendo-screenshot"`. Only titles and hours: nothing else from the screenshots.
+- List anything unreadable or ambiguous in the report instead of guessing.
+- Re-run whenever new screenshots appear (newer files win for the same game). If the folder is empty, skip and remind Myles.
