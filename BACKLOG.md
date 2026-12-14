@@ -41,3 +41,37 @@ Status: `[ ]` todo · `[~]` branch pushed, waiting on Myles · `[x]` merged
 
 ### 6. [ ] Repo hygiene
 - Add `.gitignore` for `.vs/` and `*.psd`, and stop tracking `.vs/` and `Untitled-2.psd` (`git rm --cached`).
+
+### 7. [ ] Gaming stats page (manual data first)
+- New page `games.html`, linked in the nav: **hours played across Steam, Xbox, PlayStation and Switch, all in one place**,
+  plus **achievement / trophy completion %**.
+- Data lives in `data/gaming-stats.json`, one entry per game:
+  `{ "platform": "steam|xbox|playstation|switch", "title", "hours", "achievementsEarned", "achievementsTotal", "lastPlayed", "source": "api|manual" }`.
+  Switch has no achievements: show "—", never 0%.
+- Top of page: total hours (all platforms) and per-platform totals, overall completion %. Below: one combined list of games,
+  sortable by hours / completion / name, filterable by platform, with a search box (same feel as the Melee search).
+  Completion as a small progress bar. Natural greens, easy on the eyes.
+- Start the JSON with a few clearly fake sample rows (`"source": "sample"`) so the page can be built before any API is hooked up;
+  the collectors below replace them. Add `data/manual-games.json` for Switch (and anything else typed by hand) and merge it in.
+- Add a `.gitignore` entry for `tools/.env` (API keys) now, before any collector exists.
+
+### 8. [ ] Steam collector
+- `tools/collect-steam.js` (Node, no npm packages): reads `STEAM_API_KEY` and `STEAM_ID` from `tools/.env`
+  (Myles fills this in himself; never print, log or commit the values).
+- Steam Web API: `IPlayerService/GetOwnedGames` (include_appinfo, include_played_free_games) for hours,
+  `ISteamUserStats/GetPlayerAchievements` per played game for earned/total. Skip games with 0 minutes; be gentle with rate limits.
+- Writes the Steam rows of `data/gaming-stats.json`, leaving other platforms' rows alone.
+- If `tools/.env` is missing or the profile is private, explain exactly what Myles must do and skip.
+
+### 9. [ ] Xbox collector
+- `tools/collect-xbox.js` using OpenXBL (xbl.io) with `OPENXBL_API_KEY` from `tools/.env`. Title history + achievements per title;
+  minutes played where the API gives them (leave hours null when it doesn't and show "—").
+
+### 10. [ ] PlayStation collector
+- `tools/collect-psn.js` with the `psn-api` npm package (the one allowed dependency, in `tools/package.json`), using `PSN_NPSSO`
+  from `tools/.env`. Played games with play duration, trophy titles with progress %.
+- The NPSSO token is effectively a password: never log, print or commit it.
+
+### 11. [ ] Refresh stats on a schedule
+- `tools/collect-all.js` runs whichever collectors have keys, then regenerates `data/gaming-stats.json`.
+- From then on, A1 runs it at the start of the first run each Monday and ships the updated data file on its own `a1/stats-<date>` branch.
