@@ -102,6 +102,50 @@
             background-color: #1e3d22; /* Dark green for table headers */
             color: white;
         }
+
+        /* Search */
+        .search {
+            max-width: 480px;
+            margin: 24px auto 8px;
+            padding: 0 16px;
+            text-align: center;
+        }
+
+        .search label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .search input {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 10px 14px;
+            font: inherit;
+            font-size: 18px;
+            color: #1e3d22;
+            background: #fff;
+            border: 2px solid #6b8f5e; /* sage */
+            border-radius: 8px;
+        }
+
+        .search input:focus {
+            outline: 3px solid #a7c49a;
+            outline-offset: 1px;
+            border-color: #2e5e2a;
+        }
+
+        .search-count,
+        .search-empty {
+            font-size: 16px;
+            margin: 10px 0;
+        }
+
+        .search-empty {
+            font-size: 18px;
+            font-style: italic;
+            margin: 32px 16px;
+        }
     </style>
     <link rel="icon" type="image/png" href="redhead.png" />
     <title>Myles D. Barrett</title>
@@ -121,18 +165,26 @@
     <img src="meleelogo.png" alt="SSBM" style="width:450px" class="circular--square">
 </center>
 
+<section class="search" aria-label="Search results">
+    <label for="melee-search">Search by character, player, or event</label>
+    <input type="search" id="melee-search" placeholder="e.g. Falco, Genesis, Mono" autocomplete="off">
+    <p id="melee-count" class="search-count" aria-live="polite"></p>
+</section>
+
 <table id="melee">
-<center>
+<thead>
   <tr>
-    <th>Player</th>
-    <th>Character</th>
-    <th>Tournament</th>
-    <th>Date</th>
-<th>Set Count</th>
+    <th scope="col">Player</th>
+    <th scope="col">Character</th>
+    <th scope="col">Tournament</th>
+    <th scope="col">Date</th>
+    <th scope="col">Set Count</th>
   </tr>
+</thead>
+<tbody>
   <tr>
     <td>Elcancell</td>
-    <td>Shiek</td>
+    <td>Sheik</td>
     <td>I'm Not Yelling!</td>
     <td>4/11/15</td>
  <td>2-0</td>
@@ -160,7 +212,7 @@
   </tr>
  <tr>
     <td>Puddly</td>
-    <td>Shiek</td>
+    <td>Sheik</td>
     <td>I'm Not Yelling!</td>
     <td>4/11/15</td>
 <td>0-2</td>
@@ -293,14 +345,14 @@
   </tr>
 <tr>
     <td>MP3</td>
-    <td>Shiek/Ganon</td>
+    <td>Sheik/Ganon</td>
     <td>Paragon LA</td>
     <td>9/5/15</td>
 <td>0-2</td>
   </tr>
 <tr>
     <td>Darkneo754</td>
-    <td>Peach/Shiek</td>
+    <td>Peach/Sheik</td>
     <td>Genesis 3</td>
     <td>1/15/16</td>
 <td>0-2</td>
@@ -363,7 +415,7 @@
   </tr>
 <tr>
     <td>KNob</td>
-    <td>Falco/Shiek</td>
+    <td>Falco/Sheik</td>
     <td>Down by the Bay #1</td>
     <td>3/16/16</td>
 <td>0-3</td>
@@ -377,7 +429,7 @@
   </tr>
 <tr>
     <td>chetter</td>
-    <td>Fox/Shiek</td>
+    <td>Fox/Sheik</td>
     <td>BAM 22</td>
     <td>4/9/16</td>
 <td>1-2</td>
@@ -706,7 +758,7 @@
   </tr>
 <tr>
     <td>Reno</td>
-    <td>Shiek</td>
+    <td>Sheik</td>
     <td>Genesis: Red</td>
     <td>7/9/17</td>
 <td>0-2</td>
@@ -783,7 +835,7 @@
   </tr>
 <tr>
     <td>Spark</td>
-    <td>Shiek</td>
+    <td>Sheik</td>
     <td>Norcal Validated 4</td>
     <td>9/23/17</td>
 <td>0-2</td>
@@ -853,7 +905,7 @@
   </tr>
 <tr>
     <td>hunter</td>
-    <td>Shiek</td>
+    <td>Sheik</td>
     <td>BAM 41</td>
     <td>1/13/18</td>
 <td>0-2</td>
@@ -1069,6 +1121,51 @@
 <td>0-2</td>
   </tr>
 
+</tbody>
 </table>
+<p id="melee-empty" class="search-empty" hidden>No sets match that search.</p>
+
+<script>
+(function () {
+    var input = document.getElementById('melee-search');
+    var count = document.getElementById('melee-count');
+    var empty = document.getElementById('melee-empty');
+    var table = document.getElementById('melee');
+    var rows = Array.prototype.slice.call(table.tBodies[0].rows);
+
+    // A set counts as a win if Myles's game count is higher, or it is marked "Win".
+    function isWin(score) {
+        var m = /^(\d+)-(\d+)$/.exec(score.trim());
+        if (m) return Number(m[1]) > Number(m[2]);
+        return /^win$/i.test(score.trim());
+    }
+
+    rows.forEach(function (row) {
+        var c = row.cells;
+        row.dataset.search = [c[0].textContent, c[1].textContent, c[2].textContent].join(' ').toLowerCase();
+        row.dataset.win = isWin(c[4].textContent) ? '1' : '0';
+    });
+
+    function update() {
+        var q = input.value.trim().toLowerCase();
+        var shown = 0, wins = 0;
+        rows.forEach(function (row) {
+            var match = !q || row.dataset.search.indexOf(q) !== -1;
+            row.hidden = !match;
+            if (match) {
+                shown++;
+                if (row.dataset.win === '1') wins++;
+            }
+        });
+        count.textContent = (q ? 'Showing ' + shown + ' of ' + rows.length + ' sets' : rows.length + ' sets') +
+            (shown ? ' \u00b7 record ' + wins + '-' + (shown - wins) : '');
+        empty.hidden = shown !== 0;
+        table.hidden = shown === 0;
+    }
+
+    input.addEventListener('input', update);
+    update();
+})();
+</script>
 </body>
 </html>

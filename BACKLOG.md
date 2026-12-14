@@ -7,7 +7,8 @@ Status: `[ ]` todo · `[~]` branch pushed, waiting on Myles · `[x]` merged
 
 ## Tasks
 
-### 1. [ ] Melee page: search
+### 1. [~] Melee page: search
+- _A1: search box filters by player/character/event as you type, with match count, W-L record of shown rows, empty state; "Shiek" -> "Sheik"._
 - Page: `melee.html`
 - One search box that filters the results table by **character, player, or event name**, showing all matching rows.
 - Case-insensitive, updates as you type, shows a match count, and an empty-state message.
