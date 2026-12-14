@@ -54,6 +54,13 @@ def main():
         cell.resize(OUT_SIZE, Image.LANCZOS).save(OUT_DIR / f"{name}.png", optimize=True)
         print(f"{name}: {cell.size} -> {OUT_SIZE}")
 
+    # The "?" random-select tile from the small icons at the top of the sheet,
+    # used for sets where Myles didn't record his opponent's character.
+    RANDOM_BOX = (391, 171, 454, 227)
+    tile = im.crop(RANDOM_BOX)
+    tile.resize((tile.width * 2, tile.height * 2), Image.LANCZOS).save(OUT_DIR / "random.png", optimize=True)
+    print(f"random: {tile.size}")
+
 
 if __name__ == "__main__":
     main()

@@ -189,6 +189,11 @@
             flex: none;
         }
 
+        .portrait-random {
+            object-fit: contain;
+            background: #8f8f8f;
+        }
+
         .portrait-blank {
             background: #f4f7f0;
             border-style: dashed;
@@ -385,8 +390,21 @@
                 charCell.appendChild(characterChip(name));
             });
         } else {
-            charCell.textContent = 'Not recorded';
-            charCell.className = 'muted';
+            // No character recorded: show the "?" random-select icon.
+            var chip = document.createElement('span');
+            chip.className = 'char muted';
+            var img = document.createElement('img');
+            img.src = 'img/melee/random.png';
+            img.alt = '';
+            img.width = 30;
+            img.height = 41;
+            img.loading = 'lazy';
+            img.className = 'portrait portrait-random';
+            chip.appendChild(img);
+            var label = document.createElement('span');
+            label.textContent = 'Not recorded';
+            chip.appendChild(label);
+            charCell.appendChild(chip);
         }
 
         cell(row, 'Tournament').textContent = set.event;
