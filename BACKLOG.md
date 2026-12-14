@@ -17,13 +17,13 @@ Status: `[ ]` todo · `[~]` branch pushed, waiting on Myles · `[x]` merged
 
 ### 2. [~] Melee page: clean up
 - _A1: sets now live in `js/melee-data.js` (ISO dates, W/L result + game score or null) and the table is built from it; dates shown as "Apr 11, 2015", Result column shows a Win/Loss badge plus score (or "—" when only the result was recorded), unknown characters show "Not recorded"; on phones each set is a card and the nav wraps._
-- _Task 3: skipped this run, `img/melee/_source/css-portraits.png` is not in the repo yet._
 - Move the results into a data array (JS or JSON) so the table is generated, not 1,000 lines of hand-written HTML.
   Keep the search from task 1 working on the generated table.
 - Normalize the dates and set counts ("Loss" rows stay honest, just show them consistently).
 - Responsive on phones.
 
-### 3. [ ] Melee page: character portraits
+### 3. [~] Melee page: character portraits
+- _A1: `tools/crop_melee_portraits.py` crops the default portrait of all 25 characters to `img/melee/<character>.png` (68x94); table shows them (both for split entries) with alt text, plus a credit line. Sheik has no portrait on the sheet (she shares Zelda's slot), so she gets a blank placeholder. Also added the missing viewport meta so the phone layout from task 2 actually applies on phones._
 - Page: `melee.html`
 - Use the **character select screen portraits** from Myles's sprite sheet (Melee CSS portraits, ripped by Random
   Talking Bush, from The Spriters Resource). Source sheet: `img/melee/_source/css-portraits.png`.

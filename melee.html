@@ -1,6 +1,8 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <style>
         /* General styling */
         body {
@@ -167,6 +169,43 @@
             color: #4a3f30;
         }
 
+        /* Character portraits */
+        .char {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin: 2px 14px 2px 0;
+            vertical-align: middle;
+        }
+
+        .portrait {
+            display: inline-block;
+            width: 30px;
+            height: 41px;
+            border: 1px solid #a7c49a;
+            border-radius: 4px;
+            background: #fff;
+            object-fit: cover;
+            flex: none;
+        }
+
+        .portrait-blank {
+            background: #f4f7f0;
+            border-style: dashed;
+        }
+
+        .credit {
+            font-size: 13px;
+            color: #4f6447;
+            max-width: 720px;
+            margin: 32px auto 24px;
+            padding: 0 16px;
+        }
+
+        .credit a {
+            color: #2e5e2a;
+        }
+
         .muted {
             color: #5f6f58;
             font-style: italic;
@@ -215,7 +254,9 @@
                 border: 0;
                 padding: 4px 0;
                 display: flex;
-                gap: 12px;
+                flex-wrap: wrap;
+                align-items: center;
+                gap: 4px 12px;
             }
 
             #melee td::before {
@@ -265,6 +306,9 @@
 </table>
 <p id="melee-empty" class="search-empty" hidden>No sets match that search.</p>
 
+<p class="credit">Character portraits: Super Smash Bros. Melee character select portraits, ripped by Random Talking Bush,
+    from <a href="https://www.spriters-resource.com/">The Spriters Resource</a>. Super Smash Bros. Melee &copy; Nintendo / HAL Laboratory.</p>
+
 <script src="js/melee-data.js"></script>
 <script>
 (function () {
@@ -288,6 +332,46 @@
         return td;
     }
 
+    // Portrait file for each character name used in the data (img/melee/<slug>.png).
+    // Sheik has no portrait of her own on the sheet, so she gets a blank placeholder.
+    var PORTRAITS = {
+        'Dr. Mario': 'dr-mario', 'Mario': 'mario', 'Luigi': 'luigi', 'Bowser': 'bowser',
+        'Peach': 'peach', 'Yoshi': 'yoshi', 'Donkey Kong': 'donkey-kong', 'DK': 'donkey-kong',
+        'Falcon': 'captain-falcon', 'Captain Falcon': 'captain-falcon',
+        'Ganon': 'ganondorf', 'Ganondorf': 'ganondorf', 'Falco': 'falco', 'Fox': 'fox',
+        'Ness': 'ness', 'Ice Climbers': 'ice-climbers', 'Kirby': 'kirby', 'Samus': 'samus',
+        'Zelda': 'zelda', 'Link': 'link', 'Young Link': 'young-link', 'Pichu': 'pichu',
+        'Pikachu': 'pikachu', 'Jigglypuff': 'jigglypuff', 'Mewtwo': 'mewtwo',
+        'Mr. Game & Watch': 'mr-game-and-watch', 'Marth': 'marth', 'Roy': 'roy'
+    };
+
+    function characterChip(name) {
+        var chip = document.createElement('span');
+        chip.className = 'char';
+        var slug = PORTRAITS[name];
+        if (slug) {
+            var img = document.createElement('img');
+            img.src = 'img/melee/' + slug + '.png';
+            img.alt = name;
+            img.width = 30;
+            img.height = 41;
+            img.loading = 'lazy';
+            img.className = 'portrait';
+            chip.appendChild(img);
+        } else {
+            var blank = document.createElement('span');
+            blank.className = 'portrait portrait-blank';
+            blank.setAttribute('aria-hidden', 'true');
+            chip.appendChild(blank);
+        }
+        var label = document.createElement('span');
+        label.textContent = name;
+        // Hide the visible name from screen readers when the portrait's alt already says it.
+        if (slug) label.setAttribute('aria-hidden', 'true');
+        chip.appendChild(label);
+        return chip;
+    }
+
     // Build the table from the data file.
     var rows = sets.map(function (set) {
         var row = tbody.insertRow();
@@ -297,7 +381,9 @@
 
         var charCell = cell(row, 'Character');
         if (characters) {
-            charCell.textContent = characters;
+            set.characters.forEach(function (name) {
+                charCell.appendChild(characterChip(name));
+            });
         } else {
             charCell.textContent = 'Not recorded';
             charCell.className = 'muted';
