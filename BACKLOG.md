@@ -48,6 +48,9 @@ Status: `[ ]` todo · `[~]` branch pushed, waiting on Myles · `[x]` merged
 - Data lives in `data/gaming-stats.json`, one entry per game:
   `{ "platform": "steam|xbox|playstation|switch", "title", "hours", "achievementsEarned", "achievementsTotal", "lastPlayed", "source": "api|manual" }`.
   Switch has no achievements: show "—", never 0%.
+- **Rule from Myles: games with less than 2 hours played don't count.** Leave them out of the list *and* out of every total
+  (hours and completion %). Apply it in one place (when the page loads the data) so every platform follows it.
+  Games whose hours are unknown (some Xbox titles) stay in, marked "—", and don't add to the hours total.
 - Top of page: total hours (all platforms) and per-platform totals, overall completion %. Below: one combined list of games,
   sortable by hours / completion / name, filterable by platform, with a search box (same feel as the Melee search).
   Completion as a small progress bar. Natural greens, easy on the eyes.
