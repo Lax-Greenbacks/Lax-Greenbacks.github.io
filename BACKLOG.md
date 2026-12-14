@@ -53,23 +53,24 @@ Status: `[ ]` todo · `[~]` branch pushed, waiting on Myles · `[x]` merged
   Completion as a small progress bar. Natural greens, easy on the eyes.
 - Start the JSON with a few clearly fake sample rows (`"source": "sample"`) so the page can be built before any API is hooked up;
   the collectors below replace them. Add `data/manual-games.json` for Switch (and anything else typed by hand) and merge it in.
-- Add a `.gitignore` entry for `tools/.env` (API keys) now, before any collector exists.
+- Keys live in `C:\Users\Myles\.a1\keys.env`, outside the repo; never copy them into it.
 
 ### 8. [ ] Steam collector
-- `tools/collect-steam.js` (Node, no npm packages): reads `STEAM_API_KEY` and `STEAM_ID` from `tools/.env`
+- Steam profile is public; SteamID is already in the keys file. Logged-out visitors can't see the games page any more, so use the API key.
+- `tools/collect-steam.js` (Node, no npm packages): reads `STEAM_API_KEY` and `STEAM_ID` from `C:\Users\Myles\.a1\keys.env` (outside the repo)
   (Myles fills this in himself; never print, log or commit the values).
 - Steam Web API: `IPlayerService/GetOwnedGames` (include_appinfo, include_played_free_games) for hours,
   `ISteamUserStats/GetPlayerAchievements` per played game for earned/total. Skip games with 0 minutes; be gentle with rate limits.
 - Writes the Steam rows of `data/gaming-stats.json`, leaving other platforms' rows alone.
-- If `tools/.env` is missing or the profile is private, explain exactly what Myles must do and skip.
+- If `C:\Users\Myles\.a1\keys.env` (outside the repo) is missing or the profile is private, explain exactly what Myles must do and skip.
 
 ### 9. [ ] Xbox collector
-- `tools/collect-xbox.js` using OpenXBL (xbl.io) with `OPENXBL_API_KEY` from `tools/.env`. Title history + achievements per title;
+- `tools/collect-xbox.js` using OpenXBL (xbl.io) with `OPENXBL_API_KEY` from `C:\Users\Myles\.a1\keys.env` (outside the repo). Title history + achievements per title;
   minutes played where the API gives them (leave hours null when it doesn't and show "—").
 
 ### 10. [ ] PlayStation collector
 - `tools/collect-psn.js` with the `psn-api` npm package (the one allowed dependency, in `tools/package.json`), using `PSN_NPSSO`
-  from `tools/.env`. Played games with play duration, trophy titles with progress %.
+  from `C:\Users\Myles\.a1\keys.env` (outside the repo). Played games with play duration, trophy titles with progress %.
 - The NPSSO token is effectively a password: never log, print or commit it.
 
 ### 11. [ ] Refresh stats on a schedule
