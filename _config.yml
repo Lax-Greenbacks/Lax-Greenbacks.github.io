@@ -3,3 +3,5 @@ exclude:
   - BACKLOG.md
   - CLAUDE.md
   - "*.psd"
+  - img/melee/_source
+  - tools

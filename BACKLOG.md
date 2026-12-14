@@ -7,22 +7,28 @@ Status: `[ ]` todo · `[~]` branch pushed, waiting on Myles · `[x]` merged
 
 ## Tasks
 
-### 1. [ ] Melee page: character images
-- Page: `melee.html`
-- Show a character stock icon next to every character in the results table (including split entries like "Peach/Shiek").
-- Fix the spelling: "Shiek" → "Sheik".
-- Store icons locally in `img/melee/` (small PNGs, consistent size). Note where they came from in the commit message.
-
-### 2. [ ] Melee page: search
+### 1. [ ] Melee page: search
 - Page: `melee.html`
 - One search box that filters the results table by **character, player, or event name**, showing all matching rows.
 - Case-insensitive, updates as you type, shows a match count, and an empty-state message.
-- Plain JavaScript, no libraries. Bonus: summary of the filtered rows (record W–L).
+- Plain JavaScript, no libraries. Bonus: summary of the filtered rows (record W-L).
+- Fix the spelling while you're in there: "Shiek" -> "Sheik".
 
-### 3. [ ] Melee page: clean up
+### 2. [ ] Melee page: clean up
 - Move the results into a data array (JS or JSON) so the table is generated, not 1,000 lines of hand-written HTML.
+  Keep the search from task 1 working on the generated table.
 - Normalize the dates and set counts ("Loss" rows stay honest, just show them consistently).
 - Responsive on phones.
+
+### 3. [ ] Melee page: character portraits
+- Page: `melee.html`
+- Use the **character select screen portraits** from Myles's sprite sheet (Melee CSS portraits, ripped by Random
+  Talking Bush, from The Spriters Resource). Source sheet: `img/melee/_source/css-portraits.png`.
+  **If that file is missing, skip this task** and say in the report that Myles needs to add it.
+- Crop each character's first (default) portrait from the sheet into `img/melee/<character>.png`, all the same size,
+  e.g. with a short Python/Pillow script kept in `tools/`. Check every crop by eye; no clipped or neighbouring portraits.
+- Show the portrait next to every character in the table, with both portraits for split entries like "Peach/Sheik",
+  and `alt` text with the character name. Small credit line at the bottom of the page for the sprite sheet.
 
 ### 4. [ ] Site-wide design system
 - One shared `css/site.css`: natural greens, easy on the eyes, good typography; remove the copied `<style>` blocks.
