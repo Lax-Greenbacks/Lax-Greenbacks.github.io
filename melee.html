@@ -146,6 +146,85 @@
             font-style: italic;
             margin: 32px 16px;
         }
+        /* Result badges */
+        .badge {
+            display: inline-block;
+            min-width: 3.2em;
+            padding: 2px 8px;
+            border-radius: 999px;
+            font-size: 14px;
+            font-weight: 600;
+            text-align: center;
+        }
+
+        .badge-win {
+            background: #d6e8cc; /* soft fern */
+            color: #1e3d22;
+        }
+
+        .badge-loss {
+            background: #ece6dc; /* warm stone */
+            color: #4a3f30;
+        }
+
+        .muted {
+            color: #5f6f58;
+            font-style: italic;
+        }
+
+        .result {
+            white-space: nowrap;
+        }
+
+        /* Table scrolls sideways only if it must; on phones each set becomes a card */
+        @media (max-width: 640px) {
+            h1 { font-size: 28px; margin: 24px 0; }
+
+            ul { flex-wrap: wrap; }
+
+            li a { padding: 10px 12px; }
+
+            #melee { margin: 8px 0; }
+
+            #melee thead {
+                position: absolute;
+                width: 1px;
+                height: 1px;
+                overflow: hidden;
+                clip: rect(0 0 0 0);
+            }
+
+            #melee, #melee tbody, #melee tr, #melee td {
+                display: block;
+                width: auto;
+            }
+
+            #melee tr {
+                margin: 0 12px 12px;
+                padding: 8px 12px;
+                background: #fff;
+                border: 1px solid #c9d8bf;
+                border-radius: 8px;
+            }
+
+            #melee[hidden], #melee tr[hidden] { display: none; }
+
+            #melee tr:nth-child(even) { background-color: #fff; }
+
+            #melee td {
+                border: 0;
+                padding: 4px 0;
+                display: flex;
+                gap: 12px;
+            }
+
+            #melee td::before {
+                content: attr(data-label);
+                flex: 0 0 6.5em;
+                font-weight: 600;
+                color: #1e3d22;
+            }
+        }
     </style>
     <link rel="icon" type="image/png" href="redhead.png" />
     <title>Myles D. Barrett</title>
@@ -162,7 +241,7 @@
 </ul>
 
 <center>
-    <img src="meleelogo.png" alt="SSBM" style="width:450px" class="circular--square">
+    <img src="meleelogo.png" alt="SSBM" style="width:450px; max-width:80%; height:auto" class="circular--square">
 </center>
 
 <section class="search" aria-label="Search results">
@@ -178,972 +257,71 @@
     <th scope="col">Character</th>
     <th scope="col">Tournament</th>
     <th scope="col">Date</th>
-    <th scope="col">Set Count</th>
+    <th scope="col">Result</th>
   </tr>
 </thead>
 <tbody>
-  <tr>
-    <td>Elcancell</td>
-    <td>Sheik</td>
-    <td>I'm Not Yelling!</td>
-    <td>4/11/15</td>
- <td>2-0</td>
-  </tr>
-  <tr>
-    <td>Organic_BeaN</td>
-    <td>Falcon</td>
-    <td>I'm Not Yelling!</td>
-    <td>4/11/15</td>
- <td>2-0</td>
-  </tr>
- <tr>
-    <td>Alan</td>
-    <td>Marth</td>
-    <td>I'm Not Yelling!</td>
-    <td>4/11/15</td>
-<td>0-2</td>
-  </tr>
- <tr>
-    <td>DRGN</td>
-    <td>Samus</td>
-    <td>I'm Not Yelling!</td>
-    <td>4/11/15</td>
-<td>0-2</td>
-  </tr>
- <tr>
-    <td>Puddly</td>
-    <td>Sheik</td>
-    <td>I'm Not Yelling!</td>
-    <td>4/11/15</td>
-<td>0-2</td>
-  </tr>
- <tr>
-    <td>Jace08</td>
-    <td>Falcon</td>
-    <td>I'm Not Yelling!</td>
-    <td>4/11/15</td>
-<td>0-2</td>
-  </tr>
- <tr>
-    <td>melvenorc12</td>
-    <td>Fox</td>
-    <td>I'm Not Yelling!</td>
-    <td>4/11/15</td>
-<td>2-1</td>
-  </tr>
- <tr>
-    <td>balloon</td>
-    <td>Samus</td>
-    <td>I'm Not Yelling!</td>
-    <td>4/11/15</td>
-<td>0-2</td>
-  </tr>
- <tr>
-    <td>Syllidian</td>
-    <td>Jigglypuff</td>
-    <td>I'm Not Yelling!</td>
-    <td>4/11/15</td>
-<td>0-2</td>
-  </tr>
-<tr>
-    <td>True Blue</td>
-    <td>N/A</td>
-    <td>Get Schooled</td>
-    <td>5/16/15</td>
-<td>Win</td>
-  </tr>
-<tr>
-    <td>Jim</td>
-    <td>N/A</td>
-    <td>Get Schooled</td>
-    <td>5/16/15</td>
-<td>Win</td>
-  </tr>
-<tr>
-    <td>Teo</td>
-    <td>Fox</td>
-    <td>Get Schooled</td>
-    <td>5/16/15</td>
-<td>Loss</td>
-  </tr>
-<tr>
-    <td>True Blue</td>
-    <td>N/A</td>
-    <td>Get Schooled</td>
-    <td>5/16/15</td>
-<td>Win</td>
-  </tr>
-<tr>
-    <td>Levi</td>
-    <td>N/A</td>
-    <td>Get Schooled</td>
-    <td>5/16/15</td>
-<td>Win</td>
-  </tr>
-<tr>
-    <td>DrDankMD</td>
-    <td>Dr. Mario</td>
-    <td>Get Schooled</td>
-    <td>5/16/15</td>
-<td>Win</td>
-  </tr>
-<tr>
-    <td>Teo</td>
-    <td>Fox</td>
-    <td>Get Schooled</td>
-    <td>5/16/15</td>
-<td>Loss</td>
-  </tr>
-<tr>
-    <td>Deathstorm</td>
-    <td>Falco</td>
-    <td>BAM 13</td>
-    <td>6/13/15</td>
-<td>0-2</td>
-  </tr>
-<tr>
-    <td>Erik H</td>
-    <td>Marth</td>
-    <td>BAM 13</td>
-    <td>6/13/15</td>
-<td>0-2</td>
-  </tr>
-<tr>
-    <td>J.P</td>
-    <td>Falcon</td>
-    <td>BAM 16</td>
-    <td>8/22/15</td>
-<td>0-2</td>
-  </tr>
-<tr>
-    <td>Shnarples</td>
-    <td>Marth</td>
-    <td>BAM 16</td>
-    <td>8/22/15</td>
-<td>2-1</td>
-  </tr>
-<tr>
-    <td>Boback</td>
-    <td>Ice Climbers/Falco</td>
-    <td>BAM 16</td>
-    <td>8/22/15</td>
-<td>0-2</td>
-  </tr>
-<tr>
-    <td>Wrench</td>
-    <td>Falco</td>
-    <td>Paragon LA</td>
-    <td>9/5/15</td>
-<td>2-1</td>
-  </tr>
-<tr>
-    <td>FATA</td>
-    <td>Marth</td>
-    <td>Paragon LA</td>
-    <td>9/5/15</td>
-<td>0-2</td>
-  </tr>
-<tr>
-    <td>MP3</td>
-    <td>Sheik/Ganon</td>
-    <td>Paragon LA</td>
-    <td>9/5/15</td>
-<td>0-2</td>
-  </tr>
-<tr>
-    <td>Darkneo754</td>
-    <td>Peach/Sheik</td>
-    <td>Genesis 3</td>
-    <td>1/15/16</td>
-<td>0-2</td>
-  </tr>
-<tr>
-    <td>DEP</td>
-    <td>Fox</td>
-    <td>Genesis 3</td>
-    <td>1/15/16</td>
-<td>1-2</td>
-  </tr>
-<tr>
-    <td>MADgood</td>
-    <td>Falco</td>
-    <td>Genesis 3</td>
-    <td>1/15/16</td>
-<td>2-0</td>
-  </tr>
-<tr>
-    <td>Bryan</td>
-    <td>Marth</td>
-    <td>Norcal Arcadian #3</td>
-    <td>3/5/16</td>
-<td>Loss</td>
-  </tr>
-<tr>
-    <td>soju</td>
-    <td>Pikachu</td>
-    <td>Norcal Arcadian #3</td>
-    <td>3/5/16</td>
-<td>Loss</td>
-  </tr>
-<tr>
-    <td>asianson</td>
-    <td>Jigglypuff</td>
-    <td>Norcal Arcadian #3</td>
-    <td>3/5/16</td>
-<td>Win</td>
-  </tr>
-<tr>
-    <td>1738</td>
-    <td>N/A</td>
-    <td>Down by the Bay #1</td>
-    <td>3/16/16</td>
-<td>2-0</td>
-  </tr>
-<tr>
-    <td>Teo</td>
-    <td>Fox</td>
-    <td>Down by the Bay #1</td>
-    <td>3/16/16</td>
-<td>2-1</td>
-  </tr>
-<tr>
-    <td>KNob</td>
-    <td>N/A</td>
-    <td>Down by the Bay #1</td>
-    <td>3/16/16</td>
-<td>0-3</td>
-  </tr>
-<tr>
-    <td>KNob</td>
-    <td>Falco/Sheik</td>
-    <td>Down by the Bay #1</td>
-    <td>3/16/16</td>
-<td>0-3</td>
-  </tr>
-<tr>
-    <td>Teo</td>
-    <td>N/A</td>
-    <td>Down by the Bay #1</td>
-    <td>3/16/16</td>
-<td>3-1</td>
-  </tr>
-<tr>
-    <td>chetter</td>
-    <td>Fox/Sheik</td>
-    <td>BAM 22</td>
-    <td>4/9/16</td>
-<td>1-2</td>
-  </tr>
-<tr>
-    <td>343</td>
-    <td>Samus</td>
-    <td>BAM 22</td>
-    <td>4/9/16</td>
-<td>0-2</td>
-  </tr>
-<tr>
-    <td>True Dong</td>
-    <td>N/A</td>
-    <td>BAM 25</td>
-    <td>6/25/16</td>
-<td>0-2</td>
-  </tr>
-<tr>
-    <td>Bouyer</td>
-    <td>N/A</td>
-    <td>BAM 25</td>
-    <td>6/25/16</td>
-<td>2-0</td>
-  </tr>
-<tr>
-    <td>NMW</td>
-    <td>Falcon</td>
-    <td>BAM 25</td>
-    <td>6/25/16</td>
-<td>0-2</td>
-  </tr>
-<tr>
-    <td>EnanoGee</td>
-    <td>Falco</td>
-    <td>BAM 25</td>
-    <td>6/25/16</td>
-<td>2-1</td>
-  </tr>
-<tr>
-    <td>+Ultra</td>
-    <td>N/A</td>
-    <td>BAM 26</td>
-    <td>7/9/16</td>
-<td>Loss</td>
-  </tr>
-<tr>
-    <td>blargh257</td>
-    <td>Fox</td>
-    <td>BAM 26</td>
-    <td>7/9/16</td>
-<td>Loss</td>
-  </tr>
-<tr>
-    <td>SwankyDoodle</td>
-    <td>N/A</td>
-    <td>Four Stock Friday #20</td>
-    <td>8/15/16</td>
-<td>2-1</td>
-  </tr>
-<tr>
-    <td>CJ</td>
-    <td>N/A</td>
-    <td>Four Stock Friday #20</td>
-    <td>8/15/16</td>
-<td>0-2</td>
-  </tr>
-<tr>
-    <td>Nav</td>
-    <td>N/A</td>
-    <td>Four Stock Friday #20</td>
-    <td>8/15/16</td>
-<td>1-2</td>
-  </tr>
-<tr>
-    <td>Ryan Mercado</td>
-    <td>N/A</td>
-    <td>SSS: Blood For Blood</td>
-    <td>10/15/16</td>
-<td>0-2</td>
-  </tr>
-<tr>
-    <td>Clorox</td>
-    <td>N/A</td>
-    <td>SSS: Blood For Blood</td>
-    <td>10/15/16</td>
-<td>2-0</td>
-  </tr>
-<tr>
-    <td>MattDotZeb</td>
-    <td>Falco</td>
-    <td>SSS: Blood For Blood</td>
-    <td>10/15/16</td>
-<td>0-2</td>
-  </tr>
-<tr>
-    <td>Fzzr</td>
-    <td>N/A</td>
-    <td>SSS: Blood For Blood</td>
-    <td>10/15/16</td>
-<td>2-0</td>
-  </tr>
-<tr>
-    <td>Haris</td>
-    <td>N/A</td>
-    <td>Down by the Bay #2</td>
-    <td>11/21/16</td>
-<td>Win</td>
-  </tr>
-<tr>
-    <td>Teo</td>
-    <td>N/A</td>
-    <td>Down by the Bay #2</td>
-    <td>11/21/16</td>
-<td>Win</td>
-  </tr>
-<tr>
-    <td>LostLuggage256</td>
-    <td>Falcon</td>
-    <td>Down by the Bay #2</td>
-    <td>11/21/16</td>
-<td>Loss</td>
-  </tr>
-<tr>
-    <td>Teo</td>
-    <td>N/A</td>
-    <td>Down by the Bay #2</td>
-    <td>11/21/16</td>
-<td>Loss</td>
-  </tr>
-<tr>
-    <td>chetter</td>
-    <td>N/A</td>
-    <td>BAM 31</td>
-    <td>1/14/17</td>
-<td>0-2</td>
-  </tr>
-<tr>
-    <td>Pat</td>
-    <td>N/A</td>
-    <td>BAM 31</td>
-    <td>1/14/17</td>
-<td>2-0</td>
-  </tr>
-<tr>
-    <td>NB2</td>
-    <td>N/A</td>
-    <td>BAM 31</td>
-    <td>1/14/17</td>
-<td>0-2</td>
-  </tr>
-<tr>
-    <td>Stunner</td>
-    <td>N/A</td>
-    <td>Genesis 4</td>
-    <td>1/20/17</td>
-<td>Loss</td>
-  </tr>
-<tr>
-    <td>pogO</td>
-    <td>N/A</td>
-    <td>Genesis 4</td>
-    <td>1/20/17</td>
-<td>Loss</td>
-  </tr>
-<tr>
-    <td>LMNTS</td>
-    <td>Falcon</td>
-    <td>Genesis 4</td>
-    <td>1/20/17</td>
-<td>Win</td>
-  </tr>
-<tr>
-    <td>JAMEPS</td>
-    <td>N/A</td>
-    <td>The Gator Games #3</td>
-    <td>2/18/17</td>
-<td>0-2</td>
-  </tr>
-<tr>
-    <td>Bi</td>
-    <td>N/A</td>
-    <td>The Gator Games #3</td>
-    <td>2/18/17</td>
-<td>2-0</td>
-  </tr>
-<tr>
-    <td>ycz6</td>
-    <td>Samus</td>
-    <td>The Gator Games #3</td>
-    <td>2/18/17</td>
-<td>0-2</td>
-  </tr>
-<tr>
-    <td>SooYoung</td>
-    <td>N/A</td>
-    <td>Norcal Arcadian #4</td>
-    <td>3/18/17</td>
-<td>0-2</td>
-  </tr>
-<tr>
-    <td>JizzProfessor69</td>
-    <td>N/A</td>
-    <td>Norcal Arcadian #4</td>
-    <td>3/18/17</td>
-<td>0-2</td>
-  </tr>
-<tr>
-    <td>Preston</td>
-    <td>N/A</td>
-    <td>Down by the Bay #3</td>
-    <td>4/20/17</td>
-<td>2-0</td>
-  </tr>
-<tr>
-    <td>Teo</td>
-    <td>Marth</td>
-    <td>Down by the Bay #3</td>
-    <td>4/20/17</td>
-<td>1-2</td>
-  </tr>
-<tr>
-    <td>adrian</td>
-    <td>Jigglypuff/Peach</td>
-    <td>Down by the Bay #3</td>
-    <td>4/20/17</td>
-<td>2-1</td>
-  </tr>
-<tr>
-    <td>KNob</td>
-    <td>Falcon/Marth</td>
-    <td>Down by the Bay #3</td>
-    <td>4/20/17</td>
-<td>1-2</td>
-  </tr>
-<tr>
-    <td>nipunn</td>
-    <td>N/A</td>
-    <td>BAM 34</td>
-    <td>5/13/17</td>
-<td>1-2</td>
-  </tr>
-<tr>
-    <td>Rymo</td>
-    <td>N/A</td>
-    <td>BAM 34</td>
-    <td>5/13/17</td>
-<td>0-2</td>
-  </tr>
-<tr>
-    <td>Inspector Gadget</td>
-    <td>N/A</td>
-    <td>Super South Bay Sunday #26</td>
-    <td>6/4/17</td>
-<td>0-2</td>
-  </tr>
-<tr>
-    <td>Pancho</td>
-    <td>N/A</td>
-    <td>Super South Bay Sunday #26</td>
-    <td>6/4/17</td>
-<td>2-0</td>
-  </tr>
-<tr>
-    <td>Arcadia</td>
-    <td>N/A</td>
-    <td>Super South Bay Sunday #26</td>
-    <td>6/4/17</td>
-<td>0-2</td>
-  </tr>
-<tr>
-    <td>Raby</td>
-    <td>N/A</td>
-    <td>Super South Bay Sunday #26</td>
-    <td>6/4/17</td>
-<td>2-0</td>
-  </tr>
-<tr>
-    <td>Orion</td>
-    <td>N/A</td>
-    <td>BAM 36</td>
-    <td>6/24/17</td>
-<td>0-2</td>
-  </tr>
-<tr>
-    <td>Umarth</td>
-    <td>Marth</td>
-    <td>BAM 36</td>
-    <td>6/24/17</td>
-<td>0-2</td>
-  </tr>
-<tr>
-    <td>Goober</td>
-    <td>N/A</td>
-    <td>BAM 36</td>
-    <td>6/24/17</td>
-<td>2-0</td>
-  </tr>
-<tr>
-    <td>nipunn</td>
-    <td>N/A</td>
-    <td>BAM 36</td>
-    <td>6/24/17</td>
-<td>2-0</td>
-  </tr>
-<tr>
-    <td>Groovy Green Hat</td>
-    <td>Luigi</td>
-    <td>Genesis: Red</td>
-    <td>7/9/17</td>
-<td>0-2</td>
-  </tr>
-<tr>
-    <td>Pineapple</td>
-    <td>N/A</td>
-    <td>Genesis: Red</td>
-    <td>7/9/17</td>
-<td>2-1</td>
-  </tr>
-<tr>
-    <td>Kafka Tamura</td>
-    <td>N/A</td>
-    <td>Genesis: Red</td>
-    <td>7/9/17</td>
-<td>2-0</td>
-  </tr>
-<tr>
-    <td>Reno</td>
-    <td>Sheik</td>
-    <td>Genesis: Red</td>
-    <td>7/9/17</td>
-<td>0-2</td>
-  </tr>
-<tr>
-    <td>cilantro</td>
-    <td>N/A</td>
-    <td>Genesis: Red</td>
-    <td>7/9/17</td>
-<td>2-0</td>
-  </tr>
-<tr>
-    <td>Baroque</td>
-    <td>N/A</td>
-    <td>Four Stock Friday #64</td>
-    <td>8/04/17</td>
-<td>Loss</td>
-  </tr>
-<tr>
-    <td>Ten</td>
-    <td>N/A</td>
-    <td>Four Stock Friday #64</td>
-    <td>8/04/17</td>
-<td>Win</td>
-  </tr>
-<tr>
-    <td>AND1</td>
-    <td>N/A</td>
-    <td>Four Stock Friday #64</td>
-    <td>8/04/17</td>
-<td>Loss</td>
-  </tr>
-<tr>
-    <td>KNob</td>
-    <td>Falcon</td>
-    <td>Shine 2017</td>
-    <td>8/25/17</td>
-<td>0-2</td>
-  </tr>
-<tr>
-    <td>Empale</td>
-    <td>N/A</td>
-    <td>Shine 2017</td>
-    <td>8/25/17</td>
-<td>1-2</td>
-  </tr>
-<tr>
-    <td>JT3</td>
-    <td>N/A</td>
-    <td>Four Stock Friday #68</td>
-    <td>9/08/17</td>
-<td>Loss</td>
-  </tr>
-<tr>
-    <td>Krawn the Destroyer</td>
-    <td>N/A</td>
-    <td>Four Stock Friday #68</td>
-    <td>9/08/17</td>
-<td>Loss</td>
-  </tr>
-<tr>
-    <td>blargh257</td>
-    <td>Fox</td>
-    <td>Norcal Validated 4</td>
-    <td>9/23/17</td>
-<td>0-2</td>
-  </tr>
-<tr>
-    <td>Harmless</td>
-    <td>N/A</td>
-    <td>Norcal Validated 4</td>
-    <td>9/23/17</td>
-<td>2-1</td>
-  </tr>
-<tr>
-    <td>Spark</td>
-    <td>Sheik</td>
-    <td>Norcal Validated 4</td>
-    <td>9/23/17</td>
-<td>0-2</td>
-  </tr>
-<tr>
-    <td>Envy</td>
-    <td>Falco</td>
-    <td>Norcal Validated 4</td>
-    <td>9/23/17</td>
-<td>2-0</td>
-  </tr>
-<tr>
-    <td>Grinfinity</td>
-    <td>N/A</td>
-    <td>GTX 2017</td>
-    <td>9/29/17</td>
-<td>0-2</td>
-  </tr>
-<tr>
-    <td>Raziel</td>
-    <td>N/A</td>
-    <td>GTX 2017</td>
-    <td>9/29/17</td>
-<td>2-1</td>
-  </tr>
-<tr>
-    <td>Kirbeast</td>
-    <td>N/A</td>
-    <td>GTX 2017</td>
-    <td>9/29/17</td>
-<td>2-0</td>
-  </tr>
-<tr>
-    <td>BillNyeTheSamusGuy</td>
-    <td>N/A</td>
-    <td>GTX 2017</td>
-    <td>9/29/17</td>
-<td>0-2</td>
-  </tr>
-<tr>
-    <td>Simnegar</td>
-    <td>N/A</td>
-    <td>BAM 39</td>
-    <td>11/11/17</td>
-<td>1-2</td>
-  </tr>
-<tr>
-    <td>Grubmeister</td>
-    <td>N/A</td>
-    <td>BAM 39</td>
-    <td>11/11/17</td>
-<td>2-0</td>
-  </tr>
-<tr>
-    <td>Rebel Scum</td>
-    <td>N/A</td>
-    <td>BAM 39</td>
-    <td>11/11/17</td>
-<td>0-2</td>
-  </tr>
-<tr>
-    <td>TrueAlpha</td>
-    <td>Peach</td>
-    <td>BAM 39</td>
-    <td>11/11/17</td>
-<td>2-0</td>
-  </tr>
-<tr>
-    <td>hunter</td>
-    <td>Sheik</td>
-    <td>BAM 41</td>
-    <td>1/13/18</td>
-<td>0-2</td>
-  </tr>
-<tr>
-    <td>TrueAlpha</td>
-    <td>Peach</td>
-    <td>BAM 41</td>
-    <td>1/13/18</td>
-<td>2-0</td>
-  </tr>
-<tr>
-    <td>Rocky</td>
-    <td>Falco</td>
-    <td>BAM 41</td>
-    <td>1/13/18</td>
-<td>0-2</td>
-  </tr>
-<tr>
-    <td>Price</td>
-    <td>Pikachu</td>
-    <td>BAM 41</td>
-    <td>1/13/18</td>
-<td>2-0</td>
-  </tr>
-<tr>
-    <td>epengu</td>
-    <td>Falco</td>
-    <td>Pre-Genesis 5 Foundry</td>
-    <td>1/17/18</td>
-<td>1-2</td>
-  </tr>
-<tr>
-    <td>jubby</td>
-    <td>Falco</td>
-    <td>Pre-Genesis 5 Foundry</td>
-    <td>1/17/18</td>
-<td>0-2</td>
-  </tr>
-<tr>
-    <td>Fruity Lukes</td>
-    <td>Fox/Marth</td>
-    <td>Genesis 5</td>
-    <td>1/19/18</td>
-<td>2-0</td>
-  </tr>
-<tr>
-    <td>Logos</td>
-    <td>Falco</td>
-    <td>Genesis 5</td>
-    <td>1/19/18</td>
-<td>0-2</td>
-  </tr>
-<tr>
-    <td>Hope</td>
-    <td>Fox</td>
-    <td>Genesis 5</td>
-    <td>1/19/18</td>
-<td>2-0</td>
-  </tr>
-<tr>
-    <td>Napkins</td>
-    <td>Peach</td>
-    <td>Genesis 5</td>
-    <td>1/19/18</td>
-<td>0-2</td>
-  </tr>
-<tr>
-    <td>PhiDX</td>
-    <td>N/A</td>
-    <td>Norcal Arcadian #5</td>
-    <td>3/10/18</td>
-<td>0-2</td>
-  </tr>
-<tr>
-    <td>beigemush</td>
-    <td>N/A</td>
-    <td>Norcal Arcadian #5</td>
-    <td>3/10/18</td>
-<td>2-0</td>
-  </tr>
-<tr>
-    <td>Rebel Scum</td>
-    <td>Falco</td>
-    <td>Norcal Arcadian #5</td>
-    <td>3/10/18</td>
-<td>0-2</td>
-  </tr>
-<tr>
-    <td>Frank2Dank</td>
-    <td>Falcon</td>
-    <td>Last BAM</td>
-    <td>5/12/18</td>
-<td>1-2</td>
-  </tr>
-<tr>
-    <td>dam</td>
-    <td>Marth</td>
-    <td>Last BAM</td>
-    <td>5/12/18</td>
-<td>2-0</td>
-  </tr>
-<tr>
-    <td>Fzyx</td>
-    <td>Samus</td>
-    <td>Last BAM</td>
-    <td>5/12/18</td>
-<td>2-0</td>
-  </tr>
-<tr>
-    <td>jubby</td>
-    <td>Falco</td>
-    <td>Last BAM</td>
-    <td>5/12/18</td>
-<td>0-2</td>
-  </tr>
-<tr>
-    <td>RareBun</td>
-    <td>Marth</td>
-    <td>Evo 2018</td>
-    <td>8/3/18</td>
-<td>2-0</td>
-  </tr>
-<tr>
-    <td>Uncle mojo</td>
-    <td>Fox</td>
-    <td>Evo 2018</td>
-    <td>8/3/18</td>
-<td>0-2</td>
-  </tr>
-<tr>
-    <td>Uglywhen</td>
-    <td>Falco</td>
-    <td>Evo 2018</td>
-    <td>8/3/18</td>
-<td>2-0</td>
-  </tr>
-<tr>
-    <td>???</td>
-    <td>Marth</td>
-    <td>Evo 2018</td>
-    <td>8/3/18</td>
-<td>0-2</td>
-  </tr>
-<tr>
-    <td>Kurv</td>
-    <td>Luigi</td>
-    <td>Pre-Genesix</td>
-    <td>1/31/19</td>
-<td>0-2</td>
-  </tr>
-<tr>
-    <td>Scooby</td>
-    <td>N/A</td>
-    <td>Pre-Genesix</td>
-    <td>1/31/19</td>
-<td>2-0</td>
-  </tr>
-<tr>
-    <td>Twin</td>
-    <td>N/A</td>
-    <td>Pre-Genesix</td>
-    <td>1/31/19</td>
-<td>0-2</td>
-  </tr>
-<tr>
-    <td>BEEBZ</td>
-    <td>N/A</td>
-    <td>Genesis 6</td>
-    <td>2/1/19</td>
-<td>2-0</td>
-  </tr>
-<tr>
-    <td>Juicebox</td>
-    <td>N/A</td>
-    <td>Genesis 6</td>
-    <td>2/1/19</td>
-<td>0-2</td>
-  </tr>
-<tr>
-    <td>KiwiStrawberry</td>
-    <td>N/A</td>
-    <td>Genesis 6</td>
-    <td>2/1/19</td>
-<td>0-2</td>
-  </tr>
-<tr>
-    <td>Emit Jones</td>
-    <td>Ice Climbers</td>
-    <td>Genesis X</td>
-    <td>2/16/24</td>
-<td>2-0</td>
-  </tr>
-<tr>
-    <td>Mono</td>
-    <td>Yoshi</td>
-    <td>Genesis X</td>
-    <td>2/16/24</td>
-<td>0-2</td>
-  </tr>
-<tr>
-    <td>Zalen</td>
-    <td>Luigi</td>
-    <td>Genesis X</td>
-    <td>2/16/24</td>
-<td>2-0</td>
-  </tr>
-<tr>
-    <td>probably high</td>
-    <td>Link</td>
-    <td>Genesis X</td>
-    <td>2/16/24</td>
-<td>0-2</td>
-  </tr>
-
 </tbody>
 </table>
 <p id="melee-empty" class="search-empty" hidden>No sets match that search.</p>
 
+<script src="js/melee-data.js"></script>
 <script>
 (function () {
+    var sets = window.MELEE_SETS || [];
     var input = document.getElementById('melee-search');
     var count = document.getElementById('melee-count');
     var empty = document.getElementById('melee-empty');
     var table = document.getElementById('melee');
-    var rows = Array.prototype.slice.call(table.tBodies[0].rows);
+    var tbody = table.tBodies[0];
+    var MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
-    // A set counts as a win if Myles's game count is higher, or it is marked "Win".
-    function isWin(score) {
-        var m = /^(\d+)-(\d+)$/.exec(score.trim());
-        if (m) return Number(m[1]) > Number(m[2]);
-        return /^win$/i.test(score.trim());
+    function formatDate(iso) {
+        var p = iso.split('-');
+        return MONTHS[Number(p[1]) - 1] + ' ' + Number(p[2]) + ', ' + p[0];
     }
 
-    rows.forEach(function (row) {
-        var c = row.cells;
-        row.dataset.search = [c[0].textContent, c[1].textContent, c[2].textContent].join(' ').toLowerCase();
-        row.dataset.win = isWin(c[4].textContent) ? '1' : '0';
+    function cell(row, label, className) {
+        var td = row.insertCell();
+        td.setAttribute('data-label', label);
+        if (className) td.className = className;
+        return td;
+    }
+
+    // Build the table from the data file.
+    var rows = sets.map(function (set) {
+        var row = tbody.insertRow();
+        var characters = set.characters.length ? set.characters.join(' / ') : '';
+
+        cell(row, 'Player').textContent = set.player;
+
+        var charCell = cell(row, 'Character');
+        if (characters) {
+            charCell.textContent = characters;
+        } else {
+            charCell.textContent = 'Not recorded';
+            charCell.className = 'muted';
+        }
+
+        cell(row, 'Tournament').textContent = set.event;
+
+        var time = document.createElement('time');
+        time.dateTime = set.date;
+        time.textContent = formatDate(set.date);
+        cell(row, 'Date').appendChild(time);
+
+        var resultCell = cell(row, 'Result', 'result');
+        var badge = document.createElement('span');
+        var win = set.result === 'W';
+        badge.className = 'badge ' + (win ? 'badge-win' : 'badge-loss');
+        badge.textContent = win ? 'Win' : 'Loss';
+        resultCell.appendChild(badge);
+        resultCell.appendChild(document.createTextNode(' ' + (set.score || '\u2014')));
+        if (!set.score) resultCell.title = 'Game count not recorded';
+
+        row.dataset.search = [set.player, characters, set.event].join(' ').toLowerCase();
+        row.dataset.win = win ? '1' : '0';
+        return row;
     });
 
     function update() {

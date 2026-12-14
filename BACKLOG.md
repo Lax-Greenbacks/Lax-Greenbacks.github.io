@@ -15,7 +15,9 @@ Status: `[ ]` todo · `[~]` branch pushed, waiting on Myles · `[x]` merged
 - Plain JavaScript, no libraries. Bonus: summary of the filtered rows (record W-L).
 - Fix the spelling while you're in there: "Shiek" -> "Sheik".
 
-### 2. [ ] Melee page: clean up
+### 2. [~] Melee page: clean up
+- _A1: sets now live in `js/melee-data.js` (ISO dates, W/L result + game score or null) and the table is built from it; dates shown as "Apr 11, 2015", Result column shows a Win/Loss badge plus score (or "—" when only the result was recorded), unknown characters show "Not recorded"; on phones each set is a card and the nav wraps._
+- _Task 3: skipped this run, `img/melee/_source/css-portraits.png` is not in the repo yet._
 - Move the results into a data array (JS or JSON) so the table is generated, not 1,000 lines of hand-written HTML.
   Keep the search from task 1 working on the generated table.
 - Normalize the dates and set counts ("Loss" rows stay honest, just show them consistently).
