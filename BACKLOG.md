@@ -92,7 +92,9 @@ reached from the homepage and Projects).
   "Player" column renamed "Opponent". Also fixed site.css so pages get top spacing under the nav. Branch `a1/7-melee-revamp`.
 - Move `melee.html` onto site.css and the shared nav/footer; keep search and portraits working.
 
-### 8. [ ] Revamp: Games page
+### 8. [~] Revamp: Games page
+- A1: on site.css + shared nav/footer, intro restyled, totals/list/controls moved to the shared palette; platform
+  badge colours and all sorting, filtering, search and breakdowns unchanged. Branch `a1/8-games-revamp`.
 - Move `games.html` onto site.css and the shared nav/footer; keep sorting, filters, search and breakdowns working.
 
 ### 9. [ ] Revamp: Speedruns page
