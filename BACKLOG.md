@@ -142,7 +142,8 @@ reached from the homepage and Projects).
 - Do it all through the variables in `css/site.css`; check Home, Projects, Games, Melee, Speedruns (screenshot each,
   desktop and phone). Text contrast WCAG AA or better. Pick one direction and commit to it; explain the choice in one line.
 
-### 15. [ ] Short, plain copy everywhere
+### 15. [~] Short, plain copy everywhere
+- A1: Intros cut to one plain sentence on Home, Projects, Melee and Speedruns; project blurbs are what it is + my role; both Projects write-ups are now short bullet lists (dropped the theme-reveal video and the Mario's Slides GIF, kept sketch/final images and the Frog Game gallery); "Read the story"/"How I made it" became "Details". Games page text was already plain, left as is. Branch `a1/15-short-copy`.
 - Myles: "not a fan of the large write-up attempting to seem quirky." Rewrite every page's text to be **short and to the
   point**: plain statements, no jokes, no cute phrasing, no filler. One or two sentences per intro, short project blurbs
   (what it is, tools, role, link). Long write-ups on Projects: cut to a few bullet facts each.

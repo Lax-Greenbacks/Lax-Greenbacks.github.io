@@ -41,16 +41,16 @@
         .story-text { max-width: 42rem; }
         .story .eyebrow { margin-bottom: 0.2rem; }
         .story h2 { margin-bottom: 1rem; }
+        .facts { padding-left: 1.2rem; margin: 0 0 1.5rem; }
+        .facts li { margin-bottom: 0.4rem; }
         .figure { margin: 1.5rem 0; }
-        .figure img, .figure iframe {
+        .figure img {
             display: block;
             width: 100%;
             border-radius: 8px;
             border: 1px solid var(--line);
         }
-        .figure iframe { aspect-ratio: 16 / 9; height: auto; border: 0; background: var(--charcoal); }
         .figure figcaption { font-size: 0.9rem; color: var(--muted); margin-top: 0.45rem; }
-        .figure--narrow { max-width: 600px; }
         .pair { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); }
         .pair .figure { margin: 0; }
 
@@ -99,7 +99,7 @@
 <main id="main" class="wrap">
 <div class="page-intro">
     <h1>Projects</h1>
-    <p>Games I've made, from a 48-hour game jam to small puzzles you can play right here in the browser.</p>
+    <p>Games I've made, with my role and the tools used.</p>
 </div>
 
 <div class="grid projects">
@@ -109,11 +109,10 @@
             <p class="eyebrow">Game jam · August 2024</p>
             <h2>Jurassic Portions</h2>
             <div class="tags"><span class="tag">GameMaker</span><span class="tag">GMTK Game Jam 2024</span><span class="tag">Team of 7</span></div>
-            <p>Built in 48 hours with the Dino Developers for the theme “Built to Scale”, starting from a sketch I drew
-                in the first brainstorm.</p>
+            <p>A 48-hour game jam entry on the theme “Built to Scale”. I pitched the idea and built the achievements.</p>
             <div class="project-links">
                 <a href="https://numa3.itch.io/jurassic-portions">Play on itch.io</a>
-                <a href="#jurassic-portions">Read the story</a>
+                <a href="#jurassic-portions">Details</a>
             </div>
         </div>
     </article>
@@ -123,11 +122,10 @@
             <p class="eyebrow">Browser game · June 2023</p>
             <h2>Frog Game</h2>
             <div class="tags"><span class="tag">HTML</span><span class="tag">JavaScript</span><span class="tag">Text puzzle</span></div>
-            <p>A text-based puzzle game based on the fable of the Scorpion and the Frog. Type your way through each
-                scene before the timer runs out.</p>
+            <p>A text-based puzzle game based on the fable of the Scorpion and the Frog. Plays in the browser.</p>
             <div class="project-links">
                 <a href="froggame.html">Play it now</a>
-                <a href="#frog-game">How I made it</a>
+                <a href="#frog-game">Details</a>
             </div>
         </div>
     </article>
@@ -138,18 +136,14 @@
     <div class="story-text">
         <p class="eyebrow">Game jam · August 2024</p>
         <h2 id="jurassic-title">Jurassic Portions</h2>
-        <p>This project fell into my lap when someone I worked with over the summer during a game development class asked me if I wanted to be on their team for this game jam. I was pretty stoked because I’ve never participated in a game jam and I’ve been wanting to do more projects outside of class, especially with others. The jam is <a href="https://itch.io/jam/gmtk-2024">GMTK’s Game Jam 2024</a> hosted on itch.io.</p>
-
-        <p>The team coordinated over Discord and we met in person on campus at 11:00 am which is when the jam started and when the theme was revealed. This video came out which unveiled the theme to be “Built to Scale”.</p>
-
-        <figure class="figure">
-            <iframe src="https://www.youtube.com/embed/iIbTPpfvZBQ" width="560" height="315" loading="lazy"
-                title="GMTK Game Jam 2024 theme reveal (video)"
-                allow="accelerometer; encrypted-media; gyroscope; picture-in-picture"
-                referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-        </figure>
-
-        <p>Immediately the team started to brainstorm game ideas. I really love this part of the process. You’re trying to convince a group of people to be passionate enough on something you’re coming up with on the fly. I ended up drawing this image, which we ended up going forward with, and here’s the final version next to it:</p>
+        <ul class="facts">
+            <li><a href="https://itch.io/jam/gmtk-2024">GMTK Game Jam 2024</a> on itch.io: 48 hours, theme “Built to Scale”.</li>
+            <li>Team Dino Developers: 3 engineers (including me) and 4 artists.</li>
+            <li>Made in GameMaker.</li>
+            <li>My sketch from the first brainstorm became the game. It was inspired by the Mario's Slides mini game in Super Mario 64 DS.</li>
+            <li>I built the achievements system.</li>
+            <li>Play it and see the full team credits on <a href="https://numa3.itch.io/jurassic-portions">itch.io</a>.</li>
+        </ul>
     </div>
 
     <div class="pair">
@@ -162,33 +156,24 @@
             <figcaption>Final version</figcaption>
         </figure>
     </div>
-
-    <div class="story-text">
-        <p style="margin-top: 1.5rem">I love seeing these two images next to each other because that quick sketch I made really came to life! I couldn't remember what I was inspired by, until it finally dawned on me. The Mario's Slides mini game from Super Mario 64 DS!</p>
-
-        <figure class="figure figure--narrow">
-            <img src="example.gif" width="600" height="338" alt="Animated clip of the Mario's Slides mini game that inspired the pitch" loading="lazy">
-            <figcaption>The inspiration</figcaption>
-        </figure>
-
-        <p>Our team, now called Dino Developers, had 48 hours to complete the game and we got right to work. We were 3 engineers (including myself) and 4 artists. The game was made in Game Maker which was good for me because I have a decent amount of experience with it already. I don’t wanna explain everything I did, but the mechanic I enjoyed making the most was the achievements in the game. The achievement idea was on our list of things that we don’t need to put in, but that we wanted to add. I REALLY wanted to add it in. So, at 3 am with 8 hours left in the jam and heavy eyes I cranked it out. The achievements added so much to the game and I’m overjoyed that they actually made it in.</p>
-
-        <p>In conclusion I want to shout out to all my teammates who absolutely put in the work. They are all credited on the itch page and within the credits of the game itself. I love working with passionate people who love making games as much as I do. I encourage anyone reading this to please go and try the game on our page on itch: <a href="https://numa3.itch.io/jurassic-portions">Jurassic Portions</a></p>
-    </div>
 </article>
 
 <article class="card story" id="frog-game" aria-labelledby="frog-title">
     <div class="story-text">
         <p class="eyebrow">Browser game · June 2023</p>
         <h2 id="frog-title">Frog Game</h2>
-        <p>I made this game in HTML and JavaScript to put directly onto my website. Frog Game is a text-based experience that takes the player's prompts to solve some cute little puzzles. I based the game off the old fable of The Scorpion and the Frog.</p>
+        <ul class="facts">
+            <li>Text-based puzzle game, made in HTML and JavaScript for this site.</li>
+            <li>Based on the fable of the Scorpion and the Frog.</li>
+            <li>Type commands to solve each scene before the timer runs out; scenes change with your input.</li>
+            <li><a href="froggame.html">Play Frog Game</a>.</li>
+        </ul>
 
         <figure class="figure">
             <img src="startscreen.png" width="2100" height="1500" alt="Frog Game initial screen" loading="lazy">
             <figcaption>Initial screen</figcaption>
         </figure>
-
-        <p>Here’s a collection of the different game states (tap one to see it full size):</p>
+        <p>Scenes (tap one for full size):</p>
     </div>
 
     <ul class="gallery" aria-label="Frog Game scenes">
@@ -203,10 +188,6 @@
         <li><a href="scene9.png"><img src="scene9.png" width="2100" height="1500" alt="Scene 9" loading="lazy"></a></li>
         <li><a href="winscreen.png"><img src="winscreen.png" width="2100" height="1500" alt="Win screen" loading="lazy"></a></li>
     </ul>
-
-    <div class="story-text">
-        <p>The game features a timer and various scenes that change based on the player's actions. If you’d like to try the game, <a href="froggame.html">play Frog Game here</a>!</p>
-    </div>
 </article>
 </main>
 
