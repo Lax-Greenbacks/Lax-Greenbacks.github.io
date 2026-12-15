@@ -40,7 +40,8 @@ Status: `[ ]` todo · `[~]` branch pushed, waiting on Myles · `[x]` merged
   tilerpg, bounceballwall, and any page added later), so the gaming page is reachable from anywhere.
 - **Get it working first; polish comes later** with the site revamp. Functional, clean and readable beats perfect.
 
-### 2. [ ] Steam collector
+### 2. [~] Steam collector
+- A1: `tools/collect-steam.js` (+ shared `tools/lib/stats.js`, `tools/check-titles.js` for near-duplicates). Ran it: 134 played games, 110 with achievements. Branch `a1/2-steam-collector`.
 - Steam profile is public; SteamID is already in the keys file. Logged-out visitors can't see the games page any more, so use the API key.
 - `tools/collect-steam.js` (Node, no npm packages): reads `STEAM_API_KEY` and `STEAM_ID` from `C:\Users\Myles\.a1\keys.env` (outside the repo)
   (Myles fills this in himself; never print, log or commit the values).
