@@ -145,6 +145,11 @@ a:hover { color: var(--accent-dark); }
     background: var(--accent);
     color: #fff;
 }
+/* Section a sub-page belongs to (e.g. Frog Game -> Projects): an outlined pill, quieter than the current page */
+.site-nav li a[aria-current="true"] {
+    box-shadow: inset 0 0 0 2px var(--accent);
+    color: #fff;
+}
 
 @media (max-width: 640px) {
     .site-nav { justify-content: center; padding: 0.6rem 0.4rem 0.5rem; }
