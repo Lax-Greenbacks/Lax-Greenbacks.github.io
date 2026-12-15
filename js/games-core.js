@@ -9,9 +9,10 @@
         playstation: { name: 'PlayStation', achievements: true },
         switch: { name: 'Switch', achievements: false },
         '3ds': { name: '3DS', achievements: false },
+        ds: { name: 'DS', achievements: false },
         wiiu: { name: 'Wii U', achievements: false }
     };
-    var PLATFORM_ORDER = ['steam', 'xbox', 'playstation', 'switch', '3ds', 'wiiu'];
+    var PLATFORM_ORDER = ['steam', 'xbox', 'playstation', 'switch', '3ds', 'ds', 'wiiu'];
     var MIN_HOURS = 2;
 
     // Platform tags stores add to titles. Stripped from the end of a title (repeatedly),

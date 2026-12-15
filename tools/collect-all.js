@@ -20,7 +20,7 @@ const COLLECTORS = [
     { name: 'xbox', script: 'collect-xbox.js', keys: ['OPENXBL_API_KEY'] },
     { name: 'psn', script: 'collect-psn.js', keys: ['PSN_NPSSO'] }
 ];
-const PLATFORMS = ['steam', 'xbox', 'playstation', 'switch', '3ds', 'wiiu'];
+const PLATFORMS = ['steam', 'xbox', 'playstation', 'switch', '3ds', 'ds', 'wiiu'];
 const DATA = path.join(REPO, 'data');
 
 function runNode(script, label) {

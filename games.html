@@ -229,6 +229,7 @@
         .picon-switch { --mark: url(img/icons/nintendoswitch.svg); }
         /* The Nintendo wordmark sits in the middle of a square file: crop to it. */
         .picon-3ds,
+        .picon-ds,
         .picon-wiiu {
             --mark: url(img/icons/nintendo.svg);
             width: 32px;
@@ -589,7 +590,7 @@
     }
 
     // Compact chip on a game row: the mark alone (Nintendo's handhelds/Wii U add a short label).
-    var SHORT = { '3ds': '3DS', wiiu: 'Wii U' };
+    var SHORT = { '3ds': '3DS', ds: 'DS', wiiu: 'Wii U' };
     function platformBadge(id) {
         var b = el('span', 'badge badge-platform badge-' + id);
         b.setAttribute('role', 'img');
