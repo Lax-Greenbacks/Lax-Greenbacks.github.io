@@ -163,12 +163,17 @@ async function main() {
     writeCache(cache);
 
     let missingHours = 0, missingTotals = 0;
+    // How many Xbox titles share each name (Minecraft, Minecraft for Windows, Minecraft: Xbox 360 Edition...).
+    const nameCount = new Map();
+    games.forEach((t) => { const k = Core.normalizeTitle(t.name); nameCount.set(k, (nameCount.get(k) || 0) + 1); });
     const rows = games.map((t) => {
         const a = t.achievement || {};
         const c = cache[t.titleId] || {};
         let hours = null;
         if (c.minutes != null) hours = roundHours(c.minutes);
-        else if (!c.minutesAt && oldHours.has(Core.normalizeTitle(t.name))) hours = oldHours.get(Core.normalizeTitle(t.name));
+        // Old hours are stored per name, so only reuse them when exactly one title has that name; otherwise every
+        // edition would be handed the same number (that is how all three Minecraft editions once showed 206.8 h).
+        else if (!c.minutesAt && nameCount.get(Core.normalizeTitle(t.name)) === 1 && oldHours.has(Core.normalizeTitle(t.name))) hours = oldHours.get(Core.normalizeTitle(t.name));
         if (hours === null && !c.minutesAt) missingHours++;
         let earned = null, totalAch = null;
         if (a.totalAchievements > 0) { earned = a.currentAchievements; totalAch = a.totalAchievements; }
@@ -189,16 +194,22 @@ async function main() {
         return row;
     });
 
-    // Several Xbox titles can be one game (Minecraft, Minecraft for Windows, Minecraft: Xbox 360 Edition) and they
-    // report the same shared playtime. Merge them into one row: hours counted once (the largest), the achievement
-    // list with the best completion, the latest play date. Adding them up would count the same hours two or three times.
+    // Several Xbox titles can be one game (Minecraft, Minecraft for Windows, Minecraft: Xbox 360 Edition). Each is a
+    // real, separate place Myles played (Myles: count Minecraft for Windows as a legitimate entry), so their hours are
+    // ADDED into one row. Two editions reporting exactly the same minutes are one shared stat and count once.
+    // Achievements: the list with the best completion; play date: the latest.
     const merged = new Map();
+    const seenHours = new Map(); // key -> Set of hour values already added
     for (const r of rows) {
         const k = Core.normalizeTitle(r.title);
         const m = merged.get(k);
-        if (!m) { merged.set(k, Object.assign({}, r)); continue; }
+        if (!m) { merged.set(k, Object.assign({}, r)); seenHours.set(k, new Set(r.hours != null ? [r.hours] : [])); continue; }
         if (r.title.length < m.title.length) m.title = r.title;
-        if (r.hours != null && (m.hours == null || r.hours > m.hours)) m.hours = r.hours;
+        const seen = seenHours.get(k);
+        if (r.hours != null && !seen.has(r.hours)) {
+            seen.add(r.hours);
+            m.hours = Math.round(((m.hours || 0) + r.hours) * 10) / 10;
+        }
         const pct = (x) => (x.achievementsTotal > 0 ? x.achievementsEarned / x.achievementsTotal : -1);
         if (pct(r) > pct(m)) { m.achievementsEarned = r.achievementsEarned; m.achievementsTotal = r.achievementsTotal; }
         if (r.lastPlayed && (!m.lastPlayed || r.lastPlayed > m.lastPlayed)) m.lastPlayed = r.lastPlayed;
