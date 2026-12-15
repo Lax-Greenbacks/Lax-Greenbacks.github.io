@@ -210,10 +210,48 @@
             border: 1px solid transparent;
         }
 
-        .badge-steam { background: #e2e8ee; color: #26384a; }
-        .badge-xbox { background: #dcebd4; color: #1f4a1c; }
-        .badge-playstation { background: #dfe4f1; color: #283a66; }
-        .badge-switch, .badge-3ds, .badge-wiiu { background: #f3e1dd; color: #6a2b22; }
+        /* Platform marks: Simple Icons (CC0) SVGs in img/icons/, drawn as masks so they take the text colour. */
+        .picon {
+            display: inline-block;
+            flex: none;
+            width: 14px;
+            height: 14px;
+            background: currentColor;
+            -webkit-mask: var(--mark) center / contain no-repeat;
+            mask: var(--mark) center / contain no-repeat;
+        }
+        .picon-steam { --mark: url(img/icons/steam.svg); }
+        .picon-xbox { --mark: url(img/icons/xbox.svg); }
+        .picon-playstation { --mark: url(img/icons/playstation.svg); }
+        .picon-switch { --mark: url(img/icons/nintendoswitch.svg); }
+        /* The Nintendo wordmark sits in the middle of a square file: crop to it. */
+        .picon-3ds,
+        .picon-wiiu {
+            --mark: url(img/icons/nintendo.svg);
+            width: 32px;
+            height: 9px;
+            -webkit-mask-size: 32px 32px;
+            mask-size: 32px 32px;
+        }
+
+        .platform {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            white-space: nowrap;
+        }
+
+        .badge-platform {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            min-height: 22px;
+            padding: 0 7px;
+            background: var(--surface-2);
+            color: var(--charcoal);
+            border-color: var(--line);
+        }
+        .badge-platform .short { font-size: 11px; font-weight: 700; }
         .badge-sample { background: #fff; color: #6b5a3e; border-color: #d9ccae; }
 
         /* Completion badges: 100% in the accent, Platinum / Mythic in ink */
@@ -235,6 +273,64 @@
         .crown-3 { color: #a0582a; }
 
         .breakdown .badge { margin-left: 6px; }
+        .breakdown .platform .picon { color: var(--charcoal); }
+
+        .stat .label .platform { display: inline; white-space: normal; }
+        .stat .label .picon { color: var(--charcoal); margin-right: 5px; vertical-align: -2px; }
+
+        /* Platform filter: a row of chips (radio buttons) with each platform's mark */
+        .platform-filter {
+            border: 0;
+            margin: 4px 0 0;
+            padding: 0;
+            min-width: 0;
+        }
+        .platform-filter legend {
+            padding: 0;
+            margin-bottom: 6px;
+            font-weight: 600;
+            font-size: 15px;
+        }
+        .chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .chip { position: relative; }
+        .chip input {
+            position: absolute;
+            opacity: 0;
+            width: 1px;
+            height: 1px;
+        }
+        .chip > span {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            min-height: 36px;
+            padding: 6px 13px;
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--ink);
+            background: var(--surface);
+            border: 2px solid var(--line-strong);
+            border-radius: 999px;
+            cursor: pointer;
+            transition: border-color 0.15s, background-color 0.15s, color 0.15s;
+        }
+        .chip > span:hover { border-color: var(--accent); }
+        .chip > input:checked + span {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: #fff;
+        }
+        .chip > input:focus-visible + span {
+            outline: 3px solid var(--accent);
+            outline-offset: 2px;
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .chip > span { transition: none; }
+        }
 
         .hours {
             text-align: right;
@@ -358,11 +454,6 @@
         <label class="control control-search" for="game-search">Search
             <input type="search" id="game-search" placeholder="e.g. Fortnite" autocomplete="off">
         </label>
-        <label class="control" for="game-platform">Platform
-            <select id="game-platform">
-                <option value="">All platforms</option>
-            </select>
-        </label>
         <label class="control" for="game-sort">Sort by
             <select id="game-sort">
                 <option value="hours">Most hours</option>
@@ -372,6 +463,12 @@
             </select>
         </label>
     </section>
+    <fieldset class="platform-filter">
+        <legend>Platform</legend>
+        <div id="game-platform" class="chips">
+            <label class="chip"><input type="radio" name="platform" value="" checked><span>All platforms</span></label>
+        </div>
+    </fieldset>
     <p id="game-count" class="count" aria-live="polite"></p>
 
     <ul id="games" class="games"></ul>
@@ -444,8 +541,41 @@
     function stat(value, label, main) {
         var li = el('li', 'stat' + (main ? ' stat-main' : ''));
         li.appendChild(el('span', 'value', value));
-        li.appendChild(el('span', 'label', label));
+        var l = el('span', 'label');
+        if (typeof label === 'string') l.textContent = label; else l.appendChild(label);
+        li.appendChild(l);
         return li;
+    }
+
+    // A platform's mark (decorative; the name is always given as text or aria-label next to it).
+    function platformIcon(id) {
+        var i = el('span', 'picon picon-' + id);
+        i.setAttribute('aria-hidden', 'true');
+        return i;
+    }
+
+    // Mark + name, for the breakdown, totals and filter.
+    function platformLabel(id, text) {
+        var wrap = el('span', 'platform');
+        wrap.appendChild(platformIcon(id));
+        wrap.appendChild(el('span', '', text === undefined ? P[id].name : text));
+        return wrap;
+    }
+
+    // Compact chip on a game row: the mark alone (Nintendo's handhelds/Wii U add a short label).
+    var SHORT = { '3ds': '3DS', wiiu: 'Wii U' };
+    function platformBadge(id) {
+        var b = el('span', 'badge badge-platform badge-' + id);
+        b.setAttribute('role', 'img');
+        b.setAttribute('aria-label', P[id].name);
+        b.title = P[id].name;
+        b.appendChild(platformIcon(id));
+        if (SHORT[id]) {
+            var s = el('span', 'short', SHORT[id]);
+            s.setAttribute('aria-hidden', 'true');
+            b.appendChild(s);
+        }
+        return b;
     }
 
     function completionCell(p) {
@@ -478,7 +608,7 @@
         game.breakdown.forEach(function (b) {
             var row = body.insertRow();
             var name = row.insertCell();
-            name.textContent = P[b.platform].name;
+            name.appendChild(platformLabel(b.platform));
             if (b.title !== game.title) name.title = b.title;
             awardBadges(b).forEach(function (badge) { name.appendChild(badge); });
             var hours = row.insertCell();
@@ -564,7 +694,7 @@
         Core.PLATFORM_ORDER.forEach(function (id) {
             var p = t.platforms[id];
             if (!p) return;
-            var label = P[id].name + ' · ' + p.games + (p.games === 1 ? ' game' : ' games');
+            var label = platformLabel(id, P[id].name + ' · ' + p.games + (p.games === 1 ? ' game' : ' games'));
             els.totals.appendChild(stat(fmtHours(p.hours), label));
         });
     }
@@ -584,7 +714,7 @@
             titleText.appendChild(el('span', 'title', game.title));
             var badges = el('span', 'badges');
             game.platforms.forEach(function (id) {
-                badges.appendChild(el('span', 'badge badge-' + id, P[id].name));
+                badges.appendChild(platformBadge(id));
             });
             awardBadges(game).forEach(function (b) { badges.appendChild(b); });
             if (game.sample) badges.appendChild(el('span', 'badge badge-sample', 'sample'));
@@ -617,15 +747,24 @@
         renderTotals(result);
         Core.PLATFORM_ORDER.forEach(function (id) {
             if (!result.totals.platforms[id]) return;
-            var o = el('option', '', P[id].name);
-            o.value = id;
-            els.platform.appendChild(o);
+            var chip = el('label', 'chip');
+            var radio = el('input');
+            radio.type = 'radio';
+            radio.name = 'platform';
+            radio.value = id;
+            chip.appendChild(radio);
+            var face = el('span');
+            face.appendChild(platformIcon(id));
+            face.appendChild(document.createTextNode(P[id].name));
+            chip.appendChild(face);
+            els.platform.appendChild(chip);
         });
         var items = renderList(result.games);
 
         function update() {
             var q = els.search.value.trim().toLowerCase();
-            var platform = els.platform.value;
+            var picked = els.platform.querySelector('input:checked');
+            var platform = picked ? picked.value : '';
             var cmp = SORTS[els.sort.value];
             var sorted = items.slice().sort(function (a, b) {
                 return cmp(a._game, b._game) || a._game.title.localeCompare(b._game.title);

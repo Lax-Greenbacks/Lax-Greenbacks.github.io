@@ -198,7 +198,8 @@ reached from the homepage and Projects).
 - Collector changes: don't re-run the Xbox collector while an `a1/stats-*` branch is open; add the field so the next refresh
   fills it, and use cached/known data meanwhile. A missing image falls back to a neutral placeholder tile, never a broken image.
 
-### 21. [ ] Games page: console icons
+### 21. [~] Games page: console icons
+- A1: Simple Icons marks (v16.41.0, CC0, files unchanged in `img/icons/` with a credit note) drawn as CSS masks so they take the ink/teal colours. Game rows show the mark alone (`aria-label`/tooltip with the name; 3DS/Wii U show the Nintendo wordmark + "3DS"/"Wii U"); the totals, the breakdown and a new chip-style platform filter (radio buttons, keyboard arrows work) show mark + name. Codex wasn't installed, so Claude built and reviewed. Branch `a1/21-games-console-icons`.
 - Show platform symbols instead of (or next to) the text tags: Steam, Xbox, PlayStation, Nintendo (Switch/3DS/Wii U can share
   the Nintendo mark with a small text label).
 - Use the official brand marks from **Simple Icons** (simpleicons.org, CC0 SVG paths), saved locally as SVGs; don't hand-draw
