@@ -97,7 +97,7 @@ reached from the homepage and Projects).
   badge colours and all sorting, filtering, search and breakdowns unchanged. Branch `a1/8-games-revamp`.
 - Move `games.html` onto site.css and the shared nav/footer; keep sorting, filters, search and breakdowns working.
 
-### 9. [~] Revamp: tone down the green (do this FIRST, before the other pages)
+### 9. [x] Revamp: tone down the green (do this FIRST, before the other pages)
 - A1: site.css palette is now warm off-white/stone/charcoal with one green accent (`--accent`, hover `--accent-dark`); nav is charcoal with a green active pill; variables renamed (forest/fern/moss/sage -> charcoal/accent/line-strong) and the green hard-codes in Home/Melee/Games moved onto them. Branch `a1/9-tone-down-green`.
 - **Myles (Dec 15): "not super in love with the color choices, it's too much green."** Green stays his favorite,
   but as an **accent**, not the whole site.
@@ -108,22 +108,51 @@ reached from the homepage and Projects).
 - Still easy on the eyes: soft contrast for surfaces, text at WCAG AA or better. Check Home, Melee and Games after the change
   (screenshot each) and make sure nothing else hard-codes green outside the variables.
 
-### 10. [~] Revamp: Speedruns page
+### 10. [x] Revamp: Speedruns page
 - A1: on site.css + shared nav/footer, short intro, each run is a card (16:9 responsive video, game, category tags, time); add another `<article class="card run">` for a new run. Old copied styles removed. Branch `a1/10-speedruns-revamp`.
 - Move `speedrun.html` onto site.css and the shared nav/footer. Responsive video embed; room for more runs later.
 
-### 11. [~] Revamp: Projects page
+### 11. [x] Revamp: Projects page
 - A1: on site.css + shared nav/footer; project cards (Jurassic Portions, Frog Game) and demo cards (Tile RPG, Bounce Ball Wall) up top, both write-ups always visible below (text unchanged) with the sketch/final images side by side and the Frog Game scenes as a thumbnail gallery. Toggle script removed; homepage "Read the story"/"How I made it" now jump to the write-ups. Branch `a1/11-projects-revamp`.
 - Move `projects.html` onto site.css and the shared nav/footer. Project cards (Frog Game, Jurassic Portions, demos)
   instead of the hidden toggles; keep the write-ups.
 
-### 12. [ ] Revamp: game pages
-- `froggame.html`, `tilerpg.html`, `bounceballwall.html`: shared nav/footer and site.css around the game, without
-  changing how the games play. Check each still runs.
+### 12. [~] Delete Tile RPG; stop featuring Tile RPG and Bounce Ball Wall
+- _Done by Claude (manager session) on `a1/12-remove-tile-rpg`: deleted `tilerpg.html` and `TLRart/`, removed both demo
+  cards from the homepage and Projects. Bounce Ball Wall's page stays but isn't linked or featured anywhere. Stack on this branch._
 
-### 13. [ ] Refresh stats on a schedule
+### Feedback round (Myles, Dec 15) - do these in order, before anything else
+
+### 13. [ ] Melee page: character dropdown
+- Add a **character dropdown** next to the search box: "All characters", then every character in the data, each option
+  showing its portrait and name (custom accessible listbox: keyboard + screen reader friendly; on phones it can fall back to a
+  plain list). Picking one shows only sets against that character, combined with the text search.
+- **Bug to fix:** searching "falco" also shows Falcon. Character matching must be exact on the character name, not a
+  substring: the dropdown does exact matches, and the text search should match whole words for character names
+  (player and event names can stay substring matches).
+- Should look good: it's a showcase piece. Small portraits, tidy spacing, clear selected state.
+
+### 14. [ ] New color scheme (full freedom)
+- Myles still doesn't like the colors (too green before, still not right). **You have full freedom** to pick a scheme.
+- Audience: Myles himself, his friends, and job recruiters (game development). It should feel modern, confident and
+  professional with some personality: think a clean portfolio, not a themed fan page. Green is his favorite color but it does
+  **not** have to be in the palette; if used, only as a small accent.
+- Do it all through the variables in `css/site.css`; check Home, Projects, Games, Melee, Speedruns (screenshot each,
+  desktop and phone). Text contrast WCAG AA or better. Pick one direction and commit to it; explain the choice in one line.
+
+### 15. [ ] Short, plain copy everywhere
+- Myles: "not a fan of the large write-up attempting to seem quirky." Rewrite every page's text to be **short and to the
+  point**: plain statements, no jokes, no cute phrasing, no filler. One or two sentences per intro, short project blurbs
+  (what it is, tools, role, link). Long write-ups on Projects: cut to a few bullet facts each.
+- Keep facts accurate (from the current pages and ME.md); don't invent anything.
+
+### 17. [ ] Revamp: game pages
+- `froggame.html` only: shared nav/footer and site.css around the game, without changing how it plays. Check it still runs.
+  Leave `bounceballwall.html` as it is (kept but not linked anywhere).
+
+### 18. [ ] Refresh stats on a schedule
 - `tools/collect-all.js` runs whichever collectors have keys, then regenerates `data/gaming-stats.json`.
 - From then on, A1 runs it at the start of the first run each Monday and ships the updated data file on its own `a1/stats-<date>` branch.
 
-### 14. [ ] Repo hygiene
+### 19. [ ] Repo hygiene
 - Add `.gitignore` for `.vs/` and `*.psd`, and stop tracking `.vs/` and `Untitled-2.psd` (`git rm --cached`).
