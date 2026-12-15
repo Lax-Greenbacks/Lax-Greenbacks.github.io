@@ -154,7 +154,8 @@ reached from the homepage and Projects).
 - `froggame.html` only: shared nav/footer and site.css around the game, without changing how it plays. Check it still runs.
   Leave `bounceballwall.html` as it is (kept but not linked anywhere).
 
-### 18. [ ] Refresh stats on a schedule
+### 18. [~] Refresh stats on a schedule
+- A1: `tools/collect-all.js` runs each collector whose keys are non-empty (or only the ones named: `node tools/collect-all.js steam xbox`), redacts their output, then regenerates `data/gaming-stats.json` (drops malformed rows, sorts by platform then title so later diffs stay small, refuses to write if a key value is in it) and runs check-titles. A1.md now has the Monday refresh step. First run is included in this branch as its own commit: 438 games, 12,342 h. Branch `a1/18-collect-all`.
 - `tools/collect-all.js` runs whichever collectors have keys, then regenerates `data/gaming-stats.json`.
 - From then on, A1 runs it at the start of the first run each Monday and ships the updated data file on its own `a1/stats-<date>` branch.
 
