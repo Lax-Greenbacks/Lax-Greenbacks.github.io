@@ -17,7 +17,8 @@ Grow it: when Myles tells you something new about himself, add it here (in its o
 - Super Smash Bros. Melee: competes in tournaments, and tracks his sets since 2015 (e.g. Genesis 3, Genesis X).
 - Speedrunning.
 - Photography (Flickr, Instagram).
-- Making games: Frog Game, a tile RPG, bounce-ball, PuzzleGame, Alchemy Meadow.
+- Making games: Jurassic Portions (GMTK jam), Frog Game, PuzzleGame, Alchemy Meadow.
+  Don't feature Tile RPG (deleted) or Bounce Ball Wall (page kept, unlinked) anywhere.
 - _TODO: ask Myles for more (hobbies, favorite games, what he's working on now)._
 
 ## Look and feel
