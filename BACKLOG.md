@@ -148,6 +148,18 @@ reached from the homepage and Projects).
   (what it is, tools, role, link). Long write-ups on Projects: cut to a few bullet facts each.
 - Keep facts accurate (from the current pages and ME.md); don't invent anything.
 
+### 16. [ ] Games page: crowns for top 3, and completion badges
+- **Crowns (Myles, Dec 15):** a small crown next to the games ranked #1, #2 and #3 by total hours (after combining platforms
+  and the 2-hour rule): gold, silver, bronze. Use an original simple crown icon (inline SVG or CSS), with a tooltip/`aria-label`
+  like "Most played #1". They follow the all-platform ranking, not the current filter/sort.
+- **Completion badges:** show a clear badge on any game where Myles has **100% of the achievements** on a platform
+  (e.g. "100%" mastery badge), and a separate **"Platinum"** badge when a PlayStation platinum trophy is earned.
+  - PlayStation: update `tools/collect-psn.js` to record `"platinum": true` on a row when the chosen trophy list has
+    `earnedTrophies.platinum > 0`, re-run it, and have the page show the badge.
+  - Badges sit with the existing platform badges; on the per-platform breakdown, show them on the platform row they belong to.
+- "Mythic achievement": ask Myles what he means if ME.md/BACKLOG doesn't say by the time you start; don't guess.
+- Same style as the rest of the site (accent color, small and tidy). Check desktop and phone.
+
 ### 17. [ ] Revamp: game pages
 - `froggame.html` only: shared nav/footer and site.css around the game, without changing how it plays. Check it still runs.
   Leave `bounceballwall.html` as it is (kept but not linked anywhere).
