@@ -216,4 +216,5 @@ reached from the homepage and Projects).
 - A1 (Dec 14): Games page on phones: the completion bar now starts in line with the game title instead of under the box art. Branch `a1/22-polish-games-phone-rows`.
 - A1 (Dec 15): Homepage "Gaming stats" card: a quiet row of the Steam / Xbox / PlayStation / Switch marks (same Simple Icons files as the Games page) that turns teal on hover. Branch `a1/22-polish-home-platform-marks`.
 - A1 (Dec 15): Project cards (homepage "Featured projects" and the Projects page) rise 3px with a slightly deeper shadow on hover or keyboard focus, like the interest cards. No hover on touch screens; no movement with reduced motion. Branch `a1/22-polish-project-card-hover`.
+- A1 (Dec 15): "Back to top ↑" in the footer of the long pages (Games, Melee, Projects), and in-page links glide instead of jumping (off with reduced motion). Branch `a1/22-polish-back-to-top`.
 

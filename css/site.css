@@ -244,6 +244,8 @@ main { padding: 2.5rem 0 3rem; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
+    /* In-page links (footer "Back to top" on the long pages, Projects "Details", the skip link) glide instead of jumping. */
+    html { scroll-behavior: smooth; }
     .site-nav li a, .btn, .card { transition: background-color 0.15s ease, color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease; }
     .card.feature:focus-within, .card.project:focus-within { transform: translateY(-3px); }
 }
