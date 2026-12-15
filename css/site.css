@@ -63,6 +63,10 @@ h3 { font-size: 1.2rem; }
 
 p { margin: 0 0 1em; }
 
+/* Page title + one-line intro at the top of each inner page (left-aligned at every width) */
+.page-intro { margin-bottom: 1.75rem; }
+.page-intro p { color: var(--muted); max-width: 38rem; margin: 0; }
+
 a { color: var(--accent); text-underline-offset: 0.15em; }
 a:hover { color: var(--accent-dark); }
 
