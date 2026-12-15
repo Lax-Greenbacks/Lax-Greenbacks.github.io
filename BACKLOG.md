@@ -181,3 +181,34 @@ reached from the homepage and Projects).
 ### 19. [~] Repo hygiene
 - A1: `.gitignore` for `.vs/` and `*.psd`; `.vs/` (8 files) and `Untitled-2.psd` untracked with `git rm --cached` (still on disk here). Branch `a1/19-repo-hygiene`.
 - Add `.gitignore` for `.vs/` and `*.psd`, and stop tracking `.vs/` and `Untitled-2.psd` (`git rm --cached`).
+
+### Overnight round (Myles, Dec 14 night) - don't wait for him; he reviews in the morning
+
+### 20. [ ] Games page: box art
+- Show box/cover art for each game. **Performance first:** the list must stay fast with 400+ games, so either tiny lazy-loaded
+  thumbnails (`loading="lazy"`, fixed size, no layout shift) or the art only inside the expanded details. Pick what looks and
+  loads best; check on a phone.
+- Sources, by platform (store the image URL per row in the data, never a key or token):
+  - Steam: the public store CDN capsule/header image by app id (add `appid` to Steam rows in `collect-steam.js`).
+  - Xbox: the title's `displayImage` from OpenXBL title history (already fetched; no extra calls) in `collect-xbox.js`.
+  - PlayStation: the title image URL from the played-games / trophy lists in `collect-psn.js`.
+  - Nintendo: no API. Crop the cover art from Myles's own screenshots in `C:\Users\Myles\.a1\nintendo\` (the square cover
+    at the top left of each screen) into small images in the repo, e.g. `img/games/nintendo/<slug>.jpg`.
+- Collector changes: don't re-run the Xbox collector while an `a1/stats-*` branch is open; add the field so the next refresh
+  fills it, and use cached/known data meanwhile. A missing image falls back to a neutral placeholder tile, never a broken image.
+
+### 21. [ ] Games page: console icons
+- Show platform symbols instead of (or next to) the text tags: Steam, Xbox, PlayStation, Nintendo (Switch/3DS/Wii U can share
+  the Nintendo mark with a small text label).
+- Use the official brand marks from **Simple Icons** (simpleicons.org, CC0 SVG paths), saved locally as SVGs; don't hand-draw
+  your own versions of logos. Monochrome, matching the site's ink/accent colors, with `aria-label`/`title` text.
+- Also use them in the platform filter and the per-platform breakdown. Check desktop and phone.
+
+### 22. [ ] Ongoing polish (keep doing this when everything above is done)
+- Myles gave free rein overnight: "keep making improvements where you see fit; if I don't like them I'll say so."
+- Each run: pick 1-3 concrete, visible improvements to visuals or layout (spacing, typography, cards, nav on mobile, page
+  headers, footer, consistency between pages, small animations that respect `prefers-reduced-motion`, image quality, empty states).
+  One improvement per branch, stacked. Write one line per change under this task so Myles can review them in the morning.
+- Stay inside ME.md: professional for recruiters, personality for friends, short plain copy, current color scheme (refine,
+  don't replace it). Never change data, scores or facts. Never delete pages or features.
+
