@@ -1,3 +1,25 @@
 [
-  { "platform": "switch", "title": "Sample Game: Pine Party", "hours": 25, "achievementsEarned": null, "achievementsTotal": null, "lastPlayed": "2026-07-04", "source": "sample" }
+  {"platform": "switch", "title": "Animal Crossing: New Horizons", "hours": 315, "achievementsEarned": null, "achievementsTotal": null, "lastPlayed": "2026-02-22", "source": "nintendo-screenshot"},
+  {"platform": "switch", "title": "Super Smash Bros. Ultimate", "hours": 250, "achievementsEarned": null, "achievementsTotal": null, "lastPlayed": "2023-01-17", "source": "nintendo-screenshot"},
+  {"platform": "wiiu", "title": "Super Smash Bros. for Wii U", "hours": 240, "achievementsEarned": null, "achievementsTotal": null, "lastPlayed": null, "source": "nintendo-screenshot"},
+  {"platform": "switch", "title": "Pokémon UNITE", "hours": 185, "achievementsEarned": null, "achievementsTotal": null, "lastPlayed": "2022-09-04", "source": "nintendo-screenshot"},
+  {"platform": "3ds", "title": "Pokémon Y", "hours": 160, "achievementsEarned": null, "achievementsTotal": null, "lastPlayed": null, "source": "nintendo-screenshot"},
+  {"platform": "3ds", "title": "Animal Crossing: New Leaf", "hours": 140, "achievementsEarned": null, "achievementsTotal": null, "lastPlayed": null, "source": "nintendo-screenshot"},
+  {"platform": "switch", "title": "Fire Emblem: Fortune's Weave", "hours": 135, "achievementsEarned": null, "achievementsTotal": null, "lastPlayed": "2026-11-05", "source": "nintendo-screenshot"},
+  {"platform": "switch", "title": "Mario Kart 8 Deluxe", "hours": 135, "achievementsEarned": null, "achievementsTotal": null, "lastPlayed": "2025-06-04", "source": "nintendo-screenshot"},
+  {"platform": "switch", "title": "The Legend of Zelda: Tears of the Kingdom", "hours": 125, "achievementsEarned": null, "achievementsTotal": null, "lastPlayed": "2023-12-04", "source": "nintendo-screenshot"},
+  {"platform": "3ds", "title": "Pokémon Alpha Sapphire", "hours": 110, "achievementsEarned": null, "achievementsTotal": null, "lastPlayed": null, "source": "nintendo-screenshot"},
+  {"platform": "3ds", "title": "Pokémon X", "hours": 105, "achievementsEarned": null, "achievementsTotal": null, "lastPlayed": null, "source": "nintendo-screenshot"},
+  {"platform": "wiiu", "title": "Mario Kart 8", "hours": 95, "achievementsEarned": null, "achievementsTotal": null, "lastPlayed": null, "source": "nintendo-screenshot"},
+  {"platform": "3ds", "title": "Pokémon Sun", "hours": 85, "achievementsEarned": null, "achievementsTotal": null, "lastPlayed": null, "source": "nintendo-screenshot"},
+  {"platform": "switch", "title": "Minecraft", "hours": 85, "achievementsEarned": null, "achievementsTotal": null, "lastPlayed": "2023-03-26", "source": "nintendo-screenshot"},
+  {"platform": "switch", "title": "Mario Kart World", "hours": 85, "achievementsEarned": null, "achievementsTotal": null, "lastPlayed": "2026-03-07", "source": "nintendo-screenshot"},
+  {"platform": "switch", "title": "Clubhouse Games: 51 Worldwide Classics", "hours": 80, "achievementsEarned": null, "achievementsTotal": null, "lastPlayed": "2026-09-19", "source": "nintendo-screenshot"},
+  {"platform": "switch", "title": "The Legend of Zelda: Breath of the Wild", "hours": 75, "achievementsEarned": null, "achievementsTotal": null, "lastPlayed": "2023-12-04", "source": "nintendo-screenshot"},
+  {"platform": "switch", "title": "Pokémon Shield", "hours": 75, "achievementsEarned": null, "achievementsTotal": null, "lastPlayed": "2020-10-29", "source": "nintendo-screenshot"},
+  {"platform": "3ds", "title": "Fire Emblem Awakening", "hours": 60, "achievementsEarned": null, "achievementsTotal": null, "lastPlayed": null, "source": "nintendo-screenshot"},
+  {"platform": "switch", "title": "Pokémon: Let's Go, Pikachu!", "hours": 55, "achievementsEarned": null, "achievementsTotal": null, "lastPlayed": "2026-04-15", "source": "nintendo-screenshot"},
+  {"platform": "wiiu", "title": "Splatoon", "hours": 55, "achievementsEarned": null, "achievementsTotal": null, "lastPlayed": null, "source": "nintendo-screenshot"},
+  {"platform": "switch", "title": "Hades II", "hours": 55, "achievementsEarned": null, "achievementsTotal": null, "lastPlayed": "2025-10-15", "source": "nintendo-screenshot"},
+  {"platform": "switch", "title": "Donkey Kong Bananza", "hours": 50, "achievementsEarned": null, "achievementsTotal": null, "lastPlayed": "2026-05-26", "source": "nintendo-screenshot"}
 ]

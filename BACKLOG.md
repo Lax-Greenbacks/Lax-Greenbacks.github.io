@@ -61,7 +61,8 @@ Status: `[ ]` todo · `[~]` branch pushed, waiting on Myles · `[x]` merged
   from `C:\Users\Myles\.a1\keys.env` (outside the repo). Played games with play duration, trophy titles with progress %.
 - The NPSSO token is effectively a password: never log, print or commit it.
 
-### 5. [ ] Nintendo hours from screenshots (Switch, 3DS, Wii U)
+### 5. [~] Nintendo hours from screenshots (Switch, 3DS, Wii U)
+- _Done by Claude (manager session) from 23 screenshots (IMG_8082-8105): 14 Switch, 6 3DS, 3 Wii U games, 2,755 h, in `data/manual-games.json`. Hours are the app's "N hr. or more" minimums; 3DS/Wii U screens have no last-played date. Switch 2 games are filed under Switch. Sample rows removed. To add more: drop new screenshots in the folder and re-run this task._
 - Nintendo has no API. Myles's Nintendo Store app shows play history with hours for Switch, 3DS and Wii U.
 - Myles drops screenshots of that play-history screen into `C:\Users\Myles\.a1\nintendo\` (outside the repo;
   screenshots may show account details, so never copy them into the repo).
