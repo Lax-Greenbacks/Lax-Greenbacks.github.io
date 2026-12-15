@@ -157,7 +157,13 @@ reached from the homepage and Projects).
   - PlayStation: update `tools/collect-psn.js` to record `"platinum": true` on a row when the chosen trophy list has
     `earnedTrophies.platinum > 0`, re-run it, and have the page show the badge.
   - Badges sit with the existing platform badges; on the per-platform breakdown, show them on the platform row they belong to.
-- "Mythic achievement": ask Myles what he means if ME.md/BACKLOG doesn't say by the time you start; don't guess.
+- **Mythic (Xbox):** Myles says "mythic" is Xbox's new platinum-trophy equivalent. Show a **"Mythic"** badge on Xbox games
+  where he has earned it, styled to match "Platinum".
+  - Find how OpenXBL exposes it: look at the fields of a few of his achievement responses
+    (`/achievements/title/<titleId>` and the title history), e.g. a rarity/category/type value of "Mythic". Read them
+    without printing the API key. Record `"mythic": true` on the Xbox row in `tools/collect-xbox.js` when earned.
+  - Mind the OpenXBL hourly limit: only check titles that are already 100% or near it, using the cache.
+  - If the API doesn't expose it, don't invent it: leave Xbox with the 100% badge only and say so in the report.
 - Same style as the rest of the site (accent color, small and tidy). Check desktop and phone.
 
 ### 17. [ ] Revamp: game pages
