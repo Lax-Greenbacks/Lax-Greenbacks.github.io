@@ -218,4 +218,5 @@ reached from the homepage and Projects).
 - A1 (Dec 15): Project cards (homepage "Featured projects" and the Projects page) rise 3px with a slightly deeper shadow on hover or keyboard focus, like the interest cards. No hover on touch screens; no movement with reduced motion. Branch `a1/22-polish-project-card-hover`.
 - A1 (Dec 15): "Back to top ↑" in the footer of the long pages (Games, Melee, Projects), and in-page links glide instead of jumping (off with reduced motion). Branch `a1/22-polish-back-to-top`.
 - A1 (Dec 15): Short pages (Speedruns, Frog Game) keep the footer at the bottom of the window instead of leaving a grey gap under it. Branch `a1/22-polish-sticky-footer`.
+- A1 (Dec 15): Melee page on wider screens: the table's column headings (Opponent, Character, ...) stay at the top of the window while scrolling the 134 sets. Phones keep the card layout. Branch `a1/22-polish-melee-sticky-head`.
 

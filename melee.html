@@ -125,6 +125,15 @@
         #melee tbody tr:hover { background: var(--surface-2); }
         #melee tbody tr:last-child td { border-bottom: 0; }
 
+        /* Wide screens: the column headings stay at the top of the window while scrolling the long list of sets.
+           overflow: clip keeps the rounded corners without making the card a scroll box (which would stop the sticking). */
+        @supports (overflow: clip) {
+            @media (min-width: 641px) {
+                .table-card { overflow: clip; }
+                #melee thead th { position: sticky; top: 0; z-index: 1; }
+            }
+        }
+
         /* Result badges */
         .badge {
             display: inline-block;
