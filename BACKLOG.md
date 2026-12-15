@@ -178,5 +178,6 @@ reached from the homepage and Projects).
 - `tools/collect-all.js` runs whichever collectors have keys, then regenerates `data/gaming-stats.json`.
 - From then on, A1 runs it at the start of the first run each Monday and ships the updated data file on its own `a1/stats-<date>` branch.
 
-### 19. [ ] Repo hygiene
+### 19. [~] Repo hygiene
+- A1: `.gitignore` for `.vs/` and `*.psd`; `.vs/` (8 files) and `Untitled-2.psd` untracked with `git rm --cached` (still on disk here). Branch `a1/19-repo-hygiene`.
 - Add `.gitignore` for `.vs/` and `*.psd`, and stop tracking `.vs/` and `Untitled-2.psd` (`git rm --cached`).

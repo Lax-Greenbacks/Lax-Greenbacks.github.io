@@ -1,0 +1,5 @@
+# Visual Studio workspace files
+.vs/
+
+# Photoshop source files (keep them locally, not on the site)
+*.psd
