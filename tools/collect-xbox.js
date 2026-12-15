@@ -176,6 +176,25 @@ async function main() {
         };
     });
 
+    // Several Xbox titles can be one game (Minecraft, Minecraft for Windows, Minecraft: Xbox 360 Edition) and they
+    // report the same shared playtime. Merge them into one row: hours counted once (the largest), the achievement
+    // list with the best completion, the latest play date. Adding them up would count the same hours two or three times.
+    const merged = new Map();
+    for (const r of rows) {
+        const k = Core.normalizeTitle(r.title);
+        const m = merged.get(k);
+        if (!m) { merged.set(k, Object.assign({}, r)); continue; }
+        if (r.title.length < m.title.length) m.title = r.title;
+        if (r.hours != null && (m.hours == null || r.hours > m.hours)) m.hours = r.hours;
+        const pct = (x) => (x.achievementsTotal > 0 ? x.achievementsEarned / x.achievementsTotal : -1);
+        if (pct(r) > pct(m)) { m.achievementsEarned = r.achievementsEarned; m.achievementsTotal = r.achievementsTotal; }
+        if (r.lastPlayed && (!m.lastPlayed || r.lastPlayed > m.lastPlayed)) m.lastPlayed = r.lastPlayed;
+    }
+    const mergedCount = rows.length - merged.size;
+    rows.length = 0;
+    rows.push(...merged.values());
+    if (mergedCount) log('Xbox: merged ' + mergedCount + ' duplicate edition rows into the same game.');
+
     const total = writePlatformRows('xbox', rows);
     log('Xbox: ' + titles.length + ' titles, ' + rows.length + ' kept, ' + skipped.length + ' left out. ' +
         fetched + ' calls this run. Not fetched yet: hours for ' + missingHours + ', achievement totals for ' + missingTotals +

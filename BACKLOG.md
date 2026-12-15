@@ -55,7 +55,8 @@ Status: `[ ]` todo · `[~]` branch pushed, waiting on Myles · `[x]` merged
 - `tools/collect-xbox.js` using OpenXBL (xbl.io) with `OPENXBL_API_KEY` from `C:\Users\Myles\.a1\keys.env` (outside the repo). Title history + achievements per title;
   minutes played where the API gives them (leave hours null when it doesn't and show "—").
 
-### 4. [ ] PlayStation collector
+### 4. [~] PlayStation collector
+- _Built by Claude (manager session): `tools/collect-psn.js`, no npm packages. Hours from the PS4/PS5 played list (PS4+PS5 versions added together), trophies matched to each game through Sony's own title-to-trophy-list link, best list shown; PS3/Vita trophy lists kept with hours unknown. Also fixed the Xbox collector counting editions of one game (Minecraft x3, Resident Evil 4 x2) several times._
 - `tools/collect-psn.js` with the `psn-api` npm package (the one allowed dependency, in `tools/package.json`), using `PSN_NPSSO`
   from `C:\Users\Myles\.a1\keys.env` (outside the repo). Played games with play duration, trophy titles with progress %.
 - The NPSSO token is effectively a password: never log, print or commit it.
