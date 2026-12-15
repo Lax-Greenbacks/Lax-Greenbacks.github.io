@@ -271,11 +271,26 @@
             vertical-align: -3px;
         }
         .crown svg { display: block; width: 100%; height: 100%; }
+        .crown-slot:empty { display: none; }
         .crown-1 { color: #b7791f; }
         .crown-2 { color: #7a8494; }
         .crown-3 { color: #a0582a; }
 
         .breakdown .badge { margin-left: 6px; }
+
+        /* Metacritic score: a small square in Metacritic's own green / yellow / red, softened. */
+        .badge-meta {
+            min-width: 26px;
+            text-align: center;
+            font-variant-numeric: tabular-nums;
+            font-weight: 800;
+            border-radius: 5px;
+        }
+        .meta-good { background: #2f8a3e; color: #fff; border-color: #2f8a3e; }
+        .meta-mixed { background: #f2c94c; color: #3d2f00; border-color: #e3b833; }
+        .meta-bad { background: #c9423a; color: #fff; border-color: #c9423a; }
+        .meta-link { margin: 0.6rem 0 0.2rem; font-size: 0.92rem; color: var(--muted); }
+        .meta-link a { font-weight: 600; }
         .breakdown .platform .picon { color: var(--charcoal); }
 
         .stat .count {
@@ -466,6 +481,7 @@
             <select id="game-sort">
                 <option value="hours">Most hours</option>
                 <option value="completion">Highest completion</option>
+                <option value="metacritic">Metacritic score</option>
                 <option value="name">Name (A&ndash;Z)</option>
                 <option value="recent">Recently played</option>
             </select>
@@ -486,7 +502,9 @@
         A game played on more than one platform is one row with the hours added up; open it to see each platform.
         Achievements aren't added across platforms: a row shows its best platform's completion.
         Nintendo platforms have no achievements, so they show &ldquo;&mdash;&rdquo;.
-        Crowns mark the three most-played games overall. &ldquo;100%&rdquo; means every achievement on a platform;
+        Picking a platform shows and sorts by hours on that platform only.
+        Crowns mark the three most-played games overall, or on the platform you pick.
+        Metacritic scores come from the Steam store, so most console-only games don't have one. &ldquo;100%&rdquo; means every achievement on a platform;
         Platinum (PlayStation) and Mythic (Xbox) are the platforms' own top awards.</p>
 </main>
 
@@ -633,8 +651,8 @@
     var CROWN_PATH = 'M3 8.5 7.5 12 12 5l4.5 7L21 8.5 19.2 18H4.8z M5 19.5h14V21H5z';
     var SVG_NS = 'http://www.w3.org/2000/svg';
 
-    function crownIcon(rank) {
-        var label = 'Most played #' + rank;
+    function crownIcon(rank, platform) {
+        var label = 'Most played' + (platform ? ' on ' + P[platform].name : '') + ' #' + rank;
         var wrap = el('span', 'crown crown-' + rank);
         wrap.setAttribute('role', 'img');
         wrap.setAttribute('aria-label', label);
@@ -687,6 +705,27 @@
         return box;
     }
 
+    function metaClass(score) {
+        return score >= 75 ? 'meta-good' : score >= 50 ? 'meta-mixed' : 'meta-bad';
+    }
+
+    function metaBadge(game) {
+        var b = el('span', 'badge badge-meta ' + metaClass(game.metacritic), String(game.metacritic));
+        b.setAttribute('role', 'img');
+        b.setAttribute('aria-label', 'Metacritic score ' + game.metacritic);
+        b.title = 'Metacritic score';
+        return b;
+    }
+
+    function metaLink(game) {
+        var p = el('p', 'meta-link');
+        var a = el('a', '', 'Metacritic ' + game.metacritic);
+        a.href = 'https://www.metacritic.com/search/' + encodeURIComponent(game.title) + '/';
+        a.rel = 'noopener';
+        p.appendChild(a);
+        return p;
+    }
+
     function hoverText(game) {
         return game.breakdown.map(function (b) {
             return P[b.platform].name + ': ' + fmtHours(b.hours) +
@@ -720,13 +759,15 @@
             titleCell.appendChild(artThumb(game));
             var titleText = el('span', 'title-text');
             titleCell.appendChild(titleText);
-            if (game.crown) titleText.appendChild(crownIcon(game.crown));
+            var crownSlot = el('span', 'crown-slot');
+            titleText.appendChild(crownSlot);
             titleText.appendChild(el('span', 'title', game.title));
             var badges = el('span', 'badges');
             game.platforms.forEach(function (id) {
                 badges.appendChild(platformBadge(id));
             });
             awardBadges(game).forEach(function (b) { badges.appendChild(b); });
+            if (game.metacritic != null) badges.appendChild(metaBadge(game));
             if (game.sample) badges.appendChild(el('span', 'badge badge-sample', 'sample'));
             titleText.appendChild(badges);
             summary.appendChild(titleCell);
@@ -734,11 +775,14 @@
             var hours = el('span', 'hours', fmtHours(game.hours));
             if (game.hours !== null && !game.hoursComplete) hours.textContent += '+';
             summary.appendChild(hours);
+            li._hoursEl = hours;
             summary.appendChild(completionCell(game.completion));
 
             details.appendChild(summary);
             details.appendChild(breakdownTable(game));
+            if (game.metacritic != null) details.appendChild(metaLink(game));
             li.appendChild(details);
+            li._crownSlot = crownSlot;
             li._game = game;
             li._search = (game.title + ' ' + game.breakdown.map(function (b) { return b.title; }).join(' ')).toLowerCase();
             els.list.appendChild(li);
@@ -749,6 +793,7 @@
     var SORTS = {
         hours: function (a, b) { return (b.hours === null ? -1 : b.hours) - (a.hours === null ? -1 : a.hours); },
         completion: function (a, b) { return (b.completion === null ? -1 : b.completion) - (a.completion === null ? -1 : a.completion); },
+        metacritic: function (a, b) { return (b.metacritic == null ? -1 : b.metacritic) - (a.metacritic == null ? -1 : a.metacritic); },
         name: function (a, b) { return a.title.localeCompare(b.title); },
         recent: function (a, b) { return (b.lastPlayed || '').localeCompare(a.lastPlayed || ''); }
     };
@@ -771,13 +816,46 @@
         });
         var items = renderList(result.games);
 
+        // Hours on one platform (all platforms when none is picked).
+        function hoursOn(game, platform) {
+            if (!platform) return game.hours;
+            var known = game.breakdown.filter(function (b) { return b.platform === platform && b.hours !== null; });
+            return known.length ? known.reduce(function (s, b) { return s + b.hours; }, 0) : null;
+        }
+
+        // Crowns: the three most-played games overall, or on the picked platform. Ties go alphabetically.
+        var crownedFor;
+        function placeCrowns(platform) {
+            if (crownedFor === platform) return;
+            crownedFor = platform;
+            var ranked = items.filter(function (li) { return hoursOn(li._game, platform) !== null; })
+                .sort(function (a, b) {
+                    return hoursOn(b._game, platform) - hoursOn(a._game, platform) || a._game.title.localeCompare(b._game.title);
+                }).slice(0, 3);
+            items.forEach(function (li) { li._crownSlot.textContent = ''; });
+            ranked.forEach(function (li, i) { li._crownSlot.appendChild(crownIcon(i + 1, platform)); });
+        }
+
         function update() {
             var q = els.search.value.trim().toLowerCase();
             var picked = els.platform.querySelector('input:checked');
             var platform = picked ? picked.value : '';
+            placeCrowns(platform);
             var cmp = SORTS[els.sort.value];
+            // With a platform picked, "Most hours" ranks by (and rows show) hours on that platform only.
+            var byPlatformHours = platform && els.sort.value === 'hours';
             var sorted = items.slice().sort(function (a, b) {
-                return cmp(a._game, b._game) || a._game.title.localeCompare(b._game.title);
+                var d = byPlatformHours
+                    ? (hoursOn(b._game, platform) === null ? -1 : hoursOn(b._game, platform)) -
+                      (hoursOn(a._game, platform) === null ? -1 : hoursOn(a._game, platform))
+                    : cmp(a._game, b._game);
+                return d || a._game.title.localeCompare(b._game.title);
+            });
+            items.forEach(function (li) {
+                var g = li._game;
+                var h = hoursOn(g, platform);
+                li._hoursEl.textContent = fmtHours(h) + (!platform && h !== null && !g.hoursComplete ? '+' : '');
+                li._hoursEl.title = platform && g.platforms.length > 1 ? 'Hours on ' + P[platform].name + ' (' + fmtHours(g.hours) + ' in all)' : '';
             });
             var shown = 0;
             sorted.forEach(function (li) {
@@ -803,10 +881,15 @@
         getJSON('data/gaming-stats.json'),
         getJSON('data/manual-games.json', []),
         getJSON('data/title-aliases.json', {}),
-        getJSON('data/game-art.json', {})
+        getJSON('data/game-art.json', {}),
+        getJSON('data/metacritic.json', {})
     ]).then(function (data) {
         var rows = Core.attachArt(data[0].concat(data[1]), data[3]);
         var result = Core.combine(rows, data[2]);
+        result.games.forEach(function (g) {
+            var m = data[4][g.key];
+            g.metacritic = m && typeof m.score === 'number' ? m.score : null;
+        });
         if (rows.some(function (r) { return r.source === 'sample'; })) {
             els.notice.textContent = 'Some rows are sample data (marked “sample”) until the real stats are collected.';
             els.notice.hidden = false;

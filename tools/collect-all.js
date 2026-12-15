@@ -106,6 +106,12 @@ function main() {
     log('Checking for titles that may need an alias...');
     runNode('check-titles.js', 'check-titles');
 
+    // Metacritic scores (public Steam store search, no key; cached, so only new games are looked up).
+    if (!only.length) {
+        log('Looking up Metacritic scores for new games...');
+        runNode('collect-metacritic.js', 'metacritic');
+    }
+
     log('');
     log('Ran: ' + (ran.join(', ') || 'none'));
     if (skipped.length) log('Skipped: ' + skipped.join('; '));
