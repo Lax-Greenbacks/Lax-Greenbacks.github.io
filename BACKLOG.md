@@ -219,4 +219,5 @@ reached from the homepage and Projects).
 - A1 (Dec 15): "Back to top ↑" in the footer of the long pages (Games, Melee, Projects), and in-page links glide instead of jumping (off with reduced motion). Branch `a1/22-polish-back-to-top`.
 - A1 (Dec 15): Short pages (Speedruns, Frog Game) keep the footer at the bottom of the window instead of leaving a grey gap under it. Branch `a1/22-polish-sticky-footer`.
 - A1 (Dec 15): Melee page on wider screens: the table's column headings (Opponent, Character, ...) stay at the top of the window while scrolling the 134 sets. Phones keep the card layout. Branch `a1/22-polish-melee-sticky-head`.
+- A1 (Dec 15): Homepage tagline on phones: "Game developer" and "University of Utah graduate" sit on their own lines, so the Utah logo no longer drops onto a line by itself. Desktop unchanged. Branch `a1/22-polish-hero-tagline`.
 

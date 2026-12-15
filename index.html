@@ -58,6 +58,13 @@
             margin-bottom: 1rem;
         }
         .hero-tagline img { width: 1.1em; height: auto; vertical-align: -0.15em; margin-left: 0.3em; }
+        /* Each half of the tagline stays on one line (the Utah logo never drops on its own);
+           on phones the two halves stack and the dot goes. */
+        .tag-part { white-space: nowrap; }
+        @media (max-width: 480px) {
+            .tag-part { display: block; }
+            .tag-sep { display: none; }
+        }
         .hero-intro { max-width: 38rem; }
         .hero-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.25rem; }
 
@@ -143,7 +150,7 @@
         <img class="hero-photo" src="img/home/me.jpg" width="220" height="220" alt="Myles smiling in a garden, wearing glasses and a tropical shirt">
         <div>
             <h1 id="hero-title">Myles Barrett</h1>
-            <p class="hero-tagline">Game developer · University of Utah graduate<img src="theu.png" alt="" width="20" height="25"></p>
+            <p class="hero-tagline"><span class="tag-part">Game developer</span><span class="tag-sep"> · </span><span class="tag-part">University of Utah graduate<img src="theu.png" alt="" width="20" height="25"></span></p>
             <p class="hero-intro">I make games, from game jam entries to browser puzzles.
                 I also compete in Super Smash Bros. Melee, speedrun and take photos.</p>
             <div class="hero-actions">
