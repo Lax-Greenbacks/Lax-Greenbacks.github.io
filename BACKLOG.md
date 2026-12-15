@@ -149,7 +149,8 @@ reached from the homepage and Projects).
   (what it is, tools, role, link). Long write-ups on Projects: cut to a few bullet facts each.
 - Keep facts accurate (from the current pages and ME.md); don't invent anything.
 
-### 17. [ ] Revamp: game pages
+### 17. [~] Revamp: game pages
+- A1: `froggame.html` on site.css + shared nav/footer, short intro linking to the write-up, game in one card (timer bar, responsive scene image, labelled input + Enter button, scene text announced to screen readers). Game script byte-for-byte unchanged; played through to the win screen. The input's "Type something..." is now a placeholder, so you no longer have to delete it first. Branch `a1/17-froggame-page`.
 - `froggame.html` only: shared nav/footer and site.css around the game, without changing how it plays. Check it still runs.
   Leave `bounceballwall.html` as it is (kept but not linked anywhere).
 
