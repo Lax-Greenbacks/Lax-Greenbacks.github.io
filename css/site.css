@@ -1,26 +1,30 @@
 /* Shared styles for www.mylesbarrett.com.
-   Warm neutrals with one green accent, soft backgrounds, readable text (WCAG AA). Pages add only what is unique to them. */
+   Cool slate neutrals, a near-black ink nav and one deep teal accent; clean sans type. Text WCAG AA or better.
+   Pages add only what is unique to them. */
 
 :root {
-    /* Warm neutral base; green is the accent only (links, buttons, active nav, focus, progress, small badges). */
-    --bg: #f6f4ef;          /* warm off-white page */
+    /* Neutral slate base; teal is the one accent (links, buttons, active nav, focus, progress, small badges). */
+    --bg: #f6f7f9;          /* cool off-white page */
     --surface: #ffffff;     /* cards */
-    --surface-2: #efebe4;   /* light stone panels */
-    --line: #e0dad0;
-    --line-strong: #cbc3b6; /* input borders, photo rings */
-    --ink: #2a2b2c;         /* body text, ~13:1 on --bg */
-    --muted: #5f5a52;       /* warm-gray secondary text, ~6:1 on --bg */
-    --charcoal: #2d2f31;    /* nav, headings */
-    --on-dark: #f3f1ec;     /* text on the charcoal nav */
-    --accent: #3d6b35;      /* the one green: ~5.7:1 on --bg, white text on it ~6.3:1 */
-    --accent-dark: #2c5227; /* hover shade of the accent */
-    --accent-soft: #e4eedd; /* tiny tinted badges only, never large areas */
-    --row-alt: #faf8f4;     /* zebra rows */
+    --surface-2: #eef0f3;   /* light slate panels, footer */
+    --line: #e2e5ea;
+    --line-strong: #c9ced6; /* input borders, photo rings */
+    --ink: #1b1e24;         /* body text, ~15.6:1 on --bg */
+    --muted: #565d6b;       /* secondary text, ~6.2:1 on --bg, 5.8:1 on --surface-2 */
+    --charcoal: #161a21;    /* ink: nav, headings (name kept so pages don't change) */
+    --on-dark: #e9ecf1;     /* text on the ink nav, ~14.7:1 */
+    --accent: #0f766e;      /* deep teal: ~5.1:1 on --bg, white text on it ~5.5:1 */
+    --accent-dark: #0b5953; /* hover shade of the accent */
+    --accent-soft: #dcf1ee; /* tiny tinted badges only, never large areas */
+    --row-alt: #f9fafb;     /* zebra rows */
+    --loss-bg: #eef0f3;     /* neutral "loss" badge */
+    --loss-ink: #4a5160;
 
     --font-body: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-    --font-head: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    --font-head: "Segoe UI Variable Display", "SF Pro Display", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
     --radius: 12px;
-    --shadow: 0 1px 2px rgba(40, 36, 30, 0.06), 0 4px 14px rgba(40, 36, 30, 0.06);
+    --shadow: 0 1px 2px rgba(16, 24, 40, 0.05), 0 4px 14px rgba(16, 24, 40, 0.06);
+    --shadow-pop: 0 10px 28px rgba(16, 24, 40, 0.16);
     --max: 1040px;
 }
 
@@ -47,7 +51,7 @@ h1, h2, h3 {
     line-height: 1.2;
     margin: 0 0 0.5em;
 }
-h1 { font-size: clamp(2rem, 5vw, 2.9rem); letter-spacing: -0.01em; }
+h1 { font-size: clamp(2rem, 5vw, 2.9rem); letter-spacing: -0.025em; }
 h2 { font-size: clamp(1.45rem, 3vw, 1.85rem); }
 h3 { font-size: 1.2rem; }
 

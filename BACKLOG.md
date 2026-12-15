@@ -133,7 +133,8 @@ reached from the homepage and Projects).
   (player and event names can stay substring matches).
 - Should look good: it's a showcase piece. Small portraits, tidy spacing, clear selected state.
 
-### 14. [ ] New color scheme (full freedom)
+### 14. [~] New color scheme (full freedom)
+- A1: Cool slate neutrals, near-black ink nav, one deep teal accent (`#0f766e`, a nod to green without being green), and clean sans headings instead of the serif: reads like a modern portfolio. All through site.css variables (+ theme-color and Melee's loss badge/dropdown shadow moved onto variables). Every text pair AA or better. Branch `a1/14-color-scheme`.
 - Myles still doesn't like the colors (too green before, still not right). **You have full freedom** to pick a scheme.
 - Audience: Myles himself, his friends, and job recruiters (game development). It should feel modern, confident and
   professional with some personality: think a clean portfolio, not a themed fan page. Green is his favorite color but it does

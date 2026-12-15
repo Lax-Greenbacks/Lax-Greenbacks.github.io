@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="Myles Barrett's Super Smash Bros. Melee tournament sets since 2015, searchable by opponent, character or event.">
-    <meta name="theme-color" content="#2d2f31">
+    <meta name="theme-color" content="#161a21">
     <title>Melee | Myles D. Barrett</title>
     <link rel="icon" type="image/png" href="redhead.png">
     <link rel="stylesheet" href="css/site.css">
@@ -81,7 +81,7 @@
             background: var(--surface);
             border: 1px solid var(--line-strong);
             border-radius: 10px;
-            box-shadow: 0 10px 28px rgba(40, 36, 30, 0.16);
+            box-shadow: var(--shadow-pop);
         }
         .char-list:focus { outline: none; }
         .char-option {
@@ -136,7 +136,7 @@
             text-align: center;
         }
         .badge-win { background: var(--accent-soft); color: var(--accent-dark); }
-        .badge-loss { background: #ece6dc; color: #4a3f30; }
+        .badge-loss { background: var(--loss-bg); color: var(--loss-ink); }
         .result { white-space: nowrap; }
 
         /* Character portraits */
