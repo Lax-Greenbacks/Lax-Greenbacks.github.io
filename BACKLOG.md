@@ -71,18 +71,18 @@ Status: `[ ]` todo · `[~]` branch pushed, waiting on Myles · `[x]` merged
 - List anything unreadable or ambiguous in the report instead of guessing.
 - Re-run whenever new screenshots appear (newer files win for the same game). If the folder is empty, skip and remind Myles.
 
-### 6. [ ] Refresh stats on a schedule
-- `tools/collect-all.js` runs whichever collectors have keys, then regenerates `data/gaming-stats.json`.
-- From then on, A1 runs it at the start of the first run each Monday and ships the updated data file on its own `a1/stats-<date>` branch.
-
-### 7. [ ] Full site visual revamp
-- After the gaming page and its collectors are working: **a full visual revamp of the whole site.**
+### 6. [ ] Full site visual revamp
+- **Start now (Myles, Dec 14):** a full visual revamp of the whole site. Get something working first; details get ironed out after.
 - One shared `css/site.css`: natural greens, easy on the eyes, good typography; remove the copied `<style>` blocks.
 - Shared nav on every page (including Games), works on mobile.
 - Homepage: short intro (game dev, University of Utah grad), featured projects, interests (Melee, speedrunning,
   photography, gaming stats). Follow the privacy rules in ME.md.
 - Do it page by page, one task per page (homepage, then melee, games, speedrun, projects, game pages): split this
   into numbered tasks here before starting.
+
+### 7. [ ] Refresh stats on a schedule
+- `tools/collect-all.js` runs whichever collectors have keys, then regenerates `data/gaming-stats.json`.
+- From then on, A1 runs it at the start of the first run each Monday and ships the updated data file on its own `a1/stats-<date>` branch.
 
 ### 8. [ ] Repo hygiene
 - Add `.gitignore` for `.vs/` and `*.psd`, and stop tracking `.vs/` and `Untitled-2.psd` (`git rm --cached`).
