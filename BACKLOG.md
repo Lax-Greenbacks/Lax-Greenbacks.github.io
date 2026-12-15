@@ -79,7 +79,7 @@ site.css now covers (keep only what is unique to the page), check phone width.
 Shared nav: Home · Projects · Games · Melee · Speedruns (Instagram, Flickr and email moved to the footer; Frog Game is
 reached from the homepage and Projects).
 
-### 6. [~] Revamp: shared site.css, shared nav, homepage
+### 6. [x] Revamp: shared site.css, shared nav, homepage
 - A1: `css/site.css` (palette, typography, nav, cards, buttons, footer), new `index.html` (intro, featured projects,
   interests with a live gaming-hours stat, contact), web-sized images in `img/home/`. Branch `a1/6-homepage-revamp`.
 - One shared `css/site.css`: natural greens, easy on the eyes, good typography.
@@ -87,30 +87,40 @@ reached from the homepage and Projects).
 - Homepage: short intro (game dev, University of Utah grad), featured projects, interests (Melee, speedrunning,
   photography, gaming stats). Follow the privacy rules in ME.md.
 
-### 7. [~] Revamp: Melee page
+### 7. [x] Revamp: Melee page
 - A1: on site.css + shared nav/footer, intro with the logo, search in a card, table restyled (phone cards kept),
   "Player" column renamed "Opponent". Also fixed site.css so pages get top spacing under the nav. Branch `a1/7-melee-revamp`.
 - Move `melee.html` onto site.css and the shared nav/footer; keep search and portraits working.
 
-### 8. [~] Revamp: Games page
+### 8. [x] Revamp: Games page
 - A1: on site.css + shared nav/footer, intro restyled, totals/list/controls moved to the shared palette; platform
   badge colours and all sorting, filtering, search and breakdowns unchanged. Branch `a1/8-games-revamp`.
 - Move `games.html` onto site.css and the shared nav/footer; keep sorting, filters, search and breakdowns working.
 
-### 9. [ ] Revamp: Speedruns page
+### 9. [ ] Revamp: tone down the green (do this FIRST, before the other pages)
+- **Myles (Dec 15): "not super in love with the color choices, it's too much green."** Green stays his favorite,
+  but as an **accent**, not the whole site.
+- In `css/site.css` (the palette variables), change the base to warm neutrals: off-white / light stone page background,
+  white cards, charcoal (not green) text, warm-gray secondary text and borders, and a neutral dark nav (charcoal, not forest).
+- Keep **one natural green accent** (plus at most one darker shade for hover) for: links, buttons, the active nav item,
+  focus rings, progress bars, small badges. No green backgrounds on large areas, no green-tinted panels.
+- Still easy on the eyes: soft contrast for surfaces, text at WCAG AA or better. Check Home, Melee and Games after the change
+  (screenshot each) and make sure nothing else hard-codes green outside the variables.
+
+### 10. [ ] Revamp: Speedruns page
 - Move `speedrun.html` onto site.css and the shared nav/footer. Responsive video embed; room for more runs later.
 
-### 10. [ ] Revamp: Projects page
+### 11. [ ] Revamp: Projects page
 - Move `projects.html` onto site.css and the shared nav/footer. Project cards (Frog Game, Jurassic Portions, demos)
   instead of the hidden toggles; keep the write-ups.
 
-### 11. [ ] Revamp: game pages
+### 12. [ ] Revamp: game pages
 - `froggame.html`, `tilerpg.html`, `bounceballwall.html`: shared nav/footer and site.css around the game, without
   changing how the games play. Check each still runs.
 
-### 12. [ ] Refresh stats on a schedule
+### 13. [ ] Refresh stats on a schedule
 - `tools/collect-all.js` runs whichever collectors have keys, then regenerates `data/gaming-stats.json`.
 - From then on, A1 runs it at the start of the first run each Monday and ships the updated data file on its own `a1/stats-<date>` branch.
 
-### 13. [ ] Repo hygiene
+### 14. [ ] Repo hygiene
 - Add `.gitignore` for `.vs/` and `*.psd`, and stop tracking `.vs/` and `Untitled-2.psd` (`git rm --cached`).
