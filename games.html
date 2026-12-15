@@ -321,7 +321,8 @@
             }
             .game summary .title-cell { grid-area: title; }
             .game summary .hours { grid-area: hours; }
-            .game summary .completion { grid-area: completion; }
+            /* line the bar up with the title, not the box art (44px art + 12px gap) */
+            .game summary .completion { grid-area: completion; margin-left: 56px; }
             .game summary::after { grid-area: arrow; }
             .breakdown { font-size: 13px; }
             .breakdown th, .breakdown td { padding: 5px 4px; }
