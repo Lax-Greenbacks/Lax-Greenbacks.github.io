@@ -275,8 +275,13 @@
         .breakdown .badge { margin-left: 6px; }
         .breakdown .platform .picon { color: var(--charcoal); }
 
-        .stat .label .platform { display: inline; white-space: normal; }
-        .stat .label .picon { color: var(--charcoal); margin-right: 5px; vertical-align: -2px; }
+        .stat .count {
+            display: block;
+            margin-top: 2px;
+            font-size: 13px;
+            color: var(--muted);
+        }
+        .stat .label .picon { color: var(--charcoal); }
 
         /* Platform filter: a row of chips (radio buttons) with each platform's mark */
         .platform-filter {
@@ -694,8 +699,10 @@
         Core.PLATFORM_ORDER.forEach(function (id) {
             var p = t.platforms[id];
             if (!p) return;
-            var label = platformLabel(id, P[id].name + ' · ' + p.games + (p.games === 1 ? ' game' : ' games'));
-            els.totals.appendChild(stat(fmtHours(p.hours), label));
+            // Mark + name on one line, the game count under it (no stray "games" wrapping on phones).
+            var li = stat(fmtHours(p.hours), platformLabel(id));
+            li.appendChild(el('span', 'count', p.games.toLocaleString('en-US') + (p.games === 1 ? ' game' : ' games')));
+            els.totals.appendChild(li);
         });
     }
 
