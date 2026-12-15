@@ -50,7 +50,8 @@ Status: `[ ]` todo · `[~]` branch pushed, waiting on Myles · `[x]` merged
 - Writes the Steam rows of `data/gaming-stats.json`, leaving other platforms' rows alone.
 - If `C:\Users\Myles\.a1\keys.env` (outside the repo) is missing or the profile is private, explain exactly what Myles must do and skip.
 
-### 3. [ ] Xbox collector
+### 3. [~] Xbox collector
+- A1: `tools/collect-xbox.js`. OpenXBL allows ~150 calls/hour, so per-title hours and newer games' achievement totals are cached in `~/.a1/cache/xbox.json` and filled in over a few hourly runs. First run: 229 games, hours for 45 so far. Branch `a1/3-xbox-collector`.
 - `tools/collect-xbox.js` using OpenXBL (xbl.io) with `OPENXBL_API_KEY` from `C:\Users\Myles\.a1\keys.env` (outside the repo). Title history + achievements per title;
   minutes played where the API gives them (leave hours null when it doesn't and show "—").
 
