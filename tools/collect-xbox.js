@@ -13,7 +13,7 @@ const fs = require('fs');
 const os = require('os');
 const path = require('path');
 const Core = require('../js/games-core.js');
-const { readKeys, log, fail, sleep, redact, roundHours, readStats, writePlatformRows, KEYS_FILE } = require('./lib/stats');
+const { readKeys, log, fail, sleep, redact, roundHours, readStats, writePlatformRows, writePlatformArt, KEYS_FILE } = require('./lib/stats');
 
 const API = 'https://xbl.io/api/v2';
 const KEEP_SPARE = 5; // leave a few calls of the hourly budget unused
@@ -60,6 +60,15 @@ async function xbl(key, pathname) {
     }
     const body = await res.json();
     return body && body.content !== undefined ? body.content : body;
+}
+
+// The title's box art from the title history (no extra calls), over https, resized when the image host supports it.
+function artUrl(t) {
+    let url = String(t.displayImage || '').trim();
+    if (!/^https?:\/\//i.test(url)) return null;
+    url = url.replace(/^http:/i, 'https:');
+    if (/^https:\/\/store-images\.s-microsoft\.com\//i.test(url) && url.indexOf('?') === -1) url += '?w=88&h=88';
+    return url;
 }
 
 // Finds the MinutesPlayed stat anywhere in a stats response. null if the title doesn't report it.
@@ -176,6 +185,7 @@ async function main() {
         };
         // Xbox's "Mythic" (its platinum equivalent) comes with the title history: achievement.isMythic. No extra calls.
         if (a.isMythic === true) row.mythic = true;
+        row.image = artUrl(t);
         return row;
     });
 
@@ -193,13 +203,18 @@ async function main() {
         if (pct(r) > pct(m)) { m.achievementsEarned = r.achievementsEarned; m.achievementsTotal = r.achievementsTotal; }
         if (r.lastPlayed && (!m.lastPlayed || r.lastPlayed > m.lastPlayed)) m.lastPlayed = r.lastPlayed;
         if (r.mythic) m.mythic = true;
+        if (!m.image && r.image) m.image = r.image;
     }
     const mergedCount = rows.length - merged.size;
     rows.length = 0;
     rows.push(...merged.values());
     if (mergedCount) log('Xbox: merged ' + mergedCount + ' duplicate edition rows into the same game.');
 
+    // Box art goes to data/game-art.json, not the stats file.
+    const art = {};
+    rows.forEach((r) => { if (r.image) art[r.title] = r.image; delete r.image; });
     const total = writePlatformRows('xbox', rows);
+    writePlatformArt('xbox', art);
     log('Xbox: ' + titles.length + ' titles, ' + rows.length + ' kept, ' + skipped.length + ' left out. ' +
         rows.filter((r) => r.mythic).length + ' mythic. ' + fetched + ' calls this run. Not fetched yet: hours for ' + missingHours + ', achievement totals for ' + missingTotals +
         (missingHours + missingTotals ? ' (run again in an hour)' : '') + '. data/gaming-stats.json now has ' + total + ' rows.');

@@ -8,7 +8,7 @@
 'use strict';
 
 const Core = require('../js/games-core.js');
-const { readKeys, log, fail, redact, getJSON, roundHours, writePlatformRows, KEYS_FILE } = require('./lib/stats');
+const { readKeys, log, fail, redact, getJSON, roundHours, writePlatformRows, writePlatformArt, KEYS_FILE } = require('./lib/stats');
 
 const AUTH = 'https://ca.account.sony.com/api/authz/v3/oauth';
 const API = 'https://m.np.playstation.com/api';
@@ -99,6 +99,14 @@ async function trophyListsForGames(token, titleIds) {
     return map;
 }
 
+// Game art from Sony's image server, asked for at thumbnail size when the host can resize.
+function artUrl(url) {
+    url = String(url || '').trim();
+    if (!/^https:\/\//i.test(url)) return null;
+    if (/^https:\/\/image\.api\.playstation\.com\//i.test(url) && url.indexOf('?') === -1) url += '?w=88';
+    return url;
+}
+
 const sumTrophies =(t) => t ? Object.values(t).reduce((a, n) => a + (Number(n) || 0), 0) : 0;
 
 async function main() {
@@ -137,7 +145,7 @@ async function main() {
     const rows = new Map();
     const row = (title) => {
         const k = Core.normalizeTitle(title);
-        if (!rows.has(k)) rows.set(k, { title: String(title).trim(), minutes: null, lists: new Map(), lastPlayed: null });
+        if (!rows.has(k)) rows.set(k, { title: String(title).trim(), minutes: null, lists: new Map(), lastPlayed: null, image: null });
         return rows.get(k);
     };
     const usedLists = new Set();
@@ -145,6 +153,7 @@ async function main() {
         const min = durationMinutes(g.playDuration);
         const r = row(g.name || (g.concept && g.concept.name) || g.titleId);
         if (min != null) r.minutes = (r.minutes || 0) + min;
+        if (!r.image) r.image = artUrl(g.imageUrl);
         const lp = (g.lastPlayedDateTime || '').slice(0, 10) || null;
         if (lp && (!r.lastPlayed || lp > r.lastPlayed)) r.lastPlayed = lp;
         for (const t of listsByTitleId.get(g.titleId) || []) {
@@ -162,6 +171,7 @@ async function main() {
         if (!rows.has(k)) trophyOnly++;
         const r = row(name);
         r.lists.set(t.npCommunicationId, t);
+        if (!r.image) r.image = artUrl(t.trophyTitleIconUrl);
         const lp = (t.lastUpdatedDateTime || '').slice(0, 10) || null;
         if (!r.lastPlayed && lp) r.lastPlayed = lp;
     }
@@ -189,6 +199,9 @@ async function main() {
     });
 
     const total = writePlatformRows('playstation', out);
+    const art = {};
+    for (const r of rows.values()) if (r.image) art[r.title] = r.image;
+    writePlatformArt('playstation', art);
     const withHours = out.filter((r) => r.hours != null).length;
     log('PlayStation: ' + games.length + ' played PS4/PS5 titles, ' + trophies.length + ' trophy lists -> ' + out.length +
         ' games (' + withHours + ' with hours, ' + trophyOnly + ' trophy-only, ' + out.filter((r) => r.platinum).length + ' platinum). data/gaming-stats.json now has ' + total + ' rows.');

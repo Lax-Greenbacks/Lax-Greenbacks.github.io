@@ -184,7 +184,8 @@ reached from the homepage and Projects).
 
 ### Overnight round (Myles, Dec 14 night) - don't wait for him; he reviews in the morning
 
-### 20. [ ] Games page: box art
+### 20. [~] Games page: box art
+- A1: 44px lazy thumbnails (fixed size, initial-letter tile underneath, so a missing image never shows broken) from the platform with the most hours. URLs live in a new `data/game-art.json` (not the stats file, so art and stats refreshes never conflict). Steam: 231x87 store capsule by app id, store-API fallback for newer games (134/134 load, ~12 KB). PlayStation: Sony's image at 88px (153/153). Nintendo: 23 covers cropped from the screenshots by `tools/crop_nintendo_art.py` into `img/games/nintendo/`. Xbox: collector records `displayImage`, but wasn't re-run (stats branch open), so 201 Xbox-only games show the letter tile until the next Monday refresh. Branch `a1/20-games-box-art`.
 - Show box/cover art for each game. **Performance first:** the list must stay fast with 400+ games, so either tiny lazy-loaded
   thumbnails (`loading="lazy"`, fixed size, no layout shift) or the art only inside the expanded details. Pick what looks and
   loads best; check on a phone.

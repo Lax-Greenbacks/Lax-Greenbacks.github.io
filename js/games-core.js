@@ -100,6 +100,7 @@
                     platinum: r.platform === 'playstation' && r.platinum === true,
                     mythic: r.platform === 'xbox' && r.mythic === true,
                     lastPlayed: r.lastPlayed || null,
+                    image: typeof r.image === 'string' && r.image ? r.image : null,
                     source: r.source || null
                 };
             }).sort(function (a, b) {
@@ -109,6 +110,9 @@
             var best = completions.reduce(function (m, b) { return m === null || b.completion > m ? b.completion : m; }, null);
             var platforms = [];
             breakdown.forEach(function (b) { if (platforms.indexOf(b.platform) === -1) platforms.push(b.platform); });
+            // Box art from the platform with the most hours that has some.
+            var art = breakdown.filter(function (b) { return b.image; })
+                .sort(function (a, b) { return (b.hours || 0) - (a.hours || 0); })[0];
             var lastPlayed = breakdown.reduce(function (m, b) { return b.lastPlayed && (!m || b.lastPlayed > m) ? b.lastPlayed : m; }, null);
             // Display name: the alias target if there is one, else the shortest store title (usually the one without a platform tag).
             var title = g.aliasTitle || g.rows.map(function (r) { return cleanTitle(r.title); })
@@ -121,6 +125,7 @@
                 platforms: platforms,
                 completion: best,
                 lastPlayed: lastPlayed,
+                image: art ? art.image : null,
                 breakdown: breakdown,
                 mastered: breakdown.some(function (b) { return b.mastered; }),
                 platinum: breakdown.some(function (b) { return b.platinum; }),
@@ -157,13 +162,22 @@
         return { games: games, totals: totals, hiddenCount: all.length - games.length };
     }
 
+    // art: data/game-art.json, { platform: { "row title": url } }. Sets row.image on matching rows (copies).
+    function attachArt(rows, art) {
+        return (rows || []).map(function (row) {
+            var url = row && art && art[row.platform] && art[row.platform][row.title];
+            return url ? Object.assign({}, row, { image: url }) : row;
+        });
+    }
+
     var api = {
         PLATFORMS: PLATFORMS,
         PLATFORM_ORDER: PLATFORM_ORDER,
         MIN_HOURS: MIN_HOURS,
         cleanTitle: cleanTitle,
         normalizeTitle: normalizeTitle,
-        combine: combine
+        combine: combine,
+        attachArt: attachArt
     };
     if (typeof module !== 'undefined' && module.exports) module.exports = api;
     else root.GamesCore = api;

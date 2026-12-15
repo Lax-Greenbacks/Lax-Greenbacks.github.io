@@ -153,9 +153,44 @@
             content: '\25BE';
         }
 
+        .title-cell {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            min-width: 0;
+        }
+        .title-text {
+            min-width: 0;
+        }
         .title {
             font-weight: 600;
             color: var(--charcoal);
+        }
+        /* Box art: fixed 44px square, the initial shows until (or unless) the image loads */
+        .art {
+            position: relative;
+            flex: 0 0 44px;
+            width: 44px;
+            height: 44px;
+            display: grid;
+            place-items: center;
+            border-radius: 8px;
+            overflow: hidden;
+            background: var(--surface-2);
+            box-shadow: inset 0 0 0 1px var(--line);
+        }
+        .art-letter {
+            font-family: var(--font-head);
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--muted);
+        }
+        .art img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
         }
 
         .badges {
@@ -491,6 +526,28 @@
         return out;
     }
 
+    // Box art thumbnail: lazy-loaded at a fixed size (no layout shift). The game's initial sits underneath,
+    // so a missing or failed image shows a neutral tile, never a broken image.
+    function artThumb(game) {
+        var box = el('span', 'art');
+        box.setAttribute('aria-hidden', 'true');
+        var m = /[A-Za-z0-9]/.exec(game.title);
+        box.appendChild(el('span', 'art-letter', m ? m[0].toUpperCase() : '?'));
+        if (game.image) {
+            var img = document.createElement('img');
+            img.alt = '';
+            img.width = 44;
+            img.height = 44;
+            img.loading = 'lazy';
+            img.decoding = 'async';
+            img.referrerPolicy = 'no-referrer';
+            img.addEventListener('error', function () { img.remove(); });
+            img.src = game.image;
+            box.appendChild(img);
+        }
+        return box;
+    }
+
     function hoverText(game) {
         return game.breakdown.map(function (b) {
             return P[b.platform].name + ': ' + fmtHours(b.hours) +
@@ -519,15 +576,18 @@
             summary.title = hoverText(game);
 
             var titleCell = el('span', 'title-cell');
-            if (game.crown) titleCell.appendChild(crownIcon(game.crown));
-            titleCell.appendChild(el('span', 'title', game.title));
+            titleCell.appendChild(artThumb(game));
+            var titleText = el('span', 'title-text');
+            titleCell.appendChild(titleText);
+            if (game.crown) titleText.appendChild(crownIcon(game.crown));
+            titleText.appendChild(el('span', 'title', game.title));
             var badges = el('span', 'badges');
             game.platforms.forEach(function (id) {
                 badges.appendChild(el('span', 'badge badge-' + id, P[id].name));
             });
             awardBadges(game).forEach(function (b) { badges.appendChild(b); });
             if (game.sample) badges.appendChild(el('span', 'badge badge-sample', 'sample'));
-            titleCell.appendChild(badges);
+            titleText.appendChild(badges);
             summary.appendChild(titleCell);
 
             var hours = el('span', 'hours', fmtHours(game.hours));
@@ -592,9 +652,10 @@
     Promise.all([
         getJSON('data/gaming-stats.json'),
         getJSON('data/manual-games.json', []),
-        getJSON('data/title-aliases.json', {})
+        getJSON('data/title-aliases.json', {}),
+        getJSON('data/game-art.json', {})
     ]).then(function (data) {
-        var rows = data[0].concat(data[1]);
+        var rows = Core.attachArt(data[0].concat(data[1]), data[3]);
         var result = Core.combine(rows, data[2]);
         if (rows.some(function (r) { return r.source === 'sample'; })) {
             els.notice.textContent = 'Some rows are sample data (marked “sample”) until the real stats are collected.';

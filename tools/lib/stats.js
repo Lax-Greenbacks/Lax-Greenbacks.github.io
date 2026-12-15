@@ -9,6 +9,9 @@ const path = require('path');
 const KEYS_FILE = path.join(os.homedir(), '.a1', 'keys.env');
 const REPO = path.resolve(__dirname, '..', '..');
 const STATS_FILE = path.join(REPO, 'data', 'gaming-stats.json');
+// Box art, kept apart from the stats so a stats refresh and an art change never touch the same file:
+// { "<platform>": { "<row title, exactly as in the stats>": "<image URL or img/ path>" } }
+const ART_FILE = path.join(REPO, 'data', 'game-art.json');
 
 let secrets = [];
 
@@ -85,4 +88,24 @@ function writePlatformRows(platform, rows) {
     return all.length;
 }
 
-module.exports = { readKeys, redact, log, fail, sleep, getJSON, isoDate, roundHours, readStats, writePlatformRows, KEYS_FILE, STATS_FILE, REPO };
+function readArt() {
+    return fs.existsSync(ART_FILE) ? JSON.parse(fs.readFileSync(ART_FILE, 'utf8')) : {};
+}
+
+// Replaces one platform's box art ({ title: url }) and keeps the others. Only public image URLs go in here.
+function writePlatformArt(platform, art) {
+    const all = readArt();
+    const sorted = {};
+    Object.keys(art).sort((a, b) => a.localeCompare(b)).forEach((t) => { if (art[t]) sorted[t] = art[t]; });
+    all[platform] = sorted;
+    const out = {};
+    Object.keys(all).sort().forEach((p) => { out[p] = all[p]; });
+    const text = '{\n' + Object.keys(out).map((p) => '  ' + JSON.stringify(p) + ': {\n' +
+        Object.keys(out[p]).map((t) => '    ' + JSON.stringify(t) + ': ' + JSON.stringify(out[p][t])).join(',\n') +
+        '\n  }').join(',\n') + '\n}\n';
+    if (secrets.some((s) => text.includes(s))) throw new Error('Refusing to write: art file contains a key value.');
+    fs.writeFileSync(ART_FILE, text);
+    return Object.keys(sorted).length;
+}
+
+module.exports = { readArt, writePlatformArt, ART_FILE, readKeys, redact, log, fail, sleep, getJSON, isoDate, roundHours, readStats, writePlatformRows, KEYS_FILE, STATS_FILE, REPO };
