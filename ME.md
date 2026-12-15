@@ -23,8 +23,8 @@ Grow it: when Myles tells you something new about himself, add it here (in its o
 
 ## Look and feel
 - Everything about the redesign is open.
-- **Favorite color is green, but as an accent only** (Myles, Dec 15: the first revamp was "too much green").
-  Neutral warm base (off-white, stone, charcoal) with one natural green for links, buttons and highlights. Never neon.
+- **Favorite color is green, but it doesn't have to be in the palette** (Myles, Dec 15: the first revamp was "too much green",
+  the warm/green follow-up still wasn't right; he gave full freedom). Current scheme: cool slate neutrals, ink nav, one teal accent. Never neon.
 - Colors must be **easy on the eyes**: soft contrast for backgrounds, readable text (WCAG AA minimum).
 - Professional and tasteful, but with personality. It should feel like *his* site, not a template.
 
