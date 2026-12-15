@@ -223,4 +223,5 @@ reached from the homepage and Projects).
 - A1 (Dec 15): Games page platform totals: mark + platform name on one line, the game count on a smaller line under it, so "games" no longer wraps onto its own line on phones and the cards line up. Branch `a1/22-polish-games-total-cards`.
 - A1 (Dec 15): Homepage Interests cards: the links (Results, Watch the run, Stats, Instagram/Flickr) sit on the bottom edge of each card, so they line up across a row on desktop and tablet. Phones unchanged. Branch `a1/22-polish-interest-links`.
 - A1 (Dec 15): Page titles and intros (Projects, Games, Melee, Speedruns, Frog Game) now share one style in site.css and are left-aligned on phones too, instead of centered on some pages and left on others; the Melee logo sits above the title on phones. Branch `a1/22-polish-page-intros`.
+- A1 (Dec 15): Games page totals on desktop and tablet: four even columns, so the two overall totals and six platforms make two full rows instead of leaving 3DS and Wii U alone on a second row. Phones unchanged (two columns). Branch `a1/22-polish-games-totals-grid`.
 

@@ -30,6 +30,11 @@
             padding: 0;
             list-style: none;
         }
+        /* Wider screens: 4 even columns, so the 2 overall totals + 6 platforms make two full rows
+           (auto-fit left 3DS and Wii U alone on a second row). Phones keep 2 columns. */
+        @media (min-width: 641px) {
+            .totals { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+        }
 
         .stat {
             background: var(--surface);
