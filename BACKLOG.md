@@ -13,7 +13,7 @@ Status: `[ ]` todo · `[~]` branch pushed, waiting on Myles · `[x]` merged
 
 ## Tasks
 
-### 1. [~] Gaming stats page (manual data first)
+### 1. [x] Gaming stats page (manual data first)
 - A1: `games.html` + `js/games-core.js` (combining rules, shared with the Node tools), sample data in `data/`, Games link on every page (tilerpg got a small nav). Branch `a1/1-games-page`.
 - New page `games.html`, linked in the nav: **hours played across Steam, Xbox, PlayStation and Switch, all in one place**,
   plus **achievement / trophy completion %**.
@@ -40,7 +40,7 @@ Status: `[ ]` todo · `[~]` branch pushed, waiting on Myles · `[x]` merged
   tilerpg, bounceballwall, and any page added later), so the gaming page is reachable from anywhere.
 - **Get it working first; polish comes later** with the site revamp. Functional, clean and readable beats perfect.
 
-### 2. [~] Steam collector
+### 2. [x] Steam collector
 - A1: `tools/collect-steam.js` (+ shared `tools/lib/stats.js`, `tools/check-titles.js` for near-duplicates). Ran it: 134 played games, 110 with achievements. Branch `a1/2-steam-collector`.
 - Steam profile is public; SteamID is already in the keys file. Logged-out visitors can't see the games page any more, so use the API key.
 - `tools/collect-steam.js` (Node, no npm packages): reads `STEAM_API_KEY` and `STEAM_ID` from `C:\Users\Myles\.a1\keys.env` (outside the repo)
@@ -50,18 +50,18 @@ Status: `[ ]` todo · `[~]` branch pushed, waiting on Myles · `[x]` merged
 - Writes the Steam rows of `data/gaming-stats.json`, leaving other platforms' rows alone.
 - If `C:\Users\Myles\.a1\keys.env` (outside the repo) is missing or the profile is private, explain exactly what Myles must do and skip.
 
-### 3. [~] Xbox collector
+### 3. [x] Xbox collector
 - A1: `tools/collect-xbox.js`. OpenXBL allows ~150 calls/hour, so per-title hours and newer games' achievement totals are cached in `~/.a1/cache/xbox.json` and filled in over a few hourly runs. First run: 229 games, hours for 45 so far. Branch `a1/3-xbox-collector`.
 - `tools/collect-xbox.js` using OpenXBL (xbl.io) with `OPENXBL_API_KEY` from `C:\Users\Myles\.a1\keys.env` (outside the repo). Title history + achievements per title;
   minutes played where the API gives them (leave hours null when it doesn't and show "—").
 
-### 4. [~] PlayStation collector
+### 4. [x] PlayStation collector
 - _Built by Claude (manager session): `tools/collect-psn.js`, no npm packages. Hours from the PS4/PS5 played list (PS4+PS5 versions added together), trophies matched to each game through Sony's own title-to-trophy-list link, best list shown; PS3/Vita trophy lists kept with hours unknown. Also fixed the Xbox collector counting editions of one game (Minecraft x3, Resident Evil 4 x2) several times._
 - `tools/collect-psn.js` with the `psn-api` npm package (the one allowed dependency, in `tools/package.json`), using `PSN_NPSSO`
   from `C:\Users\Myles\.a1\keys.env` (outside the repo). Played games with play duration, trophy titles with progress %.
 - The NPSSO token is effectively a password: never log, print or commit it.
 
-### 5. [~] Nintendo hours from screenshots (Switch, 3DS, Wii U)
+### 5. [x] Nintendo hours from screenshots (Switch, 3DS, Wii U)
 - _Done by Claude (manager session) from 23 screenshots (IMG_8082-8105): 14 Switch, 6 3DS, 3 Wii U games, 2,755 h, in `data/manual-games.json`. Hours are the app's "N hr. or more" minimums; 3DS/Wii U screens have no last-played date. Switch 2 games are filed under Switch. Sample rows removed. To add more: drop new screenshots in the folder and re-run this task._
 - Nintendo has no API. Myles's Nintendo Store app shows play history with hours for Switch, 3DS and Wii U.
 - Myles drops screenshots of that play-history screen into `C:\Users\Myles\.a1\nintendo\` (outside the repo;
@@ -71,18 +71,42 @@ Status: `[ ]` todo · `[~]` branch pushed, waiting on Myles · `[x]` merged
 - List anything unreadable or ambiguous in the report instead of guessing.
 - Re-run whenever new screenshots appear (newer files win for the same game). If the folder is empty, skip and remind Myles.
 
-### 6. [ ] Full site visual revamp
-- **Start now (Myles, Dec 14):** a full visual revamp of the whole site. Get something working first; details get ironed out after.
-- One shared `css/site.css`: natural greens, easy on the eyes, good typography; remove the copied `<style>` blocks.
-- Shared nav on every page (including Games), works on mobile.
+### Site visual revamp (Myles, Dec 14)
+Full visual revamp of the whole site. Get something working first; details get ironed out after.
+Split by A1 into one task per page (6-11). Every page task: link `css/site.css`, use the shared header/nav and footer
+markup from `index.html` (with `aria-current="page"` on its own link), remove that page's copied `<style>` rules that
+site.css now covers (keep only what is unique to the page), check phone width.
+Shared nav: Home · Projects · Games · Melee · Speedruns (Instagram, Flickr and email moved to the footer; Frog Game is
+reached from the homepage and Projects).
+
+### 6. [~] Revamp: shared site.css, shared nav, homepage
+- A1: `css/site.css` (palette, typography, nav, cards, buttons, footer), new `index.html` (intro, featured projects,
+  interests with a live gaming-hours stat, contact), web-sized images in `img/home/`. Branch `a1/6-homepage-revamp`.
+- One shared `css/site.css`: natural greens, easy on the eyes, good typography.
+- Shared nav, works on mobile.
 - Homepage: short intro (game dev, University of Utah grad), featured projects, interests (Melee, speedrunning,
   photography, gaming stats). Follow the privacy rules in ME.md.
-- Do it page by page, one task per page (homepage, then melee, games, speedrun, projects, game pages): split this
-  into numbered tasks here before starting.
 
-### 7. [ ] Refresh stats on a schedule
+### 7. [ ] Revamp: Melee page
+- Move `melee.html` onto site.css and the shared nav/footer; keep search and portraits working.
+
+### 8. [ ] Revamp: Games page
+- Move `games.html` onto site.css and the shared nav/footer; keep sorting, filters, search and breakdowns working.
+
+### 9. [ ] Revamp: Speedruns page
+- Move `speedrun.html` onto site.css and the shared nav/footer. Responsive video embed; room for more runs later.
+
+### 10. [ ] Revamp: Projects page
+- Move `projects.html` onto site.css and the shared nav/footer. Project cards (Frog Game, Jurassic Portions, demos)
+  instead of the hidden toggles; keep the write-ups.
+
+### 11. [ ] Revamp: game pages
+- `froggame.html`, `tilerpg.html`, `bounceballwall.html`: shared nav/footer and site.css around the game, without
+  changing how the games play. Check each still runs.
+
+### 12. [ ] Refresh stats on a schedule
 - `tools/collect-all.js` runs whichever collectors have keys, then regenerates `data/gaming-stats.json`.
 - From then on, A1 runs it at the start of the first run each Monday and ships the updated data file on its own `a1/stats-<date>` branch.
 
-### 8. [ ] Repo hygiene
+### 13. [ ] Repo hygiene
 - Add `.gitignore` for `.vs/` and `*.psd`, and stop tracking `.vs/` and `Untitled-2.psd` (`git rm --cached`).

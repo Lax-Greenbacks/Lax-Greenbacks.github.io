@@ -1,0 +1,225 @@
+/* Shared styles for www.mylesbarrett.com.
+   Natural greens, soft backgrounds, readable text (WCAG AA). Pages add only what is unique to them. */
+
+:root {
+    --bg: #f2f5ed;          /* pale sage paper */
+    --surface: #fbfcf8;     /* cards */
+    --surface-2: #e7eedf;   /* tinted panels */
+    --line: #d3ddc8;
+    --ink: #1d2b1a;         /* body text, ~13:1 on --bg */
+    --muted: #4a5a44;       /* secondary text, ~6.5:1 on --bg */
+    --forest: #24402a;      /* nav, headings */
+    --fern: #3d6b35;        /* links, accents, ~6:1 on --bg */
+    --moss: #6f8f4a;        /* decorative only */
+    --sage: #a9bf95;        /* decorative only */
+    --on-forest: #eef3e8;
+
+    --font-body: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --font-head: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    --radius: 12px;
+    --shadow: 0 1px 2px rgba(29, 43, 26, 0.06), 0 4px 14px rgba(29, 43, 26, 0.06);
+    --max: 1040px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+}
+
+img { max-width: 100%; height: auto; }
+
+[hidden] { display: none !important; }
+
+h1, h2, h3 {
+    font-family: var(--font-head);
+    color: var(--forest);
+    line-height: 1.2;
+    margin: 0 0 0.5em;
+}
+h1 { font-size: clamp(2rem, 5vw, 2.9rem); letter-spacing: -0.01em; }
+h2 { font-size: clamp(1.45rem, 3vw, 1.85rem); }
+h3 { font-size: 1.2rem; }
+
+p { margin: 0 0 1em; }
+
+a { color: var(--fern); text-underline-offset: 0.15em; }
+a:hover { color: var(--forest); }
+
+:focus-visible {
+    outline: 3px solid var(--moss);
+    outline-offset: 2px;
+    border-radius: 4px;
+}
+
+.skip-link {
+    position: absolute;
+    left: 0.5rem;
+    top: -3rem;
+    background: var(--surface);
+    color: var(--forest);
+    padding: 0.5rem 0.9rem;
+    border-radius: 8px;
+    z-index: 10;
+}
+.skip-link:focus { top: 0.5rem; }
+
+.wrap {
+    width: 100%;
+    max-width: var(--max);
+    margin: 0 auto;
+    padding: 0 1.25rem;
+}
+
+/* ---------- Site nav ---------- */
+.site-header {
+    background: var(--forest);
+    color: var(--on-forest);
+}
+.site-nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.25rem 1rem;
+    max-width: var(--max);
+    margin: 0 auto;
+    padding: 0.6rem 1.25rem;
+}
+.site-brand {
+    font-family: var(--font-head);
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--on-forest);
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+.site-brand:hover { color: #fff; }
+.site-brand img { width: 26px; height: 26px; border-radius: 50%; }
+.site-nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.15rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+.site-nav li a {
+    display: block;
+    padding: 0.45rem 0.75rem;
+    border-radius: 999px;
+    color: var(--on-forest);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.97rem;
+}
+.site-nav li a:hover { background: rgba(255, 255, 255, 0.1); color: #fff; }
+.site-nav li a[aria-current="page"] {
+    background: var(--on-forest);
+    color: var(--forest);
+}
+
+@media (max-width: 640px) {
+    .site-nav { justify-content: center; padding: 0.6rem 0.4rem 0.5rem; }
+    .site-nav ul { justify-content: center; gap: 0; }
+    .site-nav li a { padding: 0.4rem 0.5rem; font-size: 0.9rem; }
+}
+
+/* ---------- Building blocks ---------- */
+main { padding: 2.5rem 0 3rem; }
+
+.section { margin: 0 0 3.25rem; }
+.section-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.25rem 1rem;
+    margin-bottom: 1rem;
+}
+.section-head h2 { margin: 0; }
+.section-head a { font-weight: 600; }
+
+.eyebrow {
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--fern);
+    margin: 0 0 0.35rem;
+}
+
+.card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+.grid {
+    display: grid;
+    gap: 1.1rem;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr));
+}
+
+.btn {
+    display: inline-block;
+    padding: 0.6rem 1.1rem;
+    border-radius: 999px;
+    font-weight: 700;
+    text-decoration: none;
+    border: 2px solid var(--fern);
+    background: var(--fern);
+    color: #fff;
+}
+.btn:hover { background: var(--forest); border-color: var(--forest); color: #fff; }
+.btn--ghost { background: transparent; color: var(--fern); }
+.btn--ghost:hover { background: var(--surface-2); color: var(--forest); border-color: var(--forest); }
+
+.tag {
+    display: inline-block;
+    font-size: 0.78rem;
+    font-weight: 600;
+    padding: 0.1rem 0.55rem;
+    border-radius: 999px;
+    background: var(--surface-2);
+    color: var(--forest);
+}
+
+/* ---------- Footer ---------- */
+.site-footer {
+    border-top: 1px solid var(--line);
+    background: var(--surface-2);
+    color: var(--muted);
+    font-size: 0.95rem;
+}
+.site-footer .wrap {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.5rem 1.5rem;
+    padding-top: 1.25rem;
+    padding-bottom: 1.25rem;
+}
+.site-footer ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.1rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+.site-footer p { margin: 0; }
+
+@media (prefers-reduced-motion: no-preference) {
+    .site-nav li a, .btn, .card { transition: background-color 0.15s ease, color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease; }
+}
