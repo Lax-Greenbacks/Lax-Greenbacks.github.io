@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <style>
+        body {
+            background-color: #eaf0e3;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #2e4a23;
+            margin: 0;
+            padding: 0;
+        }
+
+        h1 {
+            color: #1e3d22;
+            font-size: 36px;
+            text-align: center;
+            margin: 40px 0 8px;
+        }
+
+        .intro {
+            text-align: center;
+            font-size: 18px;
+            margin: 0 16px 24px;
+        }
+
+        /* Nav (same as the other pages) */
+        .nav {
+            list-style-type: none;
+            margin: 0;
+            padding: 0;
+            background-color: #1e3d22;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .nav a {
+            display: block;
+            color: white;
+            padding: 14px 16px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: background-color 0.3s ease;
+        }
+
+        .nav a:hover,
+        .nav a[aria-current="page"] {
+            background-color: #2e4a23;
+        }
+
+        main {
+            max-width: 920px;
+            margin: 0 auto;
+            padding: 0 16px 40px;
+        }
+
+        .notice {
+            background: #f6f1e4;
+            border: 1px solid #d9ccae;
+            color: #4a3f30;
+            border-radius: 8px;
+            padding: 10px 14px;
+            margin: 0 0 20px;
+            font-size: 15px;
+        }
+
+        /* Totals */
+        .totals {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+            gap: 12px;
+            margin: 0 0 28px;
+            padding: 0;
+            list-style: none;
+        }
+
+        .stat {
+            background: #fff;
+            border: 1px solid #c9d8bf;
+            border-radius: 10px;
+            padding: 12px 14px;
+            text-align: center;
+        }
+
+        .stat-main {
+            background: #dfead6;
+            border-color: #a7c49a;
+        }
+
+        .stat .value {
+            display: block;
+            font-size: 26px;
+            font-weight: 700;
+            color: #1e3d22;
+        }
+
+        .stat .label {
+            display: block;
+            font-size: 14px;
+        }
+
+        /* Controls */
+        .controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            align-items: flex-end;
+            margin-bottom: 8px;
+        }
+
+        .control {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            font-weight: 600;
+            font-size: 15px;
+        }
+
+        .control-search {
+            flex: 1 1 240px;
+        }
+
+        .controls input,
+        .controls select {
+            box-sizing: border-box;
+            width: 100%;
+            padding: 9px 12px;
+            font: inherit;
+            font-weight: normal;
+            font-size: 17px;
+            color: #1e3d22;
+            background: #fff;
+            border: 2px solid #6b8f5e;
+            border-radius: 8px;
+        }
+
+        .controls input:focus,
+        .controls select:focus,
+        .game summary:focus-visible {
+            outline: 3px solid #a7c49a;
+            outline-offset: 1px;
+            border-color: #2e5e2a;
+        }
+
+        .count {
+            font-size: 15px;
+            margin: 8px 0 12px;
+        }
+
+        /* Game list */
+        .games {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .game {
+            background: #fff;
+            border: 1px solid #c9d8bf;
+            border-radius: 10px;
+            margin-bottom: 8px;
+        }
+
+        .game summary {
+            display: grid;
+            grid-template-columns: 1fr 90px 170px 20px;
+            gap: 12px;
+            align-items: center;
+            padding: 10px 14px;
+            cursor: pointer;
+            list-style: none;
+            border-radius: 10px;
+        }
+
+        .game summary::-webkit-details-marker {
+            display: none;
+        }
+
+        .game summary:hover {
+            background: #f4f7f0;
+        }
+
+        .game summary::after {
+            content: '\25B8';
+            color: #4f6447;
+            text-align: right;
+        }
+
+        .game[open] summary::after {
+            content: '\25BE';
+        }
+
+        .title {
+            font-weight: 600;
+            color: #1e3d22;
+        }
+
+        .badges {
+            display: inline-flex;
+            flex-wrap: wrap;
+            gap: 4px;
+            margin-left: 6px;
+            vertical-align: middle;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 1px 7px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 600;
+            border: 1px solid transparent;
+        }
+
+        .badge-steam { background: #e2e8ee; color: #26384a; }
+        .badge-xbox { background: #dcebd4; color: #1f4a1c; }
+        .badge-playstation { background: #dfe4f1; color: #283a66; }
+        .badge-switch, .badge-3ds, .badge-wiiu { background: #f3e1dd; color: #6a2b22; }
+        .badge-sample { background: #fff; color: #6b5a3e; border-color: #d9ccae; }
+
+        .hours {
+            text-align: right;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .completion {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .bar {
+            flex: 1;
+            height: 8px;
+            background: #e5ecdf;
+            border-radius: 999px;
+            overflow: hidden;
+        }
+
+        .bar span {
+            display: block;
+            height: 100%;
+            background: #4f7d43;
+            border-radius: 999px;
+        }
+
+        .completion .pct {
+            min-width: 3em;
+            text-align: right;
+        }
+
+        .muted {
+            color: #5f6f58;
+        }
+
+        .breakdown {
+            margin: 0 14px 12px;
+            width: calc(100% - 28px);
+            border-collapse: collapse;
+            font-size: 14px;
+        }
+
+        .breakdown th,
+        .breakdown td {
+            text-align: left;
+            padding: 6px 8px;
+            border-top: 1px solid #e5ecdf;
+        }
+
+        .breakdown th {
+            font-weight: 600;
+            color: #1e3d22;
+        }
+
+        .breakdown .num {
+            text-align: right;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .empty {
+            text-align: center;
+            font-size: 18px;
+            font-style: italic;
+            margin: 32px 16px;
+        }
+
+        .footnote {
+            font-size: 13px;
+            color: #4f6447;
+            margin-top: 24px;
+        }
+
+        @media (max-width: 640px) {
+            h1 { font-size: 28px; margin-top: 24px; }
+            .nav a { padding: 10px 12px; }
+            .control { flex: 1 1 140px; }
+            .game summary {
+                grid-template-columns: 1fr auto 16px;
+                grid-template-areas: "title hours arrow" "completion completion completion";
+                row-gap: 6px;
+            }
+            .game summary .title-cell { grid-area: title; }
+            .game summary .hours { grid-area: hours; }
+            .game summary .completion { grid-area: completion; }
+            .game summary::after { grid-area: arrow; }
+            .breakdown { font-size: 13px; }
+            .breakdown th, .breakdown td { padding: 5px 4px; }
+        }
+    </style>
+    <link rel="icon" type="image/png" href="redhead.png" />
+    <title>Games | Myles D. Barrett</title>
+</head>
+<body>
+<ul class="nav">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="https://www.instagram.com/myles.barrett/">Instagram</a></li>
+    <li><a href="https://www.flickr.com/people/139442410@N05/">Flickr</a></li>
+    <li><a href="melee.html">Melee</a></li>
+    <li><a href="speedrun.html">Speedruns</a></li>
+    <li><a href="games.html" aria-current="page">Games</a></li>
+    <li><a href="froggame.html">Frog Game</a></li>
+    <li><a href="projects.html">Projects</a></li>
+</ul>
+
+<h1>Games</h1>
+<p class="intro">Hours played across Steam, Xbox, PlayStation and Nintendo, all in one place.</p>
+
+<main>
+    <p id="notice" class="notice" hidden></p>
+
+    <ul id="totals" class="totals" aria-label="Totals"></ul>
+
+    <section class="controls" aria-label="Find a game">
+        <label class="control control-search" for="game-search">Search
+            <input type="search" id="game-search" placeholder="e.g. Fortnite" autocomplete="off">
+        </label>
+        <label class="control" for="game-platform">Platform
+            <select id="game-platform">
+                <option value="">All platforms</option>
+            </select>
+        </label>
+        <label class="control" for="game-sort">Sort by
+            <select id="game-sort">
+                <option value="hours">Most hours</option>
+                <option value="completion">Highest completion</option>
+                <option value="name">Name (A&ndash;Z)</option>
+                <option value="recent">Recently played</option>
+            </select>
+        </label>
+    </section>
+    <p id="game-count" class="count" aria-live="polite"></p>
+
+    <ul id="games" class="games"></ul>
+    <p id="games-empty" class="empty" hidden>No games match that search.</p>
+
+    <p class="footnote">Games under 2 hours (all platforms added together) aren't counted.
+        A game played on more than one platform is one row with the hours added up; open it to see each platform.
+        Achievements aren't added across platforms: a row shows its best platform's completion.
+        Nintendo platforms have no achievements, so they show &ldquo;&mdash;&rdquo;.</p>
+</main>
+
+<script src="js/games-core.js"></script>
+<script>
+(function () {
+    var Core = window.GamesCore;
+    var P = Core.PLATFORMS;
+    var DASH = '—';
+
+    var els = {
+        notice: document.getElementById('notice'),
+        totals: document.getElementById('totals'),
+        search: document.getElementById('game-search'),
+        platform: document.getElementById('game-platform'),
+        sort: document.getElementById('game-sort'),
+        count: document.getElementById('game-count'),
+        list: document.getElementById('games'),
+        empty: document.getElementById('games-empty')
+    };
+
+    function getJSON(url, fallback) {
+        return fetch(url, { cache: 'no-cache' }).then(function (r) {
+            if (!r.ok) throw new Error(url + ': ' + r.status);
+            return r.json();
+        }).catch(function (err) {
+            if (fallback !== undefined) return fallback;
+            throw err;
+        });
+    }
+
+    function fmtHours(h) {
+        if (h === null) return DASH;
+        if (h >= 100) return Math.round(h).toLocaleString() + ' h';
+        return (Math.round(h * 10) / 10).toLocaleString() + ' h';
+    }
+
+    function fmtPct(p) {
+        return p === null ? DASH : Math.round(p) + '%';
+    }
+
+    function el(tag, className, text) {
+        var e = document.createElement(tag);
+        if (className) e.className = className;
+        if (text !== undefined) e.textContent = text;
+        return e;
+    }
+
+    function stat(value, label, main) {
+        var li = el('li', 'stat' + (main ? ' stat-main' : ''));
+        li.appendChild(el('span', 'value', value));
+        li.appendChild(el('span', 'label', label));
+        return li;
+    }
+
+    function completionCell(p) {
+        var wrap = el('span', 'completion');
+        if (p === null) {
+            wrap.appendChild(el('span', 'muted', DASH));
+            wrap.setAttribute('aria-label', 'No achievements');
+            return wrap;
+        }
+        var bar = el('span', 'bar');
+        bar.setAttribute('aria-hidden', 'true');
+        var fill = el('span');
+        fill.style.width = Math.max(0, Math.min(100, p)) + '%';
+        bar.appendChild(fill);
+        wrap.appendChild(bar);
+        wrap.appendChild(el('span', 'pct', fmtPct(p)));
+        wrap.setAttribute('aria-label', fmtPct(p) + ' of achievements');
+        return wrap;
+    }
+
+    function breakdownTable(game) {
+        var table = el('table', 'breakdown');
+        var head = table.createTHead().insertRow();
+        ['Platform', 'Hours', 'Achievements', 'Completion'].forEach(function (h, i) {
+            var th = el('th', i === 1 || i === 2 ? 'num' : '', h);
+            th.scope = 'col';
+            head.appendChild(th);
+        });
+        var body = table.createTBody();
+        game.breakdown.forEach(function (b) {
+            var row = body.insertRow();
+            var name = row.insertCell();
+            name.textContent = P[b.platform].name;
+            if (b.title !== game.title) name.title = b.title;
+            var hours = row.insertCell();
+            hours.className = 'num';
+            hours.textContent = fmtHours(b.hours);
+            var ach = row.insertCell();
+            ach.className = 'num';
+            ach.textContent = b.completion === null ? DASH : b.achievementsEarned + ' / ' + b.achievementsTotal;
+            row.insertCell().appendChild(completionCell(b.completion));
+        });
+        return table;
+    }
+
+    function hoverText(game) {
+        return game.breakdown.map(function (b) {
+            return P[b.platform].name + ': ' + fmtHours(b.hours) +
+                (b.completion === null ? '' : ', ' + fmtPct(b.completion));
+        }).join('\n');
+    }
+
+    function renderTotals(result) {
+        var t = result.totals;
+        els.totals.textContent = '';
+        els.totals.appendChild(stat(fmtHours(t.hours), 'total hours', true));
+        els.totals.appendChild(stat(fmtPct(t.completion), 'achievements earned', true));
+        Core.PLATFORM_ORDER.forEach(function (id) {
+            var p = t.platforms[id];
+            if (!p) return;
+            var label = P[id].name + ' · ' + p.games + (p.games === 1 ? ' game' : ' games');
+            els.totals.appendChild(stat(fmtHours(p.hours), label));
+        });
+    }
+
+    function renderList(games) {
+        return games.map(function (game) {
+            var li = el('li');
+            var details = el('details', 'game');
+            var summary = el('summary');
+            summary.title = hoverText(game);
+
+            var titleCell = el('span', 'title-cell');
+            titleCell.appendChild(el('span', 'title', game.title));
+            var badges = el('span', 'badges');
+            game.platforms.forEach(function (id) {
+                badges.appendChild(el('span', 'badge badge-' + id, P[id].name));
+            });
+            if (game.sample) badges.appendChild(el('span', 'badge badge-sample', 'sample'));
+            titleCell.appendChild(badges);
+            summary.appendChild(titleCell);
+
+            var hours = el('span', 'hours', fmtHours(game.hours));
+            if (game.hours !== null && !game.hoursComplete) hours.textContent += '+';
+            summary.appendChild(hours);
+            summary.appendChild(completionCell(game.completion));
+
+            details.appendChild(summary);
+            details.appendChild(breakdownTable(game));
+            li.appendChild(details);
+            li._game = game;
+            li._search = (game.title + ' ' + game.breakdown.map(function (b) { return b.title; }).join(' ')).toLowerCase();
+            els.list.appendChild(li);
+            return li;
+        });
+    }
+
+    var SORTS = {
+        hours: function (a, b) { return (b.hours === null ? -1 : b.hours) - (a.hours === null ? -1 : a.hours); },
+        completion: function (a, b) { return (b.completion === null ? -1 : b.completion) - (a.completion === null ? -1 : a.completion); },
+        name: function (a, b) { return a.title.localeCompare(b.title); },
+        recent: function (a, b) { return (b.lastPlayed || '').localeCompare(a.lastPlayed || ''); }
+    };
+
+    function start(result) {
+        renderTotals(result);
+        Core.PLATFORM_ORDER.forEach(function (id) {
+            if (!result.totals.platforms[id]) return;
+            var o = el('option', '', P[id].name);
+            o.value = id;
+            els.platform.appendChild(o);
+        });
+        var items = renderList(result.games);
+
+        function update() {
+            var q = els.search.value.trim().toLowerCase();
+            var platform = els.platform.value;
+            var cmp = SORTS[els.sort.value];
+            var sorted = items.slice().sort(function (a, b) {
+                return cmp(a._game, b._game) || a._game.title.localeCompare(b._game.title);
+            });
+            var shown = 0;
+            sorted.forEach(function (li) {
+                var match = (!q || li._search.indexOf(q) !== -1) &&
+                    (!platform || li._game.platforms.indexOf(platform) !== -1);
+                li.hidden = !match;
+                if (match) shown++;
+                els.list.appendChild(li);
+            });
+            var total = items.length;
+            els.count.textContent = shown === total ? total + (total === 1 ? ' game' : ' games')
+                : 'Showing ' + shown + ' of ' + total + ' games';
+            els.empty.hidden = shown !== 0;
+        }
+
+        els.search.addEventListener('input', update);
+        els.platform.addEventListener('change', update);
+        els.sort.addEventListener('change', update);
+        update();
+    }
+
+    Promise.all([
+        getJSON('data/gaming-stats.json'),
+        getJSON('data/manual-games.json', []),
+        getJSON('data/title-aliases.json', {})
+    ]).then(function (data) {
+        var rows = data[0].concat(data[1]);
+        var result = Core.combine(rows, data[2]);
+        if (rows.some(function (r) { return r.source === 'sample'; })) {
+            els.notice.textContent = 'Some rows are sample data (marked “sample”) until the real stats are collected.';
+            els.notice.hidden = false;
+        }
+        start(result);
+    }).catch(function (err) {
+        console.error(err);
+        els.notice.textContent = 'The game stats couldn’t be loaded right now.';
+        els.notice.hidden = false;
+        els.empty.hidden = true;
+    });
+})();
+</script>
+</body>
+</html>

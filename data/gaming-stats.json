@@ -1,0 +1,9 @@
+[
+  { "platform": "steam", "title": "Sample Game: Moss Valley", "hours": 42.5, "achievementsEarned": 31, "achievementsTotal": 40, "lastPlayed": "2026-11-02", "source": "sample" },
+  { "platform": "steam", "title": "Sample Game: Fern Drift", "hours": 12, "achievementsEarned": 5, "achievementsTotal": 50, "lastPlayed": "2026-08-19", "source": "sample" },
+  { "platform": "steam", "title": "Sample Game: Tiny Demo", "hours": 0.7, "achievementsEarned": 1, "achievementsTotal": 10, "lastPlayed": "2026-03-01", "source": "sample" },
+  { "platform": "playstation", "title": "Sample Game: Sage Racer (PlayStation 5)", "hours": 1.5, "achievementsEarned": 4, "achievementsTotal": 30, "lastPlayed": "2026-10-11", "source": "sample" },
+  { "platform": "xbox", "title": "Sample Game: Sage Racer for Xbox One", "hours": 1, "achievementsEarned": 9, "achievementsTotal": 20, "lastPlayed": "2026-09-30", "source": "sample" },
+  { "platform": "xbox", "title": "Sample Game: Forest Keep", "hours": null, "achievementsEarned": 12, "achievementsTotal": 25, "lastPlayed": "2025-12-24", "source": "sample" },
+  { "platform": "playstation", "title": "Sample Game: Moss Valley PS4", "hours": 8, "achievementsEarned": 20, "achievementsTotal": 22, "lastPlayed": "2024-06-05", "source": "sample" }
+]

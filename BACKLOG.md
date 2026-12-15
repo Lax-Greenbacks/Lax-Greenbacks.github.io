@@ -13,7 +13,8 @@ Status: `[ ]` todo · `[~]` branch pushed, waiting on Myles · `[x]` merged
 
 ## Tasks
 
-### 1. [ ] Gaming stats page (manual data first)
+### 1. [~] Gaming stats page (manual data first)
+- A1: `games.html` + `js/games-core.js` (combining rules, shared with the Node tools), sample data in `data/`, Games link on every page (tilerpg got a small nav). Branch `a1/1-games-page`.
 - New page `games.html`, linked in the nav: **hours played across Steam, Xbox, PlayStation and Switch, all in one place**,
   plus **achievement / trophy completion %**.
 - Data lives in `data/gaming-stats.json`, one entry per game:
