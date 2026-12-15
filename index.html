@@ -119,12 +119,11 @@
         <div>
             <h1 id="hero-title">Myles Barrett</h1>
             <p class="hero-tagline">Game developer · University of Utah graduate<img src="theu.png" alt="" width="20" height="25"></p>
-            <p class="hero-intro">I make games, from small browser puzzles to 48-hour game jams. When I'm not building them,
-                I'm playing Super Smash Bros. Melee in tournaments, chasing speedrun times, or out taking photos.
-                This is my corner of the web.</p>
+            <p class="hero-intro">I make games, from game jam entries to browser puzzles.
+                I also compete in Super Smash Bros. Melee, speedrun and take photos.</p>
             <div class="hero-actions">
-                <a class="btn" href="projects.html">See my projects</a>
-                <a class="btn btn--ghost" href="#contact">Get in touch</a>
+                <a class="btn" href="projects.html">Projects</a>
+                <a class="btn btn--ghost" href="#contact">Contact</a>
             </div>
         </div>
     </section>
@@ -141,11 +140,10 @@
                     <p class="eyebrow">Game jam · August 2024</p>
                     <h3>Jurassic Portions</h3>
                     <div class="tags"><span class="tag">GameMaker</span><span class="tag">GMTK Game Jam 2024</span><span class="tag">Team of 7</span></div>
-                    <p>Built in 48 hours with the Dino Developers for the theme “Built to Scale”, starting from a sketch I drew
-                        in the first brainstorm. I stayed up until 3 am to get the achievements in.</p>
+                    <p>A 48-hour game jam entry on the theme “Built to Scale”. I pitched the idea and built the achievements.</p>
                     <div class="feature-links">
                         <a href="https://numa3.itch.io/jurassic-portions">Play on itch.io</a>
-                        <a href="projects.html#jurassic-portions">Read the story</a>
+                        <a href="projects.html#jurassic-portions">Details</a>
                     </div>
                 </div>
             </article>
@@ -155,11 +153,10 @@
                     <p class="eyebrow">Browser game · June 2023</p>
                     <h3>Frog Game</h3>
                     <div class="tags"><span class="tag">HTML</span><span class="tag">JavaScript</span><span class="tag">Text puzzle</span></div>
-                    <p>A text-based puzzle game you can play right here on the site, based on the fable of
-                        the Scorpion and the Frog. Type your way through each scene before the timer runs out.</p>
+                    <p>A text-based puzzle game based on the fable of the Scorpion and the Frog. Plays in the browser.</p>
                     <div class="feature-links">
                         <a href="froggame.html">Play it now</a>
-                        <a href="projects.html#frog-game">How I made it</a>
+                        <a href="projects.html#frog-game">Details</a>
                     </div>
                 </div>
             </article>
@@ -168,29 +165,29 @@
 
     <section class="section" aria-labelledby="interests-title">
         <div class="section-head">
-            <h2 id="interests-title">When I'm not making games</h2>
+            <h2 id="interests-title">Interests</h2>
         </div>
         <div class="grid interests">
             <a class="card interest" href="melee.html">
                 <h3>Melee</h3>
-                <p>I compete in Super Smash Bros. Melee tournaments and have tracked my sets since 2015, from Genesis 3 to Genesis X.</p>
-                <span class="more">My results →</span>
+                <p>My tournament sets since 2015, from Genesis 3 to Genesis X.</p>
+                <span class="more">Results →</span>
             </a>
             <a class="card interest" href="speedrun.html">
                 <h3>Speedrunning</h3>
                 <span class="stat">23:30</span>
-                <p>My personal best in Super Mario 64, 16 Star.</p>
+                <p>Personal best in Super Mario 64, 16 Star.</p>
                 <span class="more">Watch the run →</span>
             </a>
             <a class="card interest" href="games.html">
                 <h3>Gaming stats</h3>
                 <span class="stat" id="games-stat" hidden></span>
-                <p id="games-text">Hours and achievements across Steam, Xbox, PlayStation and Nintendo, all in one place.</p>
-                <span class="more">See the stats →</span>
+                <p id="games-text">Hours and achievements across Steam, Xbox, PlayStation and Nintendo.</p>
+                <span class="more">Stats →</span>
             </a>
             <div class="card interest">
                 <h3>Photography</h3>
-                <p>I take photos whenever I get outside. See them on:</p>
+                <p>I post my photos on:</p>
                 <div class="photo-links">
                     <a href="https://www.instagram.com/myles.barrett/">Instagram</a>
                     <a href="https://www.flickr.com/people/139442410@N05/">Flickr</a>
@@ -201,8 +198,8 @@
 
     <section id="contact" class="card contact" aria-labelledby="contact-title">
         <div>
-            <h2 id="contact-title">Say hello</h2>
-            <p>Questions, game jam invites, or a Melee friendly: send me an email.</p>
+            <h2 id="contact-title">Contact</h2>
+            <p>Reach me by email.</p>
         </div>
         <a class="btn email" href="mailto:mylesdakotahbarrett@gmail.com">mylesdakotahbarrett@gmail.com</a>
     </section>
@@ -248,7 +245,7 @@
         stat.textContent = hours.toLocaleString() + ' hours';
         stat.hidden = false;
         document.getElementById('games-text').textContent =
-            'Logged across ' + games.toLocaleString() + ' games on Steam, Xbox, PlayStation and Nintendo.';
+            'Across ' + games.toLocaleString() + ' games on Steam, Xbox, PlayStation and Nintendo.';
     }).catch(function () { /* keep the static text */ });
 })();
 </script>

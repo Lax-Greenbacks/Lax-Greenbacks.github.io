@@ -142,7 +142,8 @@ reached from the homepage and Projects).
 - Do it all through the variables in `css/site.css`; check Home, Projects, Games, Melee, Speedruns (screenshot each,
   desktop and phone). Text contrast WCAG AA or better. Pick one direction and commit to it; explain the choice in one line.
 
-### 15. [ ] Short, plain copy everywhere
+### 15. [~] Short, plain copy everywhere
+- A1: Intros cut to one plain sentence on Home, Projects, Melee and Speedruns; project blurbs are what it is + my role; both Projects write-ups are now short bullet lists (dropped the theme-reveal video and the Mario's Slides GIF, kept sketch/final images and the Frog Game gallery); "Read the story"/"How I made it" became "Details". Games page text was already plain, left as is. Branch `a1/15-short-copy`.
 - Myles: "not a fan of the large write-up attempting to seem quirky." Rewrite every page's text to be **short and to the
   point**: plain statements, no jokes, no cute phrasing, no filler. One or two sentences per intro, short project blurbs
   (what it is, tools, role, link). Long write-ups on Projects: cut to a few bullet facts each.
@@ -166,11 +167,13 @@ reached from the homepage and Projects).
   - If the API doesn't expose it, don't invent it: leave Xbox with the 100% badge only and say so in the report.
 - Same style as the rest of the site (accent color, small and tidy). Check desktop and phone.
 
-### 17. [ ] Revamp: game pages
+### 17. [~] Revamp: game pages
+- A1: `froggame.html` on site.css + shared nav/footer, short intro linking to the write-up, game in one card (timer bar, responsive scene image, labelled input + Enter button, scene text announced to screen readers). Game script byte-for-byte unchanged; played through to the win screen. The input's "Type something..." is now a placeholder, so you no longer have to delete it first. Branch `a1/17-froggame-page`.
 - `froggame.html` only: shared nav/footer and site.css around the game, without changing how it plays. Check it still runs.
   Leave `bounceballwall.html` as it is (kept but not linked anywhere).
 
-### 18. [ ] Refresh stats on a schedule
+### 18. [~] Refresh stats on a schedule
+- A1: `tools/collect-all.js` runs each collector whose keys are non-empty (or only the ones named: `node tools/collect-all.js steam xbox`), redacts their output, then regenerates `data/gaming-stats.json` (drops malformed rows, sorts by platform then title so later diffs stay small, refuses to write if a key value is in it) and runs check-titles. A1.md now has the Monday refresh step. First run is included in this branch as its own commit: 438 games, 12,342 h. Branch `a1/18-collect-all`.
 - `tools/collect-all.js` runs whichever collectors have keys, then regenerates `data/gaming-stats.json`.
 - From then on, A1 runs it at the start of the first run each Monday and ships the updated data file on its own `a1/stats-<date>` branch.
 
