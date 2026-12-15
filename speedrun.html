@@ -1,81 +1,107 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Myles Barrett's speedruns, including a 23:30 personal best in Super Mario 64, 16 Star.">
+    <meta name="theme-color" content="#2d2f31">
+    <title>Speedruns | Myles D. Barrett</title>
+    <link rel="icon" type="image/png" href="redhead.png">
+    <link rel="stylesheet" href="css/site.css">
     <style>
-        /* General styling */
-        body {
-            background-color: #eaf0e3; /* Light green background */
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            color: #2e4a23; /* Dark green text */
-            margin: 0;
-            padding: 0;
-        }
+        /* Speedruns page only */
+        .page-intro { margin-bottom: 1.75rem; }
+        .page-intro p { color: var(--muted); max-width: 38rem; margin: 0; }
 
-        h1 {
-            color: #1e3d22; /* Darker green for headings */
-            font-size: 36px;
-            text-align: center;
-            margin: 40px 0;
-        }
-
-        ul {
-            list-style-type: none;
-            margin: 0;
-            padding: 0;
-            overflow: hidden;
-            background-color: #1e3d22; /* Dark green for navbar */
-            text-align: center;
-            color: white;
-            display: flex;
-            justify-content: center;
-        }
-
-        li {
-            float: left;
-        }
-
-        li a {
+        /* One card per run; add another <article class="card run"> to list more. */
+        .runs { display: grid; gap: 1.5rem; max-width: 820px; }
+        .run { overflow: hidden; }
+        .run-video {
             display: block;
-            color: white;
-            text-align: center;
-            padding: 14px 16px;
-            text-decoration: none;
-            font-weight: bold;
-            transition: background-color 0.3s ease;
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            height: auto;
+            border: 0;
+            background: var(--charcoal);
         }
-
-        li a:hover {
-            background-color: #2e4a23; /* Slightly lighter green on hover */
+        .run-body {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 0.5rem 1.5rem;
+            padding: 1.1rem 1.25rem 1.25rem;
         }
+        .run-body h2 { font-size: 1.4rem; margin: 0 0 0.35rem; }
+        .run-body .tags { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+        .run-time { margin: 0; text-align: right; }
+        .run-time strong {
+            display: block;
+            font-family: var(--font-head);
+            font-size: 2rem;
+            line-height: 1.1;
+            color: var(--accent);
+        }
+        .run-time span { font-size: 0.85rem; color: var(--muted); }
 
-        .circular--square {
-            border-radius: 50%;
-            border: 5px solid #2e8b57; /* Medium sea green border */
-            margin-top: 20px;
+        @media (max-width: 640px) {
+            .page-intro { text-align: center; }
+            .page-intro p { margin: 0 auto; }
+            .run-time { text-align: left; }
         }
     </style>
-    <link rel="icon" type="image/png" href="redhead.png" />
-    <meta charset="utf-8"/>
-    <title>Speedruns</title>
 </head>
 <body>
-<ul>
-    <li><a href="index.html">Home</a></li>
-    <li><a href="https://www.instagram.com/myles.barrett/">Instagram</a></li>
-    <li><a href="https://www.flickr.com/people/139442410@N05/">Flickr</a></li>
-    <li><a href="melee.html">Melee</a></li>
-    <li><a href="speedrun.html">Speedruns</a></li>
-    <li><a href="games.html">Games</a></li>
-    <li><a href="froggame.html">Frog Game</a></li>
-	<li><a href="projects.html">Projects</a></li>
-</ul>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+    <nav class="site-nav" aria-label="Main">
+        <a class="site-brand" href="index.html"><img src="redhead.png" alt="" width="26" height="26">Myles Barrett</a>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="projects.html">Projects</a></li>
+            <li><a href="games.html">Games</a></li>
+            <li><a href="melee.html">Melee</a></li>
+            <li><a href="speedrun.html" aria-current="page">Speedruns</a></li>
+        </ul>
+    </nav>
+</header>
 
-<h1>Here's my current Mario 64 - 16 Star Personal Best (23:30)</h1>
+<main id="main" class="wrap">
+<div class="page-intro">
+    <h1>Speedruns</h1>
+    <p>When I'm not playing Melee I like chasing times. Here are my personal bests, with the video of each run.</p>
+</div>
 
-<center>
-    <iframe width="560" height="315" src="https://www.youtube.com/embed/o4IJsUzxAmI" title="YouTube video player" frameborder="0" 
-    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
-</center>
+<div class="runs">
+    <article class="card run" aria-labelledby="run-sm64-16">
+        <iframe class="run-video" width="560" height="315" loading="lazy"
+            src="https://www.youtube.com/embed/o4IJsUzxAmI"
+            title="Super Mario 64, 16 Star speedrun in 23:30 (video)"
+            allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        <div class="run-body">
+            <div>
+                <h2 id="run-sm64-16">Super Mario 64</h2>
+                <div class="tags">
+                    <span class="tag">16 Star</span>
+                    <span class="tag">Personal best</span>
+                </div>
+            </div>
+            <p class="run-time"><strong>23:30</strong><span>final time</span></p>
+        </div>
+    </article>
+</div>
+</main>
 
+<footer class="site-footer">
+    <div class="wrap">
+        <p>© Myles Barrett</p>
+        <ul>
+            <li><a href="https://www.instagram.com/myles.barrett/">Instagram</a></li>
+            <li><a href="https://www.flickr.com/people/139442410@N05/">Flickr</a></li>
+            <li><a href="mailto:mylesdakotahbarrett@gmail.com">Email</a></li>
+        </ul>
+    </div>
+</footer>
 </body>
 </html>

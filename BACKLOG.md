@@ -108,7 +108,8 @@ reached from the homepage and Projects).
 - Still easy on the eyes: soft contrast for surfaces, text at WCAG AA or better. Check Home, Melee and Games after the change
   (screenshot each) and make sure nothing else hard-codes green outside the variables.
 
-### 10. [ ] Revamp: Speedruns page
+### 10. [~] Revamp: Speedruns page
+- A1: on site.css + shared nav/footer, short intro, each run is a card (16:9 responsive video, game, category tags, time); add another `<article class="card run">` for a new run. Old copied styles removed. Branch `a1/10-speedruns-revamp`.
 - Move `speedrun.html` onto site.css and the shared nav/footer. Responsive video embed; room for more runs later.
 
 ### 11. [ ] Revamp: Projects page
