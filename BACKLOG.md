@@ -97,7 +97,8 @@ reached from the homepage and Projects).
   badge colours and all sorting, filtering, search and breakdowns unchanged. Branch `a1/8-games-revamp`.
 - Move `games.html` onto site.css and the shared nav/footer; keep sorting, filters, search and breakdowns working.
 
-### 9. [ ] Revamp: tone down the green (do this FIRST, before the other pages)
+### 9. [~] Revamp: tone down the green (do this FIRST, before the other pages)
+- A1: site.css palette is now warm off-white/stone/charcoal with one green accent (`--accent`, hover `--accent-dark`); nav is charcoal with a green active pill; variables renamed (forest/fern/moss/sage -> charcoal/accent/line-strong) and the green hard-codes in Home/Melee/Games moved onto them. Branch `a1/9-tone-down-green`.
 - **Myles (Dec 15): "not super in love with the color choices, it's too much green."** Green stays his favorite,
   but as an **accent**, not the whole site.
 - In `css/site.css` (the palette variables), change the base to warm neutrals: off-white / light stone page background,

@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="Myles Barrett's Super Smash Bros. Melee tournament sets since 2015, searchable by opponent, character or event.">
-    <meta name="theme-color" content="#24402a">
+    <meta name="theme-color" content="#2d2f31">
     <title>Melee | Myles D. Barrett</title>
     <link rel="icon" type="image/png" href="redhead.png">
     <link rel="stylesheet" href="css/site.css">
@@ -21,17 +21,17 @@
         .page-logo { width: 220px; height: auto; }
 
         .search { padding: 1rem 1.25rem; margin-bottom: 1.25rem; }
-        .search label { display: block; font-weight: 700; color: var(--forest); margin-bottom: 0.4rem; }
+        .search label { display: block; font-weight: 700; color: var(--charcoal); margin-bottom: 0.4rem; }
         .search input {
             width: 100%;
             padding: 0.6rem 0.9rem;
             font: inherit;
             color: var(--ink);
             background: #fff;
-            border: 2px solid var(--sage);
+            border: 2px solid var(--line-strong);
             border-radius: 8px;
         }
-        .search input:focus { outline: 3px solid var(--moss); outline-offset: 1px; border-color: var(--fern); }
+        .search input:focus { outline: 3px solid var(--accent); outline-offset: 1px; border-color: var(--accent); }
         .search-count { margin: 0.6rem 0 0; color: var(--muted); font-size: 0.95rem; }
         .search-empty { font-style: italic; color: var(--muted); text-align: center; margin: 2rem 1rem; }
 
@@ -40,13 +40,13 @@
         #melee { border-collapse: collapse; width: 100%; font-size: 0.98rem; }
         #melee th, #melee td { padding: 0.55rem 0.9rem; text-align: left; border-bottom: 1px solid var(--line); }
         #melee th {
-            background: var(--forest);
-            color: var(--on-forest);
+            background: var(--charcoal);
+            color: var(--on-dark);
             font-size: 0.85rem;
             letter-spacing: 0.04em;
             text-transform: uppercase;
         }
-        #melee tbody tr:nth-child(even) { background: #f4f7ef; }
+        #melee tbody tr:nth-child(even) { background: var(--row-alt); }
         #melee tbody tr:hover { background: var(--surface-2); }
         #melee tbody tr:last-child td { border-bottom: 0; }
 
@@ -60,7 +60,7 @@
             font-weight: 700;
             text-align: center;
         }
-        .badge-win { background: #d6e8cc; color: var(--forest); }
+        .badge-win { background: var(--accent-soft); color: var(--accent-dark); }
         .badge-loss { background: #ece6dc; color: #4a3f30; }
         .result { white-space: nowrap; }
 
@@ -70,14 +70,14 @@
             display: inline-block;
             width: 30px;
             height: 41px;
-            border: 1px solid var(--sage);
+            border: 1px solid var(--line-strong);
             border-radius: 4px;
             background: #fff;
             object-fit: cover;
             flex: none;
         }
         .portrait-random { object-fit: contain; background: #8f8f8f; }
-        .portrait-blank { background: #f4f7f0; border-style: dashed; }
+        .portrait-blank { background: var(--surface-2); border-style: dashed; }
         .muted { color: var(--muted); font-style: italic; }
 
         .credit { font-size: 0.85rem; color: var(--muted); max-width: 46rem; margin: 2rem 0 0; }
@@ -118,7 +118,7 @@
                 content: attr(data-label);
                 flex: 0 0 6.5em;
                 font-weight: 700;
-                color: var(--forest);
+                color: var(--charcoal);
             }
         }
     </style>
