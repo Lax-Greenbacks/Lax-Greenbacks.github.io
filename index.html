@@ -10,6 +10,31 @@
     <link rel="stylesheet" href="css/site.css">
     <style>
         /* Homepage only */
+
+        /* Platform marks on the Gaming stats card (Simple Icons, CC0, same files as the Games page) */
+        .platform-marks {
+            display: flex;
+            gap: 10px;
+            margin: 10px 0 0;
+            color: var(--muted);
+        }
+        .mark {
+            width: 16px;
+            height: 16px;
+            background: currentColor;
+            -webkit-mask: var(--mark) center / contain no-repeat;
+            mask: var(--mark) center / contain no-repeat;
+            transition: background-color 0.15s;
+        }
+        .mark-steam { --mark: url(img/icons/steam.svg); }
+        .mark-xbox { --mark: url(img/icons/xbox.svg); }
+        .mark-playstation { --mark: url(img/icons/playstation.svg); }
+        .mark-switch { --mark: url(img/icons/nintendoswitch.svg); }
+        a.interest:hover .mark,
+        a.interest:focus-visible .mark { background: var(--accent); }
+        @media (prefers-reduced-motion: reduce) {
+            .mark { transition: none; }
+        }
         .hero {
             display: grid;
             grid-template-columns: auto 1fr;
@@ -183,6 +208,9 @@
                 <h3>Gaming stats</h3>
                 <span class="stat" id="games-stat" hidden></span>
                 <p id="games-text">Hours and achievements across Steam, Xbox, PlayStation and Nintendo.</p>
+                <span class="platform-marks" aria-hidden="true">
+                    <span class="mark mark-steam"></span><span class="mark mark-xbox"></span><span class="mark mark-playstation"></span><span class="mark mark-switch"></span>
+                </span>
                 <span class="more">Stats →</span>
             </a>
             <div class="card interest">

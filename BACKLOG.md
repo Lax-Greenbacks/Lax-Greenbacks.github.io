@@ -214,4 +214,5 @@ reached from the homepage and Projects).
 - Stay inside ME.md: professional for recruiters, personality for friends, short plain copy, current color scheme (refine,
   don't replace it). Never change data, scores or facts. Never delete pages or features.
 - A1 (Dec 14): Games page on phones: the completion bar now starts in line with the game title instead of under the box art. Branch `a1/22-polish-games-phone-rows`.
+- A1 (Dec 15): Homepage "Gaming stats" card: a quiet row of the Steam / Xbox / PlayStation / Switch marks (same Simple Icons files as the Games page) that turns teal on hover. Branch `a1/22-polish-home-platform-marks`.
 
