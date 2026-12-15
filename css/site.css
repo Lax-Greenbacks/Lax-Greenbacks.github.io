@@ -75,7 +75,8 @@ a:hover { color: var(--forest); }
     width: 100%;
     max-width: var(--max);
     margin: 0 auto;
-    padding: 0 1.25rem;
+    padding-left: 1.25rem;
+    padding-right: 1.25rem;
 }
 
 /* ---------- Site nav ---------- */
@@ -132,6 +133,7 @@ a:hover { color: var(--forest); }
     .site-nav { justify-content: center; padding: 0.6rem 0.4rem 0.5rem; }
     .site-nav ul { justify-content: center; gap: 0; }
     .site-nav li a { padding: 0.4rem 0.5rem; font-size: 0.9rem; }
+    main { padding-top: 1.75rem; }
 }
 
 /* ---------- Building blocks ---------- */

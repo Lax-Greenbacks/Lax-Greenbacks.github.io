@@ -87,7 +87,9 @@ reached from the homepage and Projects).
 - Homepage: short intro (game dev, University of Utah grad), featured projects, interests (Melee, speedrunning,
   photography, gaming stats). Follow the privacy rules in ME.md.
 
-### 7. [ ] Revamp: Melee page
+### 7. [~] Revamp: Melee page
+- A1: on site.css + shared nav/footer, intro with the logo, search in a card, table restyled (phone cards kept),
+  "Player" column renamed "Opponent". Also fixed site.css so pages get top spacing under the nav. Branch `a1/7-melee-revamp`.
 - Move `melee.html` onto site.css and the shared nav/footer; keep search and portraits working.
 
 ### 8. [ ] Revamp: Games page

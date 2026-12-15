@@ -3,233 +3,92 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Myles Barrett's Super Smash Bros. Melee tournament sets since 2015, searchable by opponent, character or event.">
+    <meta name="theme-color" content="#24402a">
+    <title>Melee | Myles D. Barrett</title>
+    <link rel="icon" type="image/png" href="redhead.png">
+    <link rel="stylesheet" href="css/site.css">
     <style>
-        /* General styling */
-        body {
-            background-color: #eaf0e3; /* Light green background */
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            color: #2e4a23; /* Dark green text */
-            margin: 0;
-            padding: 0;
+        /* Melee page only */
+        .page-intro {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 1.5rem;
+            align-items: center;
+            margin-bottom: 1.75rem;
         }
+        .page-intro p { color: var(--muted); max-width: 36rem; margin: 0; }
+        .page-logo { width: 220px; height: auto; }
 
-        h1 {
-            color: #1e3d22; /* Darker green for headings */
-            font-size: 36px;
-            text-align: center;
-            margin: 40px 0;
-        }
-
-        p {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            font-size: 20px;
-            text-align: center;
-            color: #2e4a23;
-        }
-
-        ul {
-            list-style-type: none;
-            margin: 0;
-            padding: 0;
-            overflow: hidden;
-            background-color: #1e3d22; /* Dark green for navbar */
-            text-align: center;
-            color: white;
-            display: flex;
-            justify-content: center;
-        }
-
-        li {
-            float: left;
-        }
-
-        li a {
-            display: block;
-            color: white;
-            text-align: center;
-            padding: 14px 16px;
-            text-decoration: none;
-            font-weight: bold;
-            transition: background-color 0.3s ease;
-        }
-
-        li a:hover {
-            background-color: #2e4a23; /* Slightly lighter green on hover */
-        }
-
-        .circular--square {
-            border-radius: 50%;
-            border: 5px solid #2e8b57; /* Medium sea green border */
-            margin-top: 20px;
-        }
-
-        .bordered {
-            width: 350px;
-            height: auto;
-            padding: 20px;
-            border: 2px solid #2e8b57; /* Medium sea green border */
-            border-radius: 8px;
-            background-color: white;
-            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
-            color: #2e4a23;
-            margin: 20px auto;
-        }
-
-        /* Table styling */
-        #melee {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            border-collapse: collapse;
-            width: 100%;
-            margin: 20px auto;
-            color: #2e4a23;
-        }
-
-        #melee td, #melee th {
-            border: 1px solid #ddd;
-            padding: 8px;
-        }
-
-        #melee tr:nth-child(even) {
-            background-color: #f2f2f2; /* Light grey for even rows */
-        }
-
-        #melee tr:hover {
-            background-color: #ddd; /* Darker grey on hover */
-        }
-
-        #melee th {
-            padding-top: 12px;
-            padding-bottom: 12px;
-            text-align: left;
-            background-color: #1e3d22; /* Dark green for table headers */
-            color: white;
-        }
-
-        /* Search */
-        .search {
-            max-width: 480px;
-            margin: 24px auto 8px;
-            padding: 0 16px;
-            text-align: center;
-        }
-
-        .search label {
-            display: block;
-            font-weight: 600;
-            margin-bottom: 8px;
-        }
-
+        .search { padding: 1rem 1.25rem; margin-bottom: 1.25rem; }
+        .search label { display: block; font-weight: 700; color: var(--forest); margin-bottom: 0.4rem; }
         .search input {
             width: 100%;
-            box-sizing: border-box;
-            padding: 10px 14px;
+            padding: 0.6rem 0.9rem;
             font: inherit;
-            font-size: 18px;
-            color: #1e3d22;
+            color: var(--ink);
             background: #fff;
-            border: 2px solid #6b8f5e; /* sage */
+            border: 2px solid var(--sage);
             border-radius: 8px;
         }
+        .search input:focus { outline: 3px solid var(--moss); outline-offset: 1px; border-color: var(--fern); }
+        .search-count { margin: 0.6rem 0 0; color: var(--muted); font-size: 0.95rem; }
+        .search-empty { font-style: italic; color: var(--muted); text-align: center; margin: 2rem 1rem; }
 
-        .search input:focus {
-            outline: 3px solid #a7c49a;
-            outline-offset: 1px;
-            border-color: #2e5e2a;
+        .table-card { overflow-x: auto; }
+        .table-card:has(#melee[hidden]) { display: none; }
+        #melee { border-collapse: collapse; width: 100%; font-size: 0.98rem; }
+        #melee th, #melee td { padding: 0.55rem 0.9rem; text-align: left; border-bottom: 1px solid var(--line); }
+        #melee th {
+            background: var(--forest);
+            color: var(--on-forest);
+            font-size: 0.85rem;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
         }
+        #melee tbody tr:nth-child(even) { background: #f4f7ef; }
+        #melee tbody tr:hover { background: var(--surface-2); }
+        #melee tbody tr:last-child td { border-bottom: 0; }
 
-        .search-count,
-        .search-empty {
-            font-size: 16px;
-            margin: 10px 0;
-        }
-
-        .search-empty {
-            font-size: 18px;
-            font-style: italic;
-            margin: 32px 16px;
-        }
         /* Result badges */
         .badge {
             display: inline-block;
             min-width: 3.2em;
-            padding: 2px 8px;
+            padding: 0.1rem 0.5rem;
             border-radius: 999px;
-            font-size: 14px;
-            font-weight: 600;
+            font-size: 0.85rem;
+            font-weight: 700;
             text-align: center;
         }
-
-        .badge-win {
-            background: #d6e8cc; /* soft fern */
-            color: #1e3d22;
-        }
-
-        .badge-loss {
-            background: #ece6dc; /* warm stone */
-            color: #4a3f30;
-        }
+        .badge-win { background: #d6e8cc; color: var(--forest); }
+        .badge-loss { background: #ece6dc; color: #4a3f30; }
+        .result { white-space: nowrap; }
 
         /* Character portraits */
-        .char {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            margin: 2px 14px 2px 0;
-            vertical-align: middle;
-        }
-
+        .char { display: inline-flex; align-items: center; gap: 0.5rem; margin: 2px 14px 2px 0; vertical-align: middle; }
         .portrait {
             display: inline-block;
             width: 30px;
             height: 41px;
-            border: 1px solid #a7c49a;
+            border: 1px solid var(--sage);
             border-radius: 4px;
             background: #fff;
             object-fit: cover;
             flex: none;
         }
+        .portrait-random { object-fit: contain; background: #8f8f8f; }
+        .portrait-blank { background: #f4f7f0; border-style: dashed; }
+        .muted { color: var(--muted); font-style: italic; }
 
-        .portrait-random {
-            object-fit: contain;
-            background: #8f8f8f;
-        }
+        .credit { font-size: 0.85rem; color: var(--muted); max-width: 46rem; margin: 2rem 0 0; }
 
-        .portrait-blank {
-            background: #f4f7f0;
-            border-style: dashed;
-        }
-
-        .credit {
-            font-size: 13px;
-            color: #4f6447;
-            max-width: 720px;
-            margin: 32px auto 24px;
-            padding: 0 16px;
-        }
-
-        .credit a {
-            color: #2e5e2a;
-        }
-
-        .muted {
-            color: #5f6f58;
-            font-style: italic;
-        }
-
-        .result {
-            white-space: nowrap;
-        }
-
-        /* Table scrolls sideways only if it must; on phones each set becomes a card */
         @media (max-width: 640px) {
-            h1 { font-size: 28px; margin: 24px 0; }
+            .page-intro { grid-template-columns: 1fr; text-align: center; gap: 0.75rem; }
+            .page-intro p { margin: 0 auto; }
+            .page-logo { width: 180px; grid-row: 1; justify-self: center; }
 
-            ul { flex-wrap: wrap; }
-
-            li a { padding: 10px 12px; }
-
-            #melee { margin: 8px 0; }
-
+            /* Each set becomes its own card */
+            .table-card { background: none; border: 0; box-shadow: none; overflow: visible; }
             #melee thead {
                 position: absolute;
                 width: 1px;
@@ -237,70 +96,69 @@
                 overflow: hidden;
                 clip: rect(0 0 0 0);
             }
-
-            #melee, #melee tbody, #melee tr, #melee td {
-                display: block;
-                width: auto;
+            #melee, #melee tbody, #melee tr, #melee td { display: block; width: auto; }
+            #melee tbody tr {
+                margin: 0 0 0.75rem;
+                padding: 0.5rem 0.9rem;
+                background: var(--surface);
+                border: 1px solid var(--line);
+                border-radius: var(--radius);
+                box-shadow: var(--shadow);
             }
-
-            #melee tr {
-                margin: 0 12px 12px;
-                padding: 8px 12px;
-                background: #fff;
-                border: 1px solid #c9d8bf;
-                border-radius: 8px;
-            }
-
-            #melee[hidden], #melee tr[hidden] { display: none; }
-
-            #melee tr:nth-child(even) { background-color: #fff; }
-
+            #melee tbody tr:nth-child(even) { background: var(--surface); }
             #melee td {
                 border: 0;
-                padding: 4px 0;
+                padding: 0.25rem 0;
                 display: flex;
                 flex-wrap: wrap;
                 align-items: center;
                 gap: 4px 12px;
             }
-
             #melee td::before {
                 content: attr(data-label);
                 flex: 0 0 6.5em;
-                font-weight: 600;
-                color: #1e3d22;
+                font-weight: 700;
+                color: var(--forest);
             }
         }
     </style>
-    <link rel="icon" type="image/png" href="redhead.png" />
-    <title>Myles D. Barrett</title>
 </head>
 <body>
-<ul>
-    <li><a href="index.html">Home</a></li>
-    <li><a href="https://www.instagram.com/myles.barrett/">Instagram</a></li>
-    <li><a href="https://www.flickr.com/people/139442410@N05/">Flickr</a></li>
-    <li><a href="melee.html">Melee</a></li>
-    <li><a href="speedrun.html">Speedruns</a></li>
-    <li><a href="games.html">Games</a></li>
-    <li><a href="froggame.html">Frog Game</a></li>
-	<li><a href="projects.html">Projects</a></li>
-</ul>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+    <nav class="site-nav" aria-label="Main">
+        <a class="site-brand" href="index.html"><img src="redhead.png" alt="" width="26" height="26">Myles Barrett</a>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="projects.html">Projects</a></li>
+            <li><a href="games.html">Games</a></li>
+            <li><a href="melee.html" aria-current="page">Melee</a></li>
+            <li><a href="speedrun.html">Speedruns</a></li>
+        </ul>
+    </nav>
+</header>
 
-<center>
-    <img src="meleelogo.png" alt="SSBM" style="width:450px; max-width:80%; height:auto" class="circular--square">
-</center>
+<main id="main" class="wrap">
+<div class="page-intro">
+    <div>
+        <h1>Melee</h1>
+        <p>I compete in Super Smash Bros. Melee tournaments and have kept track of my sets since 2015.
+            Search by opponent, character or event to see how each matchup has gone.</p>
+    </div>
+    <img class="page-logo" src="meleelogo.png" width="1272" height="628" alt="Super Smash Bros. Melee logo">
+</div>
 
-<section class="search" aria-label="Search results">
-    <label for="melee-search">Search by character, player, or event</label>
+<section class="card search" aria-label="Search results">
+    <label for="melee-search">Search by opponent, character or event</label>
     <input type="search" id="melee-search" placeholder="e.g. Falco, Genesis, Mono" autocomplete="off">
     <p id="melee-count" class="search-count" aria-live="polite"></p>
 </section>
 
+<div class="card table-card">
 <table id="melee">
 <thead>
   <tr>
-    <th scope="col">Player</th>
+    <th scope="col">Opponent</th>
     <th scope="col">Character</th>
     <th scope="col">Tournament</th>
     <th scope="col">Date</th>
@@ -310,10 +168,23 @@
 <tbody>
 </tbody>
 </table>
+</div>
 <p id="melee-empty" class="search-empty" hidden>No sets match that search.</p>
 
 <p class="credit">Character portraits: Super Smash Bros. Melee character select portraits, ripped by Random Talking Bush,
     from <a href="https://www.spriters-resource.com/">The Spriters Resource</a>. Super Smash Bros. Melee &copy; Nintendo / HAL Laboratory.</p>
+</main>
+
+<footer class="site-footer">
+    <div class="wrap">
+        <p>© Myles Barrett</p>
+        <ul>
+            <li><a href="https://www.instagram.com/myles.barrett/">Instagram</a></li>
+            <li><a href="https://www.flickr.com/people/139442410@N05/">Flickr</a></li>
+            <li><a href="mailto:mylesdakotahbarrett@gmail.com">Email</a></li>
+        </ul>
+    </div>
+</footer>
 
 <script src="js/melee-data.js"></script>
 <script>
@@ -383,7 +254,7 @@
         var row = tbody.insertRow();
         var characters = set.characters.length ? set.characters.join(' / ') : '';
 
-        cell(row, 'Player').textContent = set.player;
+        cell(row, 'Opponent').textContent = set.player;
 
         var charCell = cell(row, 'Character');
         if (characters) {
