@@ -94,6 +94,11 @@
                     achievementsEarned: hasAchievements(r) ? r.achievementsEarned : null,
                     achievementsTotal: hasAchievements(r) ? r.achievementsTotal : null,
                     completion: hasAchievements(r) ? pct(r.achievementsEarned, r.achievementsTotal) : null,
+                    // Every achievement on this platform's list earned.
+                    mastered: hasAchievements(r) && r.achievementsEarned >= r.achievementsTotal,
+                    // PlayStation platinum trophy / Xbox "Mythic", as the collectors record them.
+                    platinum: r.platform === 'playstation' && r.platinum === true,
+                    mythic: r.platform === 'xbox' && r.mythic === true,
                     lastPlayed: r.lastPlayed || null,
                     source: r.source || null
                 };
@@ -117,6 +122,10 @@
                 completion: best,
                 lastPlayed: lastPlayed,
                 breakdown: breakdown,
+                mastered: breakdown.some(function (b) { return b.mastered; }),
+                platinum: breakdown.some(function (b) { return b.platinum; }),
+                mythic: breakdown.some(function (b) { return b.mythic; }),
+                crown: null,
                 sample: g.rows.every(function (r) { return r.source === 'sample'; })
             };
         });
@@ -126,6 +135,13 @@
         var games = all.filter(function (g) {
             return !(g.hoursComplete && g.hours !== null && g.hours < MIN_HOURS);
         });
+
+        // Crowns: #1-#3 by total hours across all platforms (after combining and the 2-hour rule),
+        // whatever filter or sort the page shows. Ties go to the title first alphabetically.
+        games.filter(function (g) { return g.hours !== null; })
+            .sort(function (a, b) { return b.hours - a.hours || a.title.localeCompare(b.title); })
+            .slice(0, 3)
+            .forEach(function (g, i) { g.crown = i + 1; });
 
         var totals = { hours: 0, earned: 0, achievements: 0, platforms: {} };
         games.forEach(function (g) {

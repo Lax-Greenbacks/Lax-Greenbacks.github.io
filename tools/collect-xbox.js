@@ -165,7 +165,7 @@ async function main() {
         if (a.totalAchievements > 0) { earned = a.currentAchievements; totalAch = a.totalAchievements; }
         else if (c.total > 0) { totalAch = c.total; earned = Math.min(totalAch, Math.max(c.earned, a.currentAchievements || 0)); }
         else if (needsTotal(t) && !c.achievementsAt) missingTotals++;
-        return {
+        const row = {
             platform: 'xbox',
             title: String(t.name).trim(),
             hours: hours,
@@ -174,6 +174,9 @@ async function main() {
             lastPlayed: lastPlayed(t) ? lastPlayed(t).slice(0, 10) : null,
             source: 'api'
         };
+        // Xbox's "Mythic" (its platinum equivalent) comes with the title history: achievement.isMythic. No extra calls.
+        if (a.isMythic === true) row.mythic = true;
+        return row;
     });
 
     // Several Xbox titles can be one game (Minecraft, Minecraft for Windows, Minecraft: Xbox 360 Edition) and they
@@ -189,6 +192,7 @@ async function main() {
         const pct = (x) => (x.achievementsTotal > 0 ? x.achievementsEarned / x.achievementsTotal : -1);
         if (pct(r) > pct(m)) { m.achievementsEarned = r.achievementsEarned; m.achievementsTotal = r.achievementsTotal; }
         if (r.lastPlayed && (!m.lastPlayed || r.lastPlayed > m.lastPlayed)) m.lastPlayed = r.lastPlayed;
+        if (r.mythic) m.mythic = true;
     }
     const mergedCount = rows.length - merged.size;
     rows.length = 0;
@@ -197,7 +201,7 @@ async function main() {
 
     const total = writePlatformRows('xbox', rows);
     log('Xbox: ' + titles.length + ' titles, ' + rows.length + ' kept, ' + skipped.length + ' left out. ' +
-        fetched + ' calls this run. Not fetched yet: hours for ' + missingHours + ', achievement totals for ' + missingTotals +
+        rows.filter((r) => r.mythic).length + ' mythic. ' + fetched + ' calls this run. Not fetched yet: hours for ' + missingHours + ', achievement totals for ' + missingTotals +
         (missingHours + missingTotals ? ' (run again in an hour)' : '') + '. data/gaming-stats.json now has ' + total + ' rows.');
     if (skipped.length) log('Left out:\n  ' + skipped.join('\n  '));
 }

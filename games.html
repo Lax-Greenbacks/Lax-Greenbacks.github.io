@@ -181,6 +181,26 @@
         .badge-switch, .badge-3ds, .badge-wiiu { background: #f3e1dd; color: #6a2b22; }
         .badge-sample { background: #fff; color: #6b5a3e; border-color: #d9ccae; }
 
+        /* Completion badges: 100% in the accent, Platinum / Mythic in ink */
+        .badge-mastered { background: var(--accent-soft); color: var(--accent-dark); border-color: #b5e0da; }
+        .badge-platinum,
+        .badge-mythic { background: var(--charcoal); color: var(--on-dark); letter-spacing: 0.02em; }
+
+        /* Crowns for the three most-played games (icon contrast 3:1+ on white) */
+        .crown {
+            display: inline-block;
+            width: 18px;
+            height: 18px;
+            margin-right: 6px;
+            vertical-align: -3px;
+        }
+        .crown svg { display: block; width: 100%; height: 100%; }
+        .crown-1 { color: #b7791f; }
+        .crown-2 { color: #7a8494; }
+        .crown-3 { color: #a0582a; }
+
+        .breakdown .badge { margin-left: 6px; }
+
         .hours {
             text-align: right;
             font-variant-numeric: tabular-nums;
@@ -324,7 +344,9 @@
     <p class="footnote">Games under 2 hours (all platforms added together) aren't counted.
         A game played on more than one platform is one row with the hours added up; open it to see each platform.
         Achievements aren't added across platforms: a row shows its best platform's completion.
-        Nintendo platforms have no achievements, so they show &ldquo;&mdash;&rdquo;.</p>
+        Nintendo platforms have no achievements, so they show &ldquo;&mdash;&rdquo;.
+        Crowns mark the three most-played games overall. &ldquo;100%&rdquo; means every achievement on a platform;
+        Platinum (PlayStation) and Mythic (Xbox) are the platforms' own top awards.</p>
 </main>
 
 <footer class="site-footer">
@@ -422,6 +444,7 @@
             var name = row.insertCell();
             name.textContent = P[b.platform].name;
             if (b.title !== game.title) name.title = b.title;
+            awardBadges(b).forEach(function (badge) { name.appendChild(badge); });
             var hours = row.insertCell();
             hours.className = 'num';
             hours.textContent = fmtHours(b.hours);
@@ -431,6 +454,41 @@
             row.insertCell().appendChild(completionCell(b.completion));
         });
         return table;
+    }
+
+    var CROWN_PATH = 'M3 8.5 7.5 12 12 5l4.5 7L21 8.5 19.2 18H4.8z M5 19.5h14V21H5z';
+    var SVG_NS = 'http://www.w3.org/2000/svg';
+
+    function crownIcon(rank) {
+        var label = 'Most played #' + rank;
+        var wrap = el('span', 'crown crown-' + rank);
+        wrap.setAttribute('role', 'img');
+        wrap.setAttribute('aria-label', label);
+        wrap.title = label;
+        var svg = document.createElementNS(SVG_NS, 'svg');
+        svg.setAttribute('viewBox', '0 0 24 24');
+        svg.setAttribute('aria-hidden', 'true');
+        svg.setAttribute('focusable', 'false');
+        var path = document.createElementNS(SVG_NS, 'path');
+        path.setAttribute('d', CROWN_PATH);
+        path.setAttribute('fill', 'currentColor');
+        svg.appendChild(path);
+        wrap.appendChild(svg);
+        return wrap;
+    }
+
+    // 100% / Platinum / Mythic badges for a game (any platform) or one platform's row.
+    function awardBadges(x) {
+        var out = [];
+        function add(cls, text, tip) {
+            var b = el('span', 'badge ' + cls, text);
+            b.title = tip;
+            out.push(b);
+        }
+        if (x.mastered) add('badge-mastered', '100%', 'Every achievement earned' + (x.platform ? '' : ' on a platform'));
+        if (x.platinum) add('badge-platinum', 'Platinum', 'PlayStation platinum trophy earned');
+        if (x.mythic) add('badge-mythic', 'Mythic', 'Xbox Mythic earned');
+        return out;
     }
 
     function hoverText(game) {
@@ -461,11 +519,13 @@
             summary.title = hoverText(game);
 
             var titleCell = el('span', 'title-cell');
+            if (game.crown) titleCell.appendChild(crownIcon(game.crown));
             titleCell.appendChild(el('span', 'title', game.title));
             var badges = el('span', 'badges');
             game.platforms.forEach(function (id) {
                 badges.appendChild(el('span', 'badge badge-' + id, P[id].name));
             });
+            awardBadges(game).forEach(function (b) { badges.appendChild(b); });
             if (game.sample) badges.appendChild(el('span', 'badge badge-sample', 'sample'));
             titleCell.appendChild(badges);
             summary.appendChild(titleCell);

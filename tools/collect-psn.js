@@ -171,9 +171,10 @@ async function main() {
         let best = null;
         for (const t of r.lists.values()) {
             const e = sumTrophies(t.earnedTrophies), d = sumTrophies(t.definedTrophies);
-            if (d > 0 && (!best || e / d > best.e / best.d)) best = { e, d };
+            const plat = Number(t.earnedTrophies && t.earnedTrophies.platinum) > 0;
+            if (d > 0 && (!best || e / d > best.e / best.d || (e / d === best.e / best.d && plat && !best.plat))) best = { e, d, plat };
         }
-        return {
+        const entry = {
             platform: 'playstation',
             title: r.title,
             hours: roundHours(r.minutes),
@@ -182,12 +183,15 @@ async function main() {
             lastPlayed: r.lastPlayed,
             source: 'api'
         };
+        // Platinum trophy earned on the chosen trophy list (only written when true, to keep the data file small).
+        if (best && best.plat) entry.platinum = true;
+        return entry;
     });
 
     const total = writePlatformRows('playstation', out);
     const withHours = out.filter((r) => r.hours != null).length;
     log('PlayStation: ' + games.length + ' played PS4/PS5 titles, ' + trophies.length + ' trophy lists -> ' + out.length +
-        ' games (' + withHours + ' with hours, ' + trophyOnly + ' trophy-only). data/gaming-stats.json now has ' + total + ' rows.');
+        ' games (' + withHours + ' with hours, ' + trophyOnly + ' trophy-only, ' + out.filter((r) => r.platinum).length + ' platinum). data/gaming-stats.json now has ' + total + ' rows.');
 }
 
 if (require.main === module) main().catch((err) => fail(redact('PlayStation collector failed: ' + err.message)));

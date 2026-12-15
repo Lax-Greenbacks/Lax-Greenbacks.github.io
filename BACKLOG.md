@@ -149,7 +149,8 @@ reached from the homepage and Projects).
   (what it is, tools, role, link). Long write-ups on Projects: cut to a few bullet facts each.
 - Keep facts accurate (from the current pages and ME.md); don't invent anything.
 
-### 16. [ ] Games page: crowns for top 3, and completion badges
+### 16. [~] Games page: crowns for top 3, and completion badges
+- A1: Gold/silver/bronze crowns (inline SVG, "Most played #N") on the top 3 by total hours; "100%" badge (accent) and "Platinum"/"Mythic" badges (ink) on the row and on their platform in the breakdown. PSN collector records `platinum` (10 games); Xbox `mythic` comes free from the title history field `achievement.isMythic` (9 games, no extra API calls). Logic in `js/games-core.js`. Branch `a1/16-games-crowns-badges`.
 - **Crowns (Myles, Dec 15):** a small crown next to the games ranked #1, #2 and #3 by total hours (after combining platforms
   and the 2-hour rule): gold, silver, bronze. Use an original simple crown icon (inline SVG or CSS), with a tooltip/`aria-label`
   like "Most played #1". They follow the all-platform ranking, not the current filter/sort.
