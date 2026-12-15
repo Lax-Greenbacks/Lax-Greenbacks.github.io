@@ -1,23 +1,26 @@
 /* Shared styles for www.mylesbarrett.com.
-   Natural greens, soft backgrounds, readable text (WCAG AA). Pages add only what is unique to them. */
+   Warm neutrals with one green accent, soft backgrounds, readable text (WCAG AA). Pages add only what is unique to them. */
 
 :root {
-    --bg: #f2f5ed;          /* pale sage paper */
-    --surface: #fbfcf8;     /* cards */
-    --surface-2: #e7eedf;   /* tinted panels */
-    --line: #d3ddc8;
-    --ink: #1d2b1a;         /* body text, ~13:1 on --bg */
-    --muted: #4a5a44;       /* secondary text, ~6.5:1 on --bg */
-    --forest: #24402a;      /* nav, headings */
-    --fern: #3d6b35;        /* links, accents, ~6:1 on --bg */
-    --moss: #6f8f4a;        /* decorative only */
-    --sage: #a9bf95;        /* decorative only */
-    --on-forest: #eef3e8;
+    /* Warm neutral base; green is the accent only (links, buttons, active nav, focus, progress, small badges). */
+    --bg: #f6f4ef;          /* warm off-white page */
+    --surface: #ffffff;     /* cards */
+    --surface-2: #efebe4;   /* light stone panels */
+    --line: #e0dad0;
+    --line-strong: #cbc3b6; /* input borders, photo rings */
+    --ink: #2a2b2c;         /* body text, ~13:1 on --bg */
+    --muted: #5f5a52;       /* warm-gray secondary text, ~6:1 on --bg */
+    --charcoal: #2d2f31;    /* nav, headings */
+    --on-dark: #f3f1ec;     /* text on the charcoal nav */
+    --accent: #3d6b35;      /* the one green: ~5.7:1 on --bg, white text on it ~6.3:1 */
+    --accent-dark: #2c5227; /* hover shade of the accent */
+    --accent-soft: #e4eedd; /* tiny tinted badges only, never large areas */
+    --row-alt: #faf8f4;     /* zebra rows */
 
     --font-body: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
     --font-head: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
     --radius: 12px;
-    --shadow: 0 1px 2px rgba(29, 43, 26, 0.06), 0 4px 14px rgba(29, 43, 26, 0.06);
+    --shadow: 0 1px 2px rgba(40, 36, 30, 0.06), 0 4px 14px rgba(40, 36, 30, 0.06);
     --max: 1040px;
 }
 
@@ -40,7 +43,7 @@ img { max-width: 100%; height: auto; }
 
 h1, h2, h3 {
     font-family: var(--font-head);
-    color: var(--forest);
+    color: var(--charcoal);
     line-height: 1.2;
     margin: 0 0 0.5em;
 }
@@ -50,11 +53,11 @@ h3 { font-size: 1.2rem; }
 
 p { margin: 0 0 1em; }
 
-a { color: var(--fern); text-underline-offset: 0.15em; }
-a:hover { color: var(--forest); }
+a { color: var(--accent); text-underline-offset: 0.15em; }
+a:hover { color: var(--accent-dark); }
 
 :focus-visible {
-    outline: 3px solid var(--moss);
+    outline: 3px solid var(--accent);
     outline-offset: 2px;
     border-radius: 4px;
 }
@@ -64,7 +67,7 @@ a:hover { color: var(--forest); }
     left: 0.5rem;
     top: -3rem;
     background: var(--surface);
-    color: var(--forest);
+    color: var(--charcoal);
     padding: 0.5rem 0.9rem;
     border-radius: 8px;
     z-index: 10;
@@ -81,8 +84,8 @@ a:hover { color: var(--forest); }
 
 /* ---------- Site nav ---------- */
 .site-header {
-    background: var(--forest);
-    color: var(--on-forest);
+    background: var(--charcoal);
+    color: var(--on-dark);
 }
 .site-nav {
     display: flex;
@@ -98,7 +101,7 @@ a:hover { color: var(--forest); }
     font-family: var(--font-head);
     font-size: 1.2rem;
     font-weight: 700;
-    color: var(--on-forest);
+    color: var(--on-dark);
     text-decoration: none;
     display: inline-flex;
     align-items: center;
@@ -118,15 +121,15 @@ a:hover { color: var(--forest); }
     display: block;
     padding: 0.45rem 0.75rem;
     border-radius: 999px;
-    color: var(--on-forest);
+    color: var(--on-dark);
     text-decoration: none;
     font-weight: 600;
     font-size: 0.97rem;
 }
 .site-nav li a:hover { background: rgba(255, 255, 255, 0.1); color: #fff; }
 .site-nav li a[aria-current="page"] {
-    background: var(--on-forest);
-    color: var(--forest);
+    background: var(--accent);
+    color: #fff;
 }
 
 @media (max-width: 640px) {
@@ -156,7 +159,7 @@ main { padding: 2.5rem 0 3rem; }
     font-weight: 700;
     letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: var(--fern);
+    color: var(--accent);
     margin: 0 0 0.35rem;
 }
 
@@ -179,13 +182,13 @@ main { padding: 2.5rem 0 3rem; }
     border-radius: 999px;
     font-weight: 700;
     text-decoration: none;
-    border: 2px solid var(--fern);
-    background: var(--fern);
+    border: 2px solid var(--accent);
+    background: var(--accent);
     color: #fff;
 }
-.btn:hover { background: var(--forest); border-color: var(--forest); color: #fff; }
-.btn--ghost { background: transparent; color: var(--fern); }
-.btn--ghost:hover { background: var(--surface-2); color: var(--forest); border-color: var(--forest); }
+.btn:hover { background: var(--accent-dark); border-color: var(--accent-dark); color: #fff; }
+.btn--ghost { background: transparent; color: var(--accent); }
+.btn--ghost:hover { background: var(--accent-soft); color: var(--accent-dark); border-color: var(--accent-dark); }
 
 .tag {
     display: inline-block;
@@ -194,7 +197,7 @@ main { padding: 2.5rem 0 3rem; }
     padding: 0.1rem 0.55rem;
     border-radius: 999px;
     background: var(--surface-2);
-    color: var(--forest);
+    color: var(--charcoal);
 }
 
 /* ---------- Footer ---------- */

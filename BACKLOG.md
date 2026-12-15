@@ -97,7 +97,8 @@ reached from the homepage and Projects).
   badge colours and all sorting, filtering, search and breakdowns unchanged. Branch `a1/8-games-revamp`.
 - Move `games.html` onto site.css and the shared nav/footer; keep sorting, filters, search and breakdowns working.
 
-### 9. [ ] Revamp: tone down the green (do this FIRST, before the other pages)
+### 9. [~] Revamp: tone down the green (do this FIRST, before the other pages)
+- A1: site.css palette is now warm off-white/stone/charcoal with one green accent (`--accent`, hover `--accent-dark`); nav is charcoal with a green active pill; variables renamed (forest/fern/moss/sage -> charcoal/accent/line-strong) and the green hard-codes in Home/Melee/Games moved onto them. Branch `a1/9-tone-down-green`.
 - **Myles (Dec 15): "not super in love with the color choices, it's too much green."** Green stays his favorite,
   but as an **accent**, not the whole site.
 - In `css/site.css` (the palette variables), change the base to warm neutrals: off-white / light stone page background,
@@ -107,10 +108,12 @@ reached from the homepage and Projects).
 - Still easy on the eyes: soft contrast for surfaces, text at WCAG AA or better. Check Home, Melee and Games after the change
   (screenshot each) and make sure nothing else hard-codes green outside the variables.
 
-### 10. [ ] Revamp: Speedruns page
+### 10. [~] Revamp: Speedruns page
+- A1: on site.css + shared nav/footer, short intro, each run is a card (16:9 responsive video, game, category tags, time); add another `<article class="card run">` for a new run. Old copied styles removed. Branch `a1/10-speedruns-revamp`.
 - Move `speedrun.html` onto site.css and the shared nav/footer. Responsive video embed; room for more runs later.
 
-### 11. [ ] Revamp: Projects page
+### 11. [~] Revamp: Projects page
+- A1: on site.css + shared nav/footer; project cards (Jurassic Portions, Frog Game) and demo cards (Tile RPG, Bounce Ball Wall) up top, both write-ups always visible below (text unchanged) with the sketch/final images side by side and the Frog Game scenes as a thumbnail gallery. Toggle script removed; homepage "Read the story"/"How I made it" now jump to the write-ups. Branch `a1/11-projects-revamp`.
 - Move `projects.html` onto site.css and the shared nav/footer. Project cards (Frog Game, Jurassic Portions, demos)
   instead of the hidden toggles; keep the write-ups.
 
