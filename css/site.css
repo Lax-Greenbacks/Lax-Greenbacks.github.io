@@ -229,6 +229,24 @@ main { padding: 2.5rem 0 3rem; }
 }
 .site-footer p { margin: 0; }
 
+/* Project cards (homepage "Featured projects" and the Projects page) rise a little on hover or keyboard focus,
+   like the homepage interest cards. Hover only on devices that really hover (no stuck lift after a tap on phones);
+   the lift only moves when motion is OK, the shadow always shows. */
+.card.feature:focus-within, .card.project:focus-within {
+    border-color: var(--line-strong);
+    box-shadow: 0 2px 4px rgba(16, 24, 40, 0.05), 0 10px 24px rgba(16, 24, 40, 0.1);
+}
+@media (hover: hover) {
+    .card.feature:hover, .card.project:hover {
+        border-color: var(--line-strong);
+        box-shadow: 0 2px 4px rgba(16, 24, 40, 0.05), 0 10px 24px rgba(16, 24, 40, 0.1);
+    }
+}
+
 @media (prefers-reduced-motion: no-preference) {
-    .site-nav li a, .btn, .card { transition: background-color 0.15s ease, color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease; }
+    .site-nav li a, .btn, .card { transition: background-color 0.15s ease, color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease; }
+    .card.feature:focus-within, .card.project:focus-within { transform: translateY(-3px); }
+}
+@media (prefers-reduced-motion: no-preference) and (hover: hover) {
+    .card.feature:hover, .card.project:hover { transform: translateY(-3px); }
 }
