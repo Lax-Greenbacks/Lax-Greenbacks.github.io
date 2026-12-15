@@ -112,7 +112,8 @@ reached from the homepage and Projects).
 - A1: on site.css + shared nav/footer, short intro, each run is a card (16:9 responsive video, game, category tags, time); add another `<article class="card run">` for a new run. Old copied styles removed. Branch `a1/10-speedruns-revamp`.
 - Move `speedrun.html` onto site.css and the shared nav/footer. Responsive video embed; room for more runs later.
 
-### 11. [ ] Revamp: Projects page
+### 11. [~] Revamp: Projects page
+- A1: on site.css + shared nav/footer; project cards (Jurassic Portions, Frog Game) and demo cards (Tile RPG, Bounce Ball Wall) up top, both write-ups always visible below (text unchanged) with the sketch/final images side by side and the Frog Game scenes as a thumbnail gallery. Toggle script removed; homepage "Read the story"/"How I made it" now jump to the write-ups. Branch `a1/11-projects-revamp`.
 - Move `projects.html` onto site.css and the shared nav/footer. Project cards (Frog Game, Jurassic Portions, demos)
   instead of the hidden toggles; keep the write-ups.
 
