@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Myles Barrett: game developer and University of Utah graduate. Projects, Melee results, speedruns and gaming stats.">
+    <meta name="description" content="Myles Barrett: game developer, computer scientist and University of Utah graduate. Projects, Melee results, speedruns and gaming stats.">
     <meta name="theme-color" content="#161a21">
     <title>Myles D. Barrett</title>
     <link rel="icon" type="image/png" href="redhead.png">
@@ -63,7 +63,7 @@
         .tag-part { white-space: nowrap; }
         @media (max-width: 480px) {
             .tag-part { display: block; }
-            .tag-sep { display: none; }
+            .tag-sep, .tag-br { display: none; }
         }
         .hero-intro { max-width: 38rem; }
         .hero-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.25rem; }
@@ -154,7 +154,7 @@
         <img class="hero-photo" src="img/home/me.jpg" width="220" height="220" alt="Myles smiling in a garden, wearing glasses and a tropical shirt">
         <div>
             <h1 id="hero-title">Myles Barrett</h1>
-            <p class="hero-tagline"><span class="tag-part">Game developer</span><span class="tag-sep"> · </span><span class="tag-part">University of Utah graduate<img src="theu.png" alt="" width="20" height="25"></span></p>
+            <p class="hero-tagline"><span class="tag-part">Game developer</span><span class="tag-sep"> · </span><span class="tag-part">Computer scientist</span><br class="tag-br"><span class="tag-part">University of Utah graduate<img src="theu.png" alt="" width="20" height="25"></span><span class="tag-sep"> · </span><span class="tag-part">Husband and father</span></p>
             <p class="hero-intro">I make games, from game jam entries to browser puzzles.
                 I also compete in Super Smash Bros. Melee, speedrun and take photos.</p>
             <div class="hero-actions">
@@ -179,7 +179,6 @@
                     <p>Capstone game made with over 30 other students at the University of Utah. Released on Steam.</p>
                     <div class="feature-links">
                         <a href="https://store.steampowered.com/app/3433330/Clockwork_Sword/">View on Steam</a>
-                        <a href="projects.html#clockwork-sword">Details</a>
                     </div>
                 </div>
             </article>

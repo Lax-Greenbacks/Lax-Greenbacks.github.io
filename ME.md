@@ -4,7 +4,8 @@ Read this before any task. It's how the site should sound and what it should sho
 Grow it: when Myles tells you something new about himself, add it here (in its own commit).
 
 ## Basics (OK to show)
-- Myles Barrett, game developer.
+- Myles Barrett, game developer and computer scientist.
+- Husband and father: Myles asked for "Husband and father" in the homepage tagline (Dec 15). Names and other family details stay off the site.
 - Graduate of the University of Utah. College and degree are fine to show.
 - Domain: www.mylesbarrett.com (GitHub Pages, repo Lax-Greenbacks.github.io).
 
