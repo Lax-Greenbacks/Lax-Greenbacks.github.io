@@ -17,6 +17,7 @@ Grow it: when Myles tells you something new about himself, add it here (in its o
 - Super Smash Bros. Melee: competes in tournaments, and tracks his sets since 2015 (e.g. Genesis 3, Genesis X).
 - Speedrunning.
 - Photography (Flickr, Instagram).
+- Anime: page `anime.html` from his public MyAnimeList "Completed" list (`node tools/collect-anime.js` refreshes it). If it is on the list, it is watched: never show episode progress. Seasons of one show are one entry (rules in `data/anime-groups.json`); movies stay separate.
 - Making games: Jurassic Portions (GMTK jam), Frog Game, PuzzleGame, Alchemy Meadow.
   Don't feature Tile RPG (deleted) or Bounce Ball Wall (page kept, unlinked) anywhere.
 - _TODO: ask Myles for more (hobbies, favorite games, what he's working on now)._

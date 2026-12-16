@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Anime shows and movies Myles Barrett has watched.">
+    <meta name="theme-color" content="#161a21">
+    <title>Anime | Myles D. Barrett</title>
+    <link rel="icon" type="image/png" href="redhead.png">
+    <link rel="stylesheet" href="css/site.css">
+    <style>
+        /* Anime page only */
+        .controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            align-items: flex-end;
+            margin-bottom: 12px;
+        }
+        .control {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            font-weight: 600;
+            font-size: 15px;
+        }
+        .control-search { flex: 1 1 240px; }
+        .controls input,
+        .controls select {
+            width: 100%;
+            padding: 9px 12px;
+            font: inherit;
+            font-weight: normal;
+            font-size: 17px;
+            color: var(--ink);
+            background: #fff;
+            border: 2px solid var(--line-strong);
+            border-radius: 8px;
+        }
+        .controls input:focus,
+        .controls select:focus {
+            outline: 3px solid var(--accent);
+            outline-offset: 1px;
+            border-color: var(--accent);
+        }
+
+        /* Shows / Movies filter: chips (radio buttons), same look as the Games page */
+        .type-filter { border: 0; margin: 0; padding: 0; min-width: 0; }
+        .type-filter legend { padding: 0; margin-bottom: 6px; font-weight: 600; font-size: 15px; }
+        .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+        .chip { position: relative; }
+        .chip input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+        .chip > span {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            min-height: 36px;
+            padding: 6px 14px;
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--ink);
+            background: var(--surface);
+            border: 2px solid var(--line-strong);
+            border-radius: 999px;
+            cursor: pointer;
+            transition: border-color 0.15s, background-color 0.15s, color 0.15s;
+        }
+        .chip > span:hover { border-color: var(--accent); }
+        .chip > input:checked + span { background: var(--accent); border-color: var(--accent); color: #fff; }
+        .chip > input:focus-visible + span { outline: 3px solid var(--accent); outline-offset: 2px; }
+        .chip .n { font-weight: normal; opacity: 0.8; }
+        @media (prefers-reduced-motion: reduce) { .chip > span { transition: none; } }
+
+        .count { font-size: 13px; color: var(--muted); margin: 10px 0 14px; }
+
+        /* Poster grid */
+        .anime {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 18px 16px;
+        }
+        .title-card a {
+            display: block;
+            color: inherit;
+            text-decoration: none;
+        }
+        .poster {
+            position: relative;
+            aspect-ratio: 192 / 272;
+            border-radius: 10px;
+            overflow: hidden;
+            background: var(--surface-2);
+            box-shadow: var(--shadow);
+            transition: transform 0.15s, box-shadow 0.15s;
+        }
+        .poster img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .title-card a:hover .poster,
+        .title-card a:focus-visible .poster { transform: translateY(-2px); box-shadow: var(--shadow-pop); }
+        @media (prefers-reduced-motion: reduce) { .poster { transition: none; } }
+        .fav {
+            position: absolute;
+            top: 8px;
+            left: 8px;
+            padding: 2px 8px;
+            font-size: 12px;
+            font-weight: 700;
+            color: #fff;
+            background: var(--accent);
+            border-radius: 999px;
+        }
+        .title-card h2 {
+            font-size: 15px;
+            line-height: 1.3;
+            margin: 8px 0 2px;
+        }
+        .title-card a:hover h2 { color: var(--accent); }
+        .meta { font-size: 13px; color: var(--muted); margin: 0; }
+
+        .empty, .notice { color: var(--muted); }
+        .source { font-size: 13px; color: var(--muted); margin-top: 2rem; }
+    </style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+    <nav class="site-nav" aria-label="Main">
+        <a class="site-brand" href="index.html"><img src="redhead.png" alt="" width="26" height="26">Myles Barrett</a>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="projects.html">Projects</a></li>
+            <li><a href="games.html">Games</a></li>
+            <li><a href="anime.html" aria-current="page">Anime</a></li>
+            <li><a href="melee.html">Melee</a></li>
+            <li><a href="speedrun.html">Speedruns</a></li>
+        </ul>
+    </nav>
+</header>
+
+<main id="main" class="wrap">
+    <div class="page-intro">
+        <h1>Anime</h1>
+        <p>Shows and movies I've watched. Seasons of a show are grouped together.</p>
+    </div>
+
+    <section class="controls" aria-label="Find an anime">
+        <label class="control control-search" for="anime-search">Search
+            <input type="search" id="anime-search" placeholder="e.g. Frieren" autocomplete="off">
+        </label>
+        <label class="control" for="anime-sort">Sort by
+            <select id="anime-sort">
+                <option value="name">Name (A&ndash;Z)</option>
+                <option value="new">Newest first</option>
+                <option value="old">Oldest first</option>
+            </select>
+        </label>
+    </section>
+    <fieldset class="type-filter">
+        <legend>Type</legend>
+        <div class="chips">
+            <label class="chip"><input type="radio" name="type" value="" checked><span>All <span class="n" id="n-all"></span></span></label>
+            <label class="chip"><input type="radio" name="type" value="show"><span>Shows <span class="n" id="n-show"></span></span></label>
+            <label class="chip"><input type="radio" name="type" value="movie"><span>Movies <span class="n" id="n-movie"></span></span></label>
+        </div>
+    </fieldset>
+    <p id="anime-count" class="count" aria-live="polite"></p>
+
+    <p id="notice" class="notice" hidden></p>
+    <ul id="anime" class="anime"></ul>
+    <p id="anime-empty" class="empty" hidden>Nothing matches that search.</p>
+
+    <p class="source">From my <a href="https://myanimelist.net/animelist/LaxGreenbacks?status=2">MyAnimeList</a>. Cover art from MyAnimeList.</p>
+</main>
+
+<footer class="site-footer">
+    <div class="wrap">
+        <p>© Myles Barrett</p>
+        <ul>
+            <li><a href="https://www.instagram.com/myles.barrett/">Instagram</a></li>
+            <li><a href="https://www.flickr.com/people/139442410@N05/">Flickr</a></li>
+            <li><a href="mailto:mylesdakotahbarrett@gmail.com">Email</a></li>
+        </ul>
+    </div>
+</footer>
+
+<script>
+(function () {
+    'use strict';
+    var els = {
+        list: document.getElementById('anime'),
+        search: document.getElementById('anime-search'),
+        sort: document.getElementById('anime-sort'),
+        count: document.getElementById('anime-count'),
+        empty: document.getElementById('anime-empty'),
+        notice: document.getElementById('notice')
+    };
+    var items = [];
+
+    function el(tag, cls, text) {
+        var n = document.createElement(tag);
+        if (cls) n.className = cls;
+        if (text != null) n.textContent = text;
+        return n;
+    }
+
+    function card(a) {
+        var li = el('li', 'title-card');
+        var link = el('a');
+        link.href = a.url;
+        var poster = el('div', 'poster');
+        if (a.image) {
+            var img = el('img');
+            img.src = a.image;
+            img.alt = '';
+            img.width = 192;
+            img.height = 272;
+            img.loading = 'lazy';
+            img.referrerPolicy = 'no-referrer';
+            poster.appendChild(img);
+        }
+        if (a.favorite) poster.appendChild(el('span', 'fav', '★ Favorite'));
+        link.appendChild(poster);
+        link.appendChild(el('h2', null, a.title));
+        link.appendChild(el('p', 'meta', (a.type === 'movie' ? 'Movie' : 'Show') + (a.year ? ' · ' + a.year : '')));
+        li.appendChild(link);
+        li._a = a;
+        return li;
+    }
+
+    function update() {
+        var q = els.search.value.trim().toLowerCase();
+        var type = document.querySelector('input[name="type"]:checked').value;
+        var sort = els.sort.value;
+        var sorted = items.slice().sort(function (x, y) {
+            var a = x._a, b = y._a;
+            if (sort === 'new' && a.year !== b.year) return (b.year || 0) - (a.year || 0);
+            if (sort === 'old' && a.year !== b.year) return (a.year || 9999) - (b.year || 9999);
+            return a.title.localeCompare(b.title, 'en', { sensitivity: 'base' });
+        });
+        var shown = 0;
+        sorted.forEach(function (li) {
+            var a = li._a;
+            var match = (!type || a.type === type) && (!q || a.title.toLowerCase().indexOf(q) !== -1);
+            li.hidden = !match;
+            if (match) shown++;
+            els.list.appendChild(li);
+        });
+        els.count.textContent = shown === 1 ? '1 title' : shown + ' titles';
+        els.empty.hidden = shown !== 0;
+    }
+
+    fetch('data/anime.json')
+        .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+        .then(function (data) {
+            var shows = data.filter(function (a) { return a.type === 'show'; }).length;
+            document.getElementById('n-all').textContent = data.length;
+            document.getElementById('n-show').textContent = shows;
+            document.getElementById('n-movie').textContent = data.length - shows;
+            items = data.map(card);
+            update();
+        })
+        .catch(function () {
+            els.notice.textContent = 'The anime list could not be loaded. Try refreshing the page.';
+            els.notice.hidden = false;
+        });
+
+    els.search.addEventListener('input', update);
+    els.sort.addEventListener('change', update);
+    document.querySelectorAll('input[name="type"]').forEach(function (r) { r.addEventListener('change', update); });
+})();
+</script>
+</body>
+</html>

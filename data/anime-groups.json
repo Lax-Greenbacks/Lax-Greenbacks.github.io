@@ -1,0 +1,56 @@
+{
+  "_comment": "Seasons merged into one entry on the Anime page. 'match' is a regex on the English title; movies are never merged. Add a rule when a new show has several seasons on MyAnimeList. 'renames' shortens a title as shown on the page.",
+  "groups": [
+    {
+      "title": "Attack on Titan",
+      "match": "^Attack on Titan"
+    },
+    {
+      "title": "Code Geass: Lelouch of the Rebellion",
+      "match": "^Code Geass"
+    },
+    {
+      "title": "Dan Da Dan",
+      "match": "^Dan Da Dan"
+    },
+    {
+      "title": "Demon Slayer",
+      "match": "^Demon Slayer"
+    },
+    {
+      "title": "Frieren: Beyond Journey's End",
+      "match": "^Frieren"
+    },
+    {
+      "title": "Hell's Paradise",
+      "match": "^Hell's Paradise"
+    },
+    {
+      "title": "JoJo's Bizarre Adventure",
+      "match": "^JoJo's Bizarre Adventure"
+    },
+    {
+      "title": "Jujutsu Kaisen",
+      "match": "^Jujutsu Kaisen"
+    },
+    {
+      "title": "Made in Abyss",
+      "match": "^Made in Abyss"
+    },
+    {
+      "title": "Mob Psycho 100",
+      "match": "^Mob Psycho 100"
+    },
+    {
+      "title": "Spy x Family",
+      "match": "^Spy x Family"
+    },
+    {
+      "title": "Vinland Saga",
+      "match": "^Vinland Saga"
+    }
+  ],
+  "renames": {
+    "Demon Slayer: Kimetsu no Yaiba - The Movie: Mugen Train": "Demon Slayer: Mugen Train"
+  }
+}
