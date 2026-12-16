@@ -38,12 +38,13 @@ img.paste(photo, (px, py), mask)
 
 # Text block
 tx = px + size + 80
-d.text((tx, 170), "Myles Barrett", font=name_font, fill=ON_DARK)
-d.text((tx, 270), "Game developer", font=tag_font, fill=ON_DARK)
-d.text((tx, 318), "University of Utah graduate", font=tag_font, fill=MUTED)
-d.rectangle([tx, 392, tx + 64, 396], fill=ACCENT_LIGHT)
-d.text((tx, 418), "Projects · Melee · Speedruns · Gaming stats", font=small_font, fill=MUTED)
-d.text((tx, 470), "mylesbarrett.com", font=url_font, fill=ACCENT_LIGHT)
+d.text((tx, 150), "Myles Barrett", font=name_font, fill=ON_DARK)
+d.text((tx, 250), "Game developer · Computer scientist", font=tag_font, fill=ON_DARK)
+d.text((tx, 298), "University of Utah graduate", font=tag_font, fill=MUTED)
+d.text((tx, 346), "Husband and father", font=tag_font, fill=MUTED)
+d.rectangle([tx, 420, tx + 64, 424], fill=ACCENT_LIGHT)
+d.text((tx, 446), "Projects · Games · Anime · Melee · Speedruns", font=small_font, fill=MUTED)
+d.text((tx, 498), "mylesbarrett.com", font=url_font, fill=ACCENT_LIGHT)
 
 img.save("img/share.jpg", quality=88, optimize=True, progressive=True)
 print("wrote img/share.jpg", img.size)

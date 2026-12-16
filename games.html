@@ -17,7 +17,7 @@
     <meta property="og:image" content="https://www.mylesbarrett.com/img/share.jpg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="Myles Barrett, game developer and University of Utah graduate">
+    <meta property="og:image:alt" content="Myles Barrett, game developer and computer scientist">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Games | Myles D. Barrett">
     <meta name="twitter:description" content="Myles Barrett&#x27;s gaming stats: hours played and achievement completion across Steam, Xbox, PlayStation and Nintendo.">
@@ -37,21 +37,18 @@
         }
 
         /* Totals */
-        /* Totals in full rows only. Phones: 2 per row. Tablets: the two headline stats side by side,
-           then the platforms 3 per row. Desktop: the headline pair, then every platform in one row. */
+        /* Totals in full rows only, however many platforms there are: cards wrap and grow, so a card left
+           alone on the last row stretches across it. Phones: 2 per row. Tablets: the two headline stats side by
+           side, then the platforms 3 per row. Desktop: the headline pair, then every platform in one row. */
         .totals {
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
+            display: flex;
+            flex-wrap: wrap;
             gap: 12px;
             margin: 0 0 28px;
             padding: 0;
             list-style: none;
         }
-        /* Wider screens: 4 even columns, so the 2 overall totals + 6 platforms make two full rows
-           (auto-fit left 3DS and Wii U alone on a second row). Phones keep 2 columns. */
-        @media (min-width: 641px) {
-            .totals { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-        }
+        .totals .stat { flex: 1 1 calc(50% - 12px); min-width: 0; }
 
         @media (max-width: 599px) {
             .totals { gap: 10px; }
@@ -60,14 +57,13 @@
         }
 
         @media (min-width: 600px) {
-            .totals { grid-template-columns: repeat(6, minmax(0, 1fr)); }
-            .totals .stat { grid-column: span 2; }
-            .totals .stat-main { grid-column: span 3; }
+            .totals .stat { flex-basis: calc(33.333% - 12px); }
+            .totals .stat-main { flex-basis: calc(50% - 12px); }
         }
 
         @media (min-width: 900px) {
-            .totals .stat { grid-column: span 1; padding: 12px 8px; }
-            .totals .stat-main { grid-column: span 3; }
+            .totals .stat { flex-basis: 0; padding: 12px 8px; }
+            .totals .stat-main { flex-basis: calc(50% - 12px); }
         }
 
         .stat {
