@@ -429,9 +429,18 @@
             color: var(--charcoal);
         }
 
-        .last-played .label {
+        .last-played .label,
+        .time-rank .label {
             font-weight: 600;
         }
+
+        /* "Rank by hours: #4 overall · #1 on PlayStation" under Last played */
+        .time-rank {
+            margin: -4px 22px 8px;
+            font-size: 14px;
+            color: var(--charcoal);
+        }
+        .time-rank .rank-num { font-weight: 600; color: var(--accent); }
 
         .breakdown {
             margin: 0 14px 12px;
@@ -913,6 +922,37 @@
             var known = game.breakdown.filter(function (b) { return b.platform === platform && b.hours !== null; });
             return known.length ? known.reduce(function (s, b) { return s + b.hours; }, 0) : null;
         }
+
+        // Rank by hours, overall and on each platform the game was played on, shown when a game is opened.
+        // Same order as the crowns (most hours first, ties alphabetically), so the top 3 match them.
+        function rankBy(platform) {
+            var ranks = new Map();
+            items.filter(function (li) { return hoursOn(li._game, platform) !== null; })
+                .sort(function (a, b) {
+                    return hoursOn(b._game, platform) - hoursOn(a._game, platform) || a._game.title.localeCompare(b._game.title);
+                })
+                .forEach(function (li, i) { ranks.set(li, i + 1); });
+            return ranks;
+        }
+        var rankTables = { '': rankBy('') };
+        Object.keys(result.totals.platforms).forEach(function (id) { rankTables[id] = rankBy(id); });
+        items.forEach(function (li) {
+            var parts = [];
+            if (rankTables[''].has(li)) parts.push([rankTables[''].get(li), 'overall']);
+            li._game.platforms.forEach(function (id) {
+                if (rankTables[id] && rankTables[id].has(li)) parts.push([rankTables[id].get(li), 'on ' + P[id].name]);
+            });
+            if (!parts.length) return;
+            var line = el('p', 'time-rank');
+            line.appendChild(el('span', 'label', 'Rank by hours '));
+            parts.forEach(function (part, i) {
+                if (i) line.appendChild(document.createTextNode(' \u00b7 '));
+                line.appendChild(el('span', 'rank-num', '#' + part[0].toLocaleString('en-US')));
+                line.appendChild(document.createTextNode(' ' + part[1]));
+            });
+            var last = li.querySelector('.last-played');
+            last.parentNode.insertBefore(line, last.nextSibling);
+        });
 
         // Crowns: the three most-played games overall, or on the picked platform. Ties go alphabetically.
         var crownedFor;
