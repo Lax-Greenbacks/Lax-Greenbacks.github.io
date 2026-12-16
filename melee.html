@@ -164,6 +164,13 @@
 
         .credit { font-size: 0.85rem; color: var(--muted); max-width: 46rem; margin: 2rem 0 0; }
 
+        .video-link { position: relative; display: block; aspect-ratio: 16 / 9; border-radius: 8px; overflow: hidden; background: #0f172a; }
+        .video-link img { width: 100%; height: 100%; object-fit: cover; display: block; transition: opacity .15s; }
+        .video-link:hover img, .video-link:focus-visible img { opacity: .85; }
+        .video-play { position: absolute; left: 50%; top: 50%; width: 68px; height: 48px; transform: translate(-50%, -50%); background: rgba(15, 23, 42, .8); border-radius: 12px; }
+        .video-link:hover .video-play, .video-link:focus-visible .video-play { background: #c4302b; }
+        .video-play::after { content: ""; position: absolute; left: 27px; top: 14px; border-style: solid; border-width: 10px 0 10px 17px; border-color: transparent transparent transparent #fff; }
+        .video-note { position: absolute; right: 8px; bottom: 8px; padding: 2px 8px; border-radius: 4px; background: rgba(15, 23, 42, .8); color: #fff; font-size: .8rem; }
         @media (max-width: 640px) {
             .search-row { grid-template-columns: 1fr; }
             .page-intro { grid-template-columns: 1fr; gap: 0.75rem; }
@@ -203,6 +210,15 @@
                 color: var(--charcoal);
             }
         }
+        .videos { margin-bottom: 1.5rem; }
+        .videos h2 { margin: 0 0 .25rem; font-size: 1.25rem; }
+        .videos > p { margin: 0 0 1rem; color: var(--muted, #5b6573); }
+        .video-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+        .video-grid figure { margin: 0; }
+        .video-grid iframe { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border: 0; border-radius: 8px; background: #0f172a; }
+        .video-grid figcaption { margin-top: .4rem; font-size: .9rem; }
+        .video-grid figcaption span { display: block; color: var(--muted, #5b6573); font-size: .85rem; }
+        @media (max-width: 640px) { .video-grid { grid-template-columns: 1fr; } }
     </style>
 </head>
 <body>
@@ -229,6 +245,41 @@
     </div>
     <img class="page-logo" src="meleelogo.png" width="1272" height="628" alt="Super Smash Bros. Melee logo">
 </div>
+
+<section class="videos" aria-labelledby="videos-title">
+    <h2 id="videos-title">Videos</h2>
+    <p>Combos from friendly matches, plus one set against Teo.</p>
+    <div class="video-grid">
+        <figure>
+            <iframe src="https://www.youtube-nocookie.com/embed/eaCMS9_bHnk" width="560" height="315" loading="lazy"
+                title="Combo Video #1: crouching not ducking (video)" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            <figcaption>Combo Video #1<span>crouching not ducking</span></figcaption>
+        </figure>
+        <figure>
+            <a class="video-link" href="https://www.youtube.com/watch?v=zQIhfJuCv9k" target="_blank" rel="noopener" aria-label="Combo Video #2: Stomp to Kneed a Reason to Live (opens YouTube)">
+                <img src="https://i.ytimg.com/vi/zQIhfJuCv9k/hqdefault.jpg" alt="" width="480" height="360" loading="lazy">
+                <span class="video-play" aria-hidden="true"></span>
+                <span class="video-note">Watch on YouTube</span>
+            </a>
+            <figcaption>Combo Video #2<span>Stomp to Kneed a Reason to Live</span></figcaption>
+        </figure>
+        <figure>
+            <iframe src="https://www.youtube-nocookie.com/embed/kSxjcIMKIWE" width="560" height="315" loading="lazy"
+                title="Combo Video #3: A Last Stock Worth Remembering (video)" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            <figcaption>Combo Video #3<span>A Last Stock Worth Remembering</span></figcaption>
+        </figure>
+        <figure>
+            <a class="video-link" href="https://www.youtube.com/watch?v=bK44_ak6nc8" target="_blank" rel="noopener" aria-label="Match vs. Teo: A meme edit of one set (opens YouTube)">
+                <img src="https://i.ytimg.com/vi/bK44_ak6nc8/hqdefault.jpg" alt="" width="480" height="360" loading="lazy">
+                <span class="video-play" aria-hidden="true"></span>
+                <span class="video-note">Watch on YouTube</span>
+            </a>
+            <figcaption>Match vs. Teo<span>A meme edit of one set</span></figcaption>
+        </figure>
+    </div>
+</section>
 
 <section class="card search" aria-label="Search results">
     <div class="search-row">
