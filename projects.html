@@ -66,6 +66,16 @@
         .figure figcaption { font-size: 0.9rem; color: var(--muted); margin-top: 0.45rem; }
         .pair { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); }
         .pair .figure { margin: 0; }
+        /* Side by side (wider screens), both images share one 4:3 frame so pictures and captions line up.
+           The whole image stays visible (no cropping); spare space is a soft panel. Phones stack them as is. */
+        @media (min-width: 641px) {
+            .pair .figure img {
+                aspect-ratio: 4 / 3;
+                height: auto;
+                object-fit: contain;
+                background: var(--surface-2);
+            }
+        }
 
         .gallery {
             display: grid;
