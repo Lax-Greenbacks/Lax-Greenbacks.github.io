@@ -120,7 +120,18 @@
             clip: rect(0 0 0 0);
             white-space: nowrap;
         }
-        .search-count { margin: 0.6rem 0 0; color: var(--muted); font-size: 0.95rem; }
+        .search-count { margin: 0.6rem 0 0; color: var(--muted); font-size: 0.95rem; font-variant-numeric: tabular-nums; }
+        /* Slim win/loss bar under the count: teal = wins, slate = losses. Follows the search and character filters. */
+        .record-bar {
+            height: 6px;
+            margin-top: 0.45rem;
+            max-width: 22rem;
+            border-radius: 999px;
+            background: var(--line-strong);
+            overflow: hidden;
+        }
+        .record-bar span { display: block; height: 100%; width: 0; background: var(--accent); border-radius: 999px 0 0 999px; transition: width 0.3s ease; }
+        @media (prefers-reduced-motion: reduce) { .record-bar span { transition: none; } }
         .search-empty { font-style: italic; color: var(--muted); text-align: center; margin: 2rem 1rem; }
 
         .table-card { overflow-x: auto; }
@@ -343,6 +354,7 @@
         </div>
     </div>
     <p id="melee-count" class="search-count" aria-live="polite"></p>
+    <div class="record-bar" id="melee-record-bar" aria-hidden="true"><span></span></div>
 </section>
 
 <div class="card table-card">
@@ -383,6 +395,7 @@
     var sets = window.MELEE_SETS || [];
     var input = document.getElementById('melee-search');
     var count = document.getElementById('melee-count');
+    var recordBar = document.getElementById('melee-record-bar');
     var empty = document.getElementById('melee-empty');
     var table = document.getElementById('melee');
     var tbody = table.tBodies[0];
@@ -664,7 +677,9 @@
         var filtered = raw || selected;
         count.textContent = (filtered ? 'Showing ' + shown + ' of ' + rows.length + ' sets' : rows.length + ' sets') +
             (selected ? ' against ' + (FULL_NAMES[selected] || selected) : '') +
-            (shown ? ' \u00b7 record ' + wins + '-' + (shown - wins) : '');
+            (shown ? ' \u00b7 record ' + wins + '-' + (shown - wins) + ' (' + Math.round(wins / shown * 100) + '% won)' : '');
+        recordBar.hidden = shown === 0;
+        recordBar.firstChild.style.width = (shown ? wins / shown * 100 : 0) + '%';
         empty.hidden = shown !== 0;
         table.hidden = shown === 0;
     }
