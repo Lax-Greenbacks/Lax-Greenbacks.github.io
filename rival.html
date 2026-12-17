@@ -122,7 +122,11 @@
         .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
         .two-col h3 { margin: 0 0 8px; font-size: 1rem; }
         @media (max-width: 760px) { .two-col { grid-template-columns: 1fr; gap: 18px; } }
-        @media (max-width: 480px) { .row { grid-template-columns: 6.5rem 1fr 5.6rem; gap: 8px; } }
+        @media (max-width: 480px) {
+            .row { grid-template-columns: 7.25rem 1fr 5.6rem; gap: 8px; }
+            /* Long names (Captain Falcon, Final Destination) wrap to two lines instead of being cut off */
+            .row .name span { white-space: normal; overflow-wrap: anywhere; line-height: 1.2; }
+        }
 
         /* Games per month: stacked columns, wins below losses, on a shared baseline */
         .months { position: relative; }
