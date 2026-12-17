@@ -23,6 +23,7 @@
     <meta name="twitter:description" content="Myles Barrett&#x27;s Super Smash Bros. Melee tournament sets since 2015, searchable by opponent, character or event.">
     <meta name="twitter:image" content="https://www.mylesbarrett.com/img/share.jpg">
     <link rel="stylesheet" href="css/site.css">
+    <script src="js/theme.js"></script>
     <style>
         /* Melee page only */
         .page-intro {
@@ -41,7 +42,7 @@
             padding: 0.6rem 0.9rem;
             font: inherit;
             color: var(--ink);
-            background: #fff;
+            background: var(--field);
             border: 2px solid var(--line-strong);
             border-radius: 8px;
         }
@@ -59,7 +60,7 @@
             font: inherit;
             color: var(--ink);
             text-align: left;
-            background: #fff;
+            background: var(--field);
             border: 2px solid var(--line-strong);
             border-radius: 8px;
             cursor: pointer;
@@ -139,7 +140,7 @@
         #melee { border-collapse: collapse; width: 100%; font-size: 0.98rem; }
         #melee th, #melee td { padding: 0.55rem 0.9rem; text-align: left; border-bottom: 1px solid var(--line); }
         #melee th {
-            background: var(--charcoal);
+            background: var(--nav-bg);
             color: var(--on-dark);
             font-size: 0.85rem;
             letter-spacing: 0.04em;

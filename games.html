@@ -23,13 +23,19 @@
     <meta name="twitter:description" content="Myles Barrett&#x27;s gaming stats: hours played and achievement completion across Steam, Xbox, PlayStation and Nintendo.">
     <meta name="twitter:image" content="https://www.mylesbarrett.com/img/share.jpg">
     <link rel="stylesheet" href="css/site.css">
+    <script src="js/theme.js"></script>
     <style>
         /* Games page only */
+        :root { --notice-bg: #f6f1e4; --notice-line: #d9ccae; --notice-ink: #4a3f30; --mastered-line: #b5e0da; }
+        :root[data-theme="dark"] { --notice-bg: #2a2418; --notice-line: #4d4330; --notice-ink: #e6dcc5; --mastered-line: #1f5c55; }
+        :root[data-theme="dark"] .crown-1 { color: #e0a63a; }
+        :root[data-theme="dark"] .crown-2 { color: #a9b2c0; }
+        :root[data-theme="dark"] .crown-3 { color: #d08a5c; }
 
         .notice {
-            background: #f6f1e4;
-            border: 1px solid #d9ccae;
-            color: #4a3f30;
+            background: var(--notice-bg);
+            border: 1px solid var(--notice-line);
+            color: var(--notice-ink);
             border-radius: 8px;
             padding: 10px 14px;
             margin: 0 0 20px;
@@ -124,7 +130,7 @@
             font-weight: normal;
             font-size: 17px;
             color: var(--ink);
-            background: #fff;
+            background: var(--field);
             border: 2px solid var(--line-strong);
             border-radius: 8px;
         }
@@ -287,12 +293,12 @@
             border-color: var(--line);
         }
         .badge-platform .short { font-size: 11px; font-weight: 700; }
-        .badge-sample { background: #fff; color: #6b5a3e; border-color: #d9ccae; }
+        .badge-sample { background: var(--surface); color: var(--notice-ink); border-color: var(--notice-line); }
 
         /* Completion badges: 100% in the accent, Platinum / Mythic in ink */
-        .badge-mastered { background: var(--accent-soft); color: var(--accent-dark); border-color: #b5e0da; }
+        .badge-mastered { background: var(--accent-soft); color: var(--accent-dark); border-color: var(--mastered-line); }
         .badge-platinum,
-        .badge-mythic { background: var(--charcoal); color: var(--on-dark); letter-spacing: 0.02em; }
+        .badge-mythic { background: var(--ink-bg); color: var(--on-ink); letter-spacing: 0.02em; }
 
         /* Crowns for the three most-played games (icon contrast 3:1+ on white) */
         .crown {
@@ -377,7 +383,7 @@
         .chip > input:checked + span {
             background: var(--accent);
             border-color: var(--accent);
-            color: #fff;
+            color: var(--on-accent);
         }
         .chip > input:focus-visible + span {
             outline: 3px solid var(--accent);

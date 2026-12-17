@@ -23,6 +23,7 @@
     <meta name="twitter:description" content="Every online Slippi game between Myles Barrett and his Melee rival Teo since 2020: record, characters, matchups and stages.">
     <meta name="twitter:image" content="https://www.mylesbarrett.com/img/share.jpg">
     <link rel="stylesheet" href="css/site.css">
+    <script src="js/theme.js"></script>
     <style>
         /* Rivalry page only. Two series throughout: Myles (teal) and Teo (orange), a pair checked for
            colour-blind separation; every number is also written out, so colour is never the only cue. */
@@ -32,6 +33,7 @@
             --me-ink: #0f766e;   /* text-safe shades of the two series colours */
             --teo-ink: #b8460a;
         }
+        :root[data-theme="dark"] .rv { --me: #14b8a6; --teo: #f97316; --me-ink: #2dd4bf; --teo-ink: #fb923c; }
         .visually-hidden-h { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
         .crumb { margin: 0 0 6px; font-size: 14px; }
         .crumb a { color: var(--muted); text-decoration: none; }
@@ -150,7 +152,9 @@
         table.mu td small { display: block; font-size: 11px; color: var(--ink); opacity: 0.8; }
         table.mu td.none { background: var(--surface-2); color: var(--muted); }
         .scale { display: flex; align-items: center; gap: 8px; margin-top: 12px; font-size: 12px; color: var(--muted); }
-        .scale .ramp { width: 160px; height: 10px; border-radius: 4px; background: linear-gradient(90deg, #f6b48e, #eef0f3 50%, #8fd0c9); }
+        .scale .ramp { width: 160px; height: 10px; border-radius: 4px; background: linear-gradient(90deg, var(--mu-teo), var(--mu-even) 50%, var(--mu-me)); }
+        :root { --mu-teo: #f6b48e; --mu-even: #eef0f3; --mu-me: #8fd0c9; }
+        :root[data-theme="dark"] { --mu-teo: #8a3b14; --mu-even: #2a303a; --mu-me: #14706a; }
 
         /* Recent games */
         table.recent { width: 100%; border-collapse: collapse; font-size: 14px; }
@@ -180,8 +184,8 @@
             position: fixed;
             z-index: 50;
             pointer-events: none;
-            background: var(--charcoal);
-            color: var(--on-dark);
+            background: var(--ink-bg);
+            color: var(--on-ink);
             font-size: 13px;
             line-height: 1.4;
             padding: 7px 10px;
@@ -189,7 +193,7 @@
             box-shadow: var(--shadow-pop);
             max-width: 16rem;
         }
-        .tip b { color: #fff; }
+        .tip b { color: var(--on-ink); }
         [data-tip] { cursor: default; }
         [data-tip]:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
     </style>
@@ -639,8 +643,9 @@
         function tint(w, l) {
             var p = w / (w + l), n = w + l;
             var lead = Math.abs(p - 0.5) * 2 * Math.min(1, n / 8);
-            var to = p >= 0.5 ? [143, 208, 201] : [246, 180, 142];
-            var mid = [238, 240, 243];
+            var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+            var to = p >= 0.5 ? (dark ? [20, 112, 106] : [143, 208, 201]) : (dark ? [138, 59, 20] : [246, 180, 142]);
+            var mid = dark ? [42, 48, 58] : [238, 240, 243];
             var c = mid.map(function (m, i) { return Math.round(m + (to[i] - m) * lead); });
             return 'rgb(' + c.join(',') + ')';
         }
@@ -671,6 +676,7 @@
                 if (!c) { td.className = 'none'; td.textContent = '–'; td.setAttribute('aria-label', 'no games'); }
                 else {
                     td.style.background = tint(c.w, c.l);
+                    td._wl = c;
                     td.textContent = rec(c.w, c.l);
                     td.appendChild(el('small', '', pct(c.w, c.l) + '%'));
                     td.tabIndex = 0;
@@ -681,6 +687,12 @@
             tb.appendChild(tr);
         });
         table.appendChild(tb);
+        // Light / dark toggle: recolour the cells.
+        document.addEventListener('themechange', function () {
+            Array.prototype.forEach.call(table.querySelectorAll('td'), function (td) {
+                if (td._wl) td.style.background = tint(td._wl.w, td._wl.l);
+            });
+        });
     }
 
     fetch('data/rival-teo.json', { cache: 'no-cache' })
