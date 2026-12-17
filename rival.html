@@ -321,6 +321,7 @@
     function pct(w, l) { return w + l ? Math.round(100 * w / (w + l)) : 0; }
     function rec(w, l) { return w + '–' + l; }
     var MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    var FULL_MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
     function localDate(at) { return new Date(at + 'Z'); }
     function fmtDate(d) { return MONTHS[d.getMonth()] + ' ' + d.getDate() + ', ' + d.getFullYear(); }
 
@@ -418,7 +419,7 @@
 
         var first = localDate(all[0].at), last = localDate(all[all.length - 1].at);
         document.getElementById('span-text').textContent =
-            MONTHS[first.getMonth()] + ' ' + first.getFullYear() + ' to ' + MONTHS[last.getMonth()] + ' ' + last.getFullYear() + '.';
+            FULL_MONTHS[first.getMonth()] + ' ' + first.getFullYear() + ' to ' + FULL_MONTHS[last.getMonth()] + ' ' + last.getFullYear() + '.';
 
         // Head to head
         document.getElementById('score').innerHTML = W + '<span class="dash">–</span>' + L;
