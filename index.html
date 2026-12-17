@@ -42,6 +42,7 @@
             transition: background-color 0.15s;
         }
         .mark-steam { --mark: url(img/icons/steam.svg); }
+        .mark-slippi { --mark: url(img/icons/gamepad.svg); }
         .mark-xbox { --mark: url(img/icons/xbox.svg); }
         .mark-playstation { --mark: url(img/icons/playstation.svg); }
         .mark-switch { --mark: url(img/icons/nintendoswitch.svg); }
@@ -243,9 +244,9 @@
             <a class="card interest" href="games.html">
                 <h3>Gaming stats</h3>
                 <span class="stat" id="games-stat" hidden></span>
-                <p id="games-text">Hours and achievements across Steam, Xbox, PlayStation and Nintendo.</p>
+                <p id="games-text">Hours and achievements across Steam, Slippi, Xbox, PlayStation and Nintendo.</p>
                 <span class="platform-marks" aria-hidden="true">
-                    <span class="mark mark-steam"></span><span class="mark mark-xbox"></span><span class="mark mark-playstation"></span><span class="mark mark-switch"></span>
+                    <span class="mark mark-steam"></span><span class="mark mark-slippi"></span><span class="mark mark-xbox"></span><span class="mark mark-playstation"></span><span class="mark mark-switch"></span>
                 </span>
                 <span class="more">Stats →</span>
             </a>
@@ -314,7 +315,7 @@
         stat.textContent = hours.toLocaleString() + ' hours';
         stat.hidden = false;
         document.getElementById('games-text').textContent =
-            'Across ' + games.toLocaleString() + ' games on Steam, Xbox, PlayStation and Nintendo.';
+            'Across ' + games.toLocaleString() + ' games on Steam, Slippi, Xbox, PlayStation and Nintendo.';
     }).catch(function () { /* keep the static text */ });
 })();
 </script>
