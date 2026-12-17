@@ -456,7 +456,7 @@
             }
             return keep;
         }
-        rows(fold(myChars, 5), document.getElementById('my-chars'), { portraits: true });
+        rows(fold(myChars, 7), document.getElementById('my-chars'), { portraits: true });
         rows(fold(teoChars, 5), document.getElementById('teo-chars'), { portraits: true });
 
         // Matchup grid
@@ -491,7 +491,7 @@
         document.getElementById('method-note').textContent =
             'Online games only: replays of offline games don’t say who was playing. ' + quits +
             ' games where someone quit early aren’t counted. ' + forfeits +
-            ' more, where the player who quit was behind, count as a loss for whoever quit. Average game: ' +
+            ' more, where the player who quit was down to their last two stocks, count as a loss for whoever quit. Average game: ' +
             Math.floor(avg / 60) + ' min ' + String(Math.round(avg % 60)).padStart(2, '0') + ' s.';
     }
 
