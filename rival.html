@@ -244,7 +244,7 @@
 
 <section class="card" aria-labelledby="mu-title">
     <h2 id="mu-title">Matchups</h2>
-    <p class="sub">My record in each matchup, my character down the side and Teo's across the top. Characters with at least 5 games.</p>
+    <p class="sub">My record in each matchup, my character down the side and Teo's across the top. My characters with at least 7 games, Teo's with at least 5.</p>
     <div class="grid-wrap"><table class="mu" id="mu"></table></div>
     <div class="scale" aria-hidden="true"><span>Teo wins more</span><span class="ramp"></span><span>I win more</span></div>
 </section>
@@ -559,7 +559,7 @@
     }
 
     function drawMatchups(games, myChars, teoChars) {
-        var mine = myChars.filter(function (r) { return r.w + r.l >= 5; }).map(function (r) { return r.key; });
+        var mine = myChars.filter(function (r) { return r.w + r.l >= 7; }).map(function (r) { return r.key; });
         var his = teoChars.filter(function (r) { return r.w + r.l >= 5; }).map(function (r) { return r.key; });
         var cell = new Map();
         games.forEach(function (g) {
