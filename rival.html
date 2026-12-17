@@ -292,16 +292,20 @@
         if (name === 'Other') return 'img/melee/random.png';
         return 'img/melee/' + SLUG(name) + (color ? '-' + color : '') + '.png';
     }
-    // Each player's most-used color per character: FAV[0] for me, FAV[1] for Teo.
+    // Each player's most-used color per character over their last 30 games on it: FAV[0] for me, FAV[1] for Teo.
     var FAV = [{}, {}];
     function pickColors(all) {
         [0, 1].forEach(function (side) {
             var counts = {};
+            var recent = {};
             all.forEach(function (g) {
                 if (!g.colors) return;
                 var c = side ? g.teo : g.me;
-                counts[c] = counts[c] || {};
-                counts[c][g.colors[side]] = (counts[c][g.colors[side]] || 0) + 1;
+                (recent[c] = recent[c] || []).push(g.colors[side]);
+            });
+            Object.keys(recent).forEach(function (c) {
+                counts[c] = {};
+                recent[c].slice(-30).forEach(function (n) { counts[c][n] = (counts[c][n] || 0) + 1; });
             });
             Object.keys(counts).forEach(function (c) {
                 FAV[side][c] = +Object.keys(counts[c]).sort(function (a, b) { return counts[c][b] - counts[c][a]; })[0];

@@ -58,7 +58,7 @@ def main():
     if len(rows) != len(CHARACTERS) + 1:
         raise SystemExit(f"expected {len(CHARACTERS) + 1} row borders, found {len(rows)}: {rows}")
     left, right = cols[0] + 1, cols[1]
-    step = right - cols[0] + 1  # cell plus its border
+    step = right - cols[0]  # from one cell's left border to the next
 
     for name, top, bottom in zip(CHARACTERS, rows, rows[1:]):
         for n in range(COSTUMES[name]):
