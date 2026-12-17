@@ -196,6 +196,19 @@ def result_for(g, me, teo):
     return 'Q'
 
 
+def quit_while_behind(g, me, teo):
+    """For a quit-out (method 7): 'L' if Myles quit while behind, 'W' if Teo did, else None.
+    Behind means fewer stocks, or both on the last stock with more damage."""
+    if g['method'] != 7 or g['lras'] not in (me, teo):
+        return None
+    quitter, other = (me, teo) if g['lras'] == me else (teo, me)
+    qs, qp = g['last'].get(quitter, (0, 0))
+    os_, op = g['last'].get(other, (0, 0))
+    if qs < os_ or (qs == os_ == 1 and qp > op):
+        return 'L' if quitter == me else 'W'
+    return None
+
+
 def main():
     out_path = sys.argv[1]
     games = []
@@ -223,6 +236,11 @@ def main():
         me, teo = me[0], teo[0]
         chars = {p['port']: p['char'] for p in g['ports']}
         res = result_for(g, me, teo)
+        quit = False
+        if res == 'Q':
+            forfeit = quit_while_behind(g, me, teo)
+            if forfeit:
+                res, quit = forfeit, True
         ms = g['last'].get(me, (0, 0))[0]
         ts = g['last'].get(teo, (0, 0))[0]
         date = (g['start_at'] or '')[:19]
@@ -238,9 +256,11 @@ def main():
             'stocks': [ms, ts],
             'secs': round(g['frames'] / 60),
         })
+        if quit:
+            games[-1]['quit'] = True
     games.sort(key=lambda r: r['at'])
     with open(out_path, 'w', encoding='utf-8', newline='\n') as f:
-        f.write('{\n  "_comment": "Every online Slippi game between Myles and Teo, read from Myles\'s replays by tools/slippi_rival.py. result: W = Myles won, L = Teo won, Q = quit before anyone won. stocks: [Myles, Teo] left at the end. at: UTC.",\n')
+        f.write('{\n  "_comment": "Every online Slippi game between Myles and Teo, read from Myles\'s replays by tools/slippi_rival.py. result: W = Myles won, L = Teo won, Q = quit before anyone won. quit: true = the loser quit while behind (fewer stocks, or both on the last stock with more damage), so it counts as a loss for them. stocks: [Myles, Teo] left at the end. at: UTC.",\n')
         f.write('  "games": [\n')
         f.write(',\n'.join('    ' + json.dumps(g, ensure_ascii=False) for g in games))
         f.write('\n  ]\n}\n')

@@ -387,6 +387,7 @@
     function render(all) {
         var games = all.filter(function (g) { return g.result === 'W' || g.result === 'L'; });
         var quits = all.length - games.length;
+        var forfeits = games.filter(function (g) { return g.quit; }).length;
         var W = games.filter(function (g) { return g.result === 'W'; }).length;
         var L = games.length - W;
 
@@ -415,8 +416,8 @@
         var four = { me: 0, teo: 0 };
         var streak = { me: 0, teo: 0 }, run = 0, runWho = '';
         games.forEach(function (g) {
-            if (g.result === 'W' && g.stocks[0] === 4) four.me++;
-            if (g.result === 'L' && g.stocks[1] === 4) four.teo++;
+            if (!g.quit && g.result === 'W' && g.stocks[0] === 4) four.me++;
+            if (!g.quit && g.result === 'L' && g.stocks[1] === 4) four.teo++;
             var who = g.result === 'W' ? 'me' : 'teo';
             run = who === runWho ? run + 1 : 1;
             runWho = who;
@@ -482,14 +483,15 @@
             var won = g.result === 'W';
             var stocks = won ? g.stocks[0] : g.stocks[1];
             td.appendChild(el('span', 'res ' + (won ? 'res-w' : 'res-l'), won ? 'Won' : 'Lost'));
-            td.appendChild(el('span', '', ' by ' + stocks + ' stock' + (stocks === 1 ? '' : 's')));
+            td.appendChild(el('span', '', g.quit ? (won ? ' Teo quit' : ' I quit') : ' by ' + stocks + ' stock' + (stocks === 1 ? '' : 's')));
             tr.appendChild(td);
             tb.appendChild(tr);
         });
 
         document.getElementById('method-note').textContent =
             'Online games only: replays of offline games don’t say who was playing. ' + quits +
-            ' games where someone quit before the end aren’t counted. Average game: ' +
+            ' games where someone quit early aren’t counted. ' + forfeits +
+            ' more, where the player who quit was behind, count as a loss for whoever quit. Average game: ' +
             Math.floor(avg / 60) + ' min ' + String(Math.round(avg % 60)).padStart(2, '0') + ' s.';
     }
 
