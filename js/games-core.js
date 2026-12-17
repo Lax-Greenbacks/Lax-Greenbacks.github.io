@@ -5,7 +5,6 @@
 
     var PLATFORMS = {
         steam: { name: 'Steam', achievements: true },
-        slippi: { name: 'Slippi', achievements: false },
         xbox: { name: 'Xbox', achievements: true },
         playstation: { name: 'PlayStation', achievements: true },
         switch: { name: 'Switch', achievements: false },
@@ -13,7 +12,7 @@
         ds: { name: 'DS', achievements: false },
         wiiu: { name: 'Wii U', achievements: false }
     };
-    var PLATFORM_ORDER = ['steam', 'slippi', 'xbox', 'playstation', 'switch', '3ds', 'ds', 'wiiu'];
+    var PLATFORM_ORDER = ['steam', 'xbox', 'playstation', 'switch', '3ds', 'ds', 'wiiu'];
     var MIN_HOURS = 2;
 
     // Platform tags stores add to titles. Stripped from the end of a title (repeatedly),
