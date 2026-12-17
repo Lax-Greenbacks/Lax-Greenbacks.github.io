@@ -287,7 +287,27 @@
     var SLUG = function (name) {
         return name.toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
     };
-    function portrait(name) { return 'img/melee/' + (name === 'Other' ? 'random' : SLUG(name)) + '.png'; }
+    // Costume portraits: img/melee/<slug>-<n>.png, with 0 = the default <slug>.png.
+    function portrait(name, color) {
+        if (name === 'Other') return 'img/melee/random.png';
+        return 'img/melee/' + SLUG(name) + (color ? '-' + color : '') + '.png';
+    }
+    // Each player's most-used color per character: FAV[0] for me, FAV[1] for Teo.
+    var FAV = [{}, {}];
+    function pickColors(all) {
+        [0, 1].forEach(function (side) {
+            var counts = {};
+            all.forEach(function (g) {
+                if (!g.colors) return;
+                var c = side ? g.teo : g.me;
+                counts[c] = counts[c] || {};
+                counts[c][g.colors[side]] = (counts[c][g.colors[side]] || 0) + 1;
+            });
+            Object.keys(counts).forEach(function (c) {
+                FAV[side][c] = +Object.keys(counts[c]).sort(function (a, b) { return counts[c][b] - counts[c][a]; })[0];
+            });
+        });
+    }
     function el(tag, cls, text) {
         var e = document.createElement(tag);
         if (cls) e.className = cls;
@@ -362,7 +382,7 @@
             var name = el('div', 'name');
             if (opts.portraits) {
                 var img = el('img');
-                img.src = portrait(r.key);
+                img.src = portrait(r.key, FAV[opts.side || 0][r.key]);
                 img.alt = '';
                 img.width = 22; img.height = 30;
                 img.onerror = function () { this.src = 'img/melee/random.png'; };
@@ -385,6 +405,7 @@
     }
 
     function render(all) {
+        pickColors(all);
         var games = all.filter(function (g) { return g.result === 'W' || g.result === 'L'; });
         var quits = all.length - games.length;
         var forfeits = games.filter(function (g) { return g.quit; }).length;
@@ -406,8 +427,8 @@
 
         var myChars = tally(games, function (g) { return g.me; }).sort(function (a, b) { return (b.w + b.l) - (a.w + a.l); });
         var teoChars = tally(games, function (g) { return g.teo; }).sort(function (a, b) { return (b.w + b.l) - (a.w + a.l); });
-        document.getElementById('me-img').src = portrait(myChars[0].key);
-        document.getElementById('teo-img').src = portrait(teoChars[0].key);
+        document.getElementById('me-img').src = portrait(myChars[0].key, FAV[0][myChars[0].key]);
+        document.getElementById('teo-img').src = portrait(teoChars[0].key, FAV[1][teoChars[0].key]);
         document.getElementById('me-main').textContent = 'Most played: ' + myChars[0].key;
         document.getElementById('teo-main').textContent = 'Most played: ' + teoChars[0].key;
 
@@ -457,7 +478,7 @@
             return keep;
         }
         rows(fold(myChars, 7), document.getElementById('my-chars'), { portraits: true });
-        rows(fold(teoChars, 5), document.getElementById('teo-chars'), { portraits: true });
+        rows(fold(teoChars, 5), document.getElementById('teo-chars'), { portraits: true, side: 1 });
 
         // Matchup grid
         drawMatchups(games, myChars, teoChars);
@@ -471,9 +492,9 @@
         games.slice(-15).reverse().forEach(function (g) {
             var tr = el('tr');
             tr.appendChild(el('td', '', fmtDate(localDate(g.at))));
-            [g.me, g.teo].forEach(function (c) {
+            [g.me, g.teo].forEach(function (c, side) {
                 var td = el('td');
-                var img = el('img'); img.src = portrait(c); img.alt = ''; img.width = 20; img.height = 27;
+                var img = el('img'); img.src = portrait(c, g.colors ? g.colors[side] : 0); img.alt = ''; img.width = 20; img.height = 27;
                 td.appendChild(img);
                 td.appendChild(document.createTextNode(c));
                 tr.appendChild(td);
@@ -583,7 +604,7 @@
         hr.appendChild(corner);
         his.forEach(function (c) {
             var th = el('th'); th.scope = 'col';
-            var img = el('img'); img.src = portrait(c); img.alt = ''; img.width = 26; img.height = 36;
+            var img = el('img'); img.src = portrait(c, FAV[1][c]); img.alt = ''; img.width = 26; img.height = 36;
             th.appendChild(img);
             th.appendChild(document.createTextNode(c));
             hr.appendChild(th);
@@ -594,7 +615,7 @@
         mine.forEach(function (m) {
             var tr = el('tr');
             var th = el('th'); th.scope = 'row';
-            var img = el('img'); img.src = portrait(m); img.alt = ''; img.width = 26; img.height = 36;
+            var img = el('img'); img.src = portrait(m, FAV[0][m]); img.alt = ''; img.width = 26; img.height = 36;
             th.appendChild(img);
             th.appendChild(document.createTextNode(m));
             tr.appendChild(th);

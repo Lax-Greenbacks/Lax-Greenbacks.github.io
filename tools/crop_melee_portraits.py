@@ -6,8 +6,9 @@ Random Talking Bush, The Spriters Resource). Needs Pillow.
 
 The large portraits sit in a grid below the small icons: one row per
 character, costumes left to right, cells 136x188 inside 1px black borders.
-The script finds the border lines itself, takes the first cell of each row,
-and saves it at half size (68x94).
+The script finds the border lines itself and saves each cell at half size
+(68x94): the first (default) costume as <character>.png and the others as
+<character>-<n>.png, where n is the costume number Slippi records (1, 2, ...).
 
 Run from the repo root:  python tools/crop_melee_portraits.py
 """
@@ -29,6 +30,15 @@ CHARACTERS = [
     "jigglypuff", "mewtwo", "mr-game-and-watch", "marth", "roy",
 ]
 
+# Costumes per character, in the same left-to-right order as the game.
+COSTUMES = {
+    "dr-mario": 5, "mario": 5, "luigi": 4, "bowser": 4, "peach": 5, "yoshi": 6,
+    "donkey-kong": 5, "captain-falcon": 6, "ganondorf": 5, "falco": 4, "fox": 4,
+    "ness": 4, "ice-climbers": 4, "kirby": 6, "samus": 5, "zelda": 5, "link": 5,
+    "young-link": 5, "pichu": 4, "pikachu": 4, "jigglypuff": 5, "mewtwo": 4,
+    "mr-game-and-watch": 4, "marth": 5, "roy": 5,
+}
+
 
 def is_dark(p):
     return sum(p) < 120
@@ -48,11 +58,14 @@ def main():
     if len(rows) != len(CHARACTERS) + 1:
         raise SystemExit(f"expected {len(CHARACTERS) + 1} row borders, found {len(rows)}: {rows}")
     left, right = cols[0] + 1, cols[1]
+    step = right - cols[0] + 1  # cell plus its border
 
     for name, top, bottom in zip(CHARACTERS, rows, rows[1:]):
-        cell = im.crop((left, top + 1, right, bottom))
-        cell.resize(OUT_SIZE, Image.LANCZOS).save(OUT_DIR / f"{name}.png", optimize=True)
-        print(f"{name}: {cell.size} -> {OUT_SIZE}")
+        for n in range(COSTUMES[name]):
+            cell = im.crop((left + n * step, top + 1, right + n * step, bottom))
+            out = f"{name}.png" if n == 0 else f"{name}-{n}.png"
+            cell.resize(OUT_SIZE, Image.LANCZOS).save(OUT_DIR / out, optimize=True)
+        print(f"{name}: {COSTUMES[name]} costumes, {cell.size} -> {OUT_SIZE}")
 
     # The "?" random-select tile from the small icons at the top of the sheet,
     # used for sets where Myles didn't record his opponent's character.

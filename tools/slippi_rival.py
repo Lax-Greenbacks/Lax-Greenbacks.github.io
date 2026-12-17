@@ -137,7 +137,7 @@ def parse(data):
     for p in range(4):
         ptype = start[0x66 + 0x24 * p]
         if ptype in (0, 1):
-            ports.append({'port': p, 'char': start[0x65 + 0x24 * p], 'type': ptype})
+            ports.append({'port': p, 'char': start[0x65 + 0x24 * p], 'type': ptype, 'costume': start[0x68 + 0x24 * p]})
     method = end[1] if end is not None and len(end) > 1 else None
     lras = struct.unpack('>b', end[2:3])[0] if end is not None and len(end) > 2 else -1
     placings = list(struct.unpack('>4b', end[3:7])) if end is not None and len(end) > 6 else None
@@ -233,6 +233,7 @@ def main():
             continue
         me, teo = me[0], teo[0]
         chars = {p['port']: p['char'] for p in g['ports']}
+        costumes = {p['port']: p['costume'] for p in g['ports']}
         res = result_for(g, me, teo)
         quit = False
         if res == 'Q':
@@ -250,6 +251,7 @@ def main():
             'me': CHARS[chars[me]] if chars.get(me, 99) < len(CHARS) else 'Unknown',
             'teo': CHARS[chars[teo]] if chars.get(teo, 99) < len(CHARS) else 'Unknown',
             'stage': STAGES.get(g['stage'], 'Stage %d' % g['stage']),
+            'colors': [costumes.get(me, 0), costumes.get(teo, 0)],
             'result': res,
             'stocks': [ms, ts],
             'secs': round(g['frames'] / 60),
@@ -258,7 +260,7 @@ def main():
             games[-1]['quit'] = True
     games.sort(key=lambda r: r['at'])
     with open(out_path, 'w', encoding='utf-8', newline='\n') as f:
-        f.write('{\n  "_comment": "Every online Slippi game between Myles and Teo, read from Myles\'s replays by tools/slippi_rival.py. result: W = Myles won, L = Teo won, Q = quit before anyone won. quit: true = the loser quit on their last two stocks, so it counts as a loss for them. stocks: [Myles, Teo] left at the end. at: UTC.",\n')
+        f.write('{\n  "_comment": "Every online Slippi game between Myles and Teo, read from Myles\'s replays by tools/slippi_rival.py. result: W = Myles won, L = Teo won, Q = quit before anyone won. quit: true = the loser quit on their last two stocks, so it counts as a loss for them. stocks: [Myles, Teo] left at the end. colors: [Myles, Teo] costume number, 0 = default, in character select order. at: UTC.",\n')
         f.write('  "games": [\n')
         f.write(',\n'.join('    ' + json.dumps(g, ensure_ascii=False) for g in games))
         f.write('\n  ]\n}\n')
