@@ -24,13 +24,13 @@ OUT_SIZE = (88, 88)
 
 # Screenshot -> (platform, title exactly as in data/manual-games.json).
 SHOTS = [
-    ("IMG_8082.PNG", "switch", "Animal Crossing: New Horizons"),
+    ("IMG_8082.PNG", "switch2", "Animal Crossing: New Horizons"),
     ("IMG_8083.PNG", "switch", "Super Smash Bros. Ultimate"),
     ("IMG_8084.PNG", "wiiu", "Super Smash Bros. for Wii U"),
     ("IMG_8085.PNG", "switch", "Pokémon UNITE"),
     ("IMG_8086.PNG", "3ds", "Pokémon Y"),
     ("IMG_8087.PNG", "3ds", "Animal Crossing: New Leaf"),
-    ("IMG_8088.PNG", "switch", "Fire Emblem: Fortune's Weave"),
+    ("IMG_8088.PNG", "switch2", "Fire Emblem: Fortune's Weave"),
     ("IMG_8089.PNG", "switch", "Mario Kart 8 Deluxe"),
     ("IMG_8090.PNG", "switch", "The Legend of Zelda: Tears of the Kingdom"),
     ("IMG_8091.PNG", "3ds", "Pokémon Alpha Sapphire"),
@@ -38,15 +38,15 @@ SHOTS = [
     ("IMG_8093.PNG", "wiiu", "Mario Kart 8"),
     ("IMG_8094.PNG", "3ds", "Pokémon Sun"),
     ("IMG_8095.PNG", "switch", "Minecraft"),
-    ("IMG_8097.PNG", "switch", "Mario Kart World"),
+    ("IMG_8097.PNG", "switch2", "Mario Kart World"),
     ("IMG_8098.PNG", "switch", "Clubhouse Games: 51 Worldwide Classics"),
     ("IMG_8099.PNG", "switch", "The Legend of Zelda: Breath of the Wild"),
     ("IMG_8100.PNG", "switch", "Pokémon Shield"),
     ("IMG_8101.PNG", "3ds", "Fire Emblem Awakening"),
     ("IMG_8102.PNG", "switch", "Pokémon: Let's Go, Pikachu!"),
     ("IMG_8103.PNG", "wiiu", "Splatoon"),
-    ("IMG_8104.PNG", "switch", "Hades II"),
-    ("IMG_8105.PNG", "switch", "Donkey Kong Bananza"),
+    ("IMG_8104.PNG", "switch2", "Hades II"),
+    ("IMG_8105.PNG", "switch2", "Donkey Kong Bananza"),
 ]
 
 
@@ -69,7 +69,7 @@ def main():
     manual = json.loads((ROOT / "data" / "manual-games.json").read_text(encoding="utf-8"))
     known = {(r["platform"], r["title"]) for r in manual}
     art = json.loads(ART_FILE.read_text(encoding="utf-8")) if ART_FILE.exists() else {}
-    for p in ("switch", "3ds", "wiiu"):
+    for p in ("switch", "switch2", "3ds", "wiiu"):
         art.setdefault(p, {})  # keep covers added by tools/add_nintendo_video_games.py
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     for name, platform, title in SHOTS:
