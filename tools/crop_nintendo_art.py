@@ -70,7 +70,7 @@ def main():
     known = {(r["platform"], r["title"]) for r in manual}
     art = json.loads(ART_FILE.read_text(encoding="utf-8")) if ART_FILE.exists() else {}
     for p in ("switch", "3ds", "wiiu"):
-        art[p] = {}
+        art.setdefault(p, {})  # keep covers added by tools/add_nintendo_video_games.py
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     for name, platform, title in SHOTS:
         if (platform, title) not in known:
