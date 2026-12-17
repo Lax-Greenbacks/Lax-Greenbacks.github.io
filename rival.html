@@ -160,6 +160,17 @@
         .res { display: inline-block; min-width: 2.2rem; text-align: center; font-weight: 700; font-size: 12px; padding: 2px 6px; border-radius: 999px; }
         .res-w { background: #ccefeb; color: #0b5953; }
         .res-l { background: #fde3d3; color: #9a3a08; }
+        table.recent .ch { display: inline-flex; align-items: center; line-height: 1.2; }
+        table.recent .ch img { flex: none; }
+        table.recent .date { white-space: nowrap; }
+        /* Phones: year and stock count drop under the date and the Won/Lost pill, names wrap beside their portrait */
+        @media (max-width: 480px) {
+            table.recent { font-size: 13px; }
+            table.recent th, table.recent td { padding: 7px 4px; }
+            table.recent td img { margin-right: 4px; }
+            table.recent .yr, table.recent .by { display: block; font-size: 12px; color: var(--muted); white-space: nowrap; }
+            table.recent .yr .sep, table.recent .by .sep { display: none; }
+        }
         @media (max-width: 600px) { table.recent .opt { display: none; } }
 
         .note { font-size: 13px; color: var(--muted); margin: 14px 0 0; }
@@ -481,12 +492,20 @@
         var tb = document.getElementById('recent');
         games.slice(-15).reverse().forEach(function (g) {
             var tr = el('tr');
-            tr.appendChild(el('td', '', fmtDate(localDate(g.at))));
+            var d = localDate(g.at);
+            var dt = el('td', 'date', MONTHS[d.getMonth()] + ' ' + d.getDate());
+            var yr = el('span', 'yr');
+            yr.appendChild(el('span', 'sep', ', '));
+            yr.appendChild(document.createTextNode(d.getFullYear()));
+            dt.appendChild(yr);
+            tr.appendChild(dt);
             [g.me, g.teo].forEach(function (c) {
                 var td = el('td');
+                var ch = el('span', 'ch');
                 var img = el('img'); img.src = portrait(c); img.alt = ''; img.width = 20; img.height = 27;
-                td.appendChild(img);
-                td.appendChild(document.createTextNode(c));
+                ch.appendChild(img);
+                ch.appendChild(el('span', '', c));
+                td.appendChild(ch);
                 tr.appendChild(td);
             });
             tr.appendChild(el('td', 'opt', g.stage));
@@ -494,7 +513,10 @@
             var won = g.result === 'W';
             var stocks = won ? g.stocks[0] : g.stocks[1];
             td.appendChild(el('span', 'res ' + (won ? 'res-w' : 'res-l'), won ? 'Won' : 'Lost'));
-            td.appendChild(el('span', '', ' by ' + stocks + ' stock' + (stocks === 1 ? '' : 's')));
+            var by = el('span', 'by');
+            by.appendChild(el('span', 'sep', ' by '));
+            by.appendChild(document.createTextNode(stocks + ' stock' + (stocks === 1 ? '' : 's')));
+            td.appendChild(by);
             tr.appendChild(td);
             tb.appendChild(tr);
         });
