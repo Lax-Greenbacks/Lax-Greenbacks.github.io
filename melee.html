@@ -250,6 +250,24 @@
         .video-grid figcaption { margin-top: .4rem; font-size: .9rem; }
         .video-grid figcaption span { display: block; color: var(--muted, #5b6573); font-size: .85rem; }
         @media (max-width: 640px) { .video-grid figure { flex-basis: 88%; } }
+        /* Link to the Teo rivalry page */
+        .rival-link {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 1.5rem;
+            padding: 14px 18px;
+            text-decoration: none;
+            color: inherit;
+            border-left: 4px solid var(--accent);
+            transition: box-shadow 0.15s;
+        }
+        .rival-link:hover, .rival-link:focus-visible { box-shadow: var(--shadow-pop); }
+        .rival-link img { width: 34px; height: 46px; object-fit: cover; border-radius: 6px; flex: none; }
+        .rival-link .t { display: block; font-weight: 700; color: var(--charcoal); }
+        .rival-link .d { display: block; font-size: 14px; color: var(--muted); }
+        .rival-link .go { margin-left: auto; color: var(--accent); font-weight: 600; white-space: nowrap; }
+        @media (max-width: 480px) { .rival-link .go { display: none; } }
     </style>
 </head>
 <body>
@@ -276,6 +294,12 @@
     </div>
     <img class="page-logo" src="meleelogo.webp" width="1272" height="628" alt="Super Smash Bros. Melee logo">
 </div>
+
+<a class="card rival-link" href="rival.html">
+    <img src="img/melee/fox.png" alt="" width="34" height="46">
+    <span><span class="t">Rivalry: Teo</span><span class="d">Every online Slippi game between us since 2020, with characters, matchups and stages.</span></span>
+    <span class="go">See the rivalry →</span>
+</a>
 
 <section class="videos" aria-labelledby="videos-title">
     <h2 id="videos-title">Videos</h2>

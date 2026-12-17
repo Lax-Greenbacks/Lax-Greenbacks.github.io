@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Every online Slippi game between Myles Barrett and his Melee rival Teo since 2020: record, characters, matchups and stages.">
+    <meta name="theme-color" content="#161a21">
+    <title>Rivalry: Teo | Myles D. Barrett</title>
+    <link rel="icon" type="image/png" href="redhead.png">
+    <link rel="apple-touch-icon" href="redhead.png">
+    <link rel="canonical" href="https://www.mylesbarrett.com/rival.html">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Myles D. Barrett">
+    <meta property="og:title" content="Rivalry: Teo | Myles D. Barrett">
+    <meta property="og:description" content="Every online Slippi game between Myles Barrett and his Melee rival Teo since 2020: record, characters, matchups and stages.">
+    <meta property="og:url" content="https://www.mylesbarrett.com/rival.html">
+    <meta property="og:image" content="https://www.mylesbarrett.com/img/share.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Myles Barrett, game developer and computer scientist">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Rivalry: Teo | Myles D. Barrett">
+    <meta name="twitter:description" content="Every online Slippi game between Myles Barrett and his Melee rival Teo since 2020: record, characters, matchups and stages.">
+    <meta name="twitter:image" content="https://www.mylesbarrett.com/img/share.jpg">
+    <link rel="stylesheet" href="css/site.css">
+    <style>
+        /* Rivalry page only. Two series throughout: Myles (teal) and Teo (orange), a pair checked for
+           colour-blind separation; every number is also written out, so colour is never the only cue. */
+        .rv {
+            --me: #0d9488;
+            --teo: #ea580c;
+            --me-ink: #0f766e;   /* text-safe shades of the two series colours */
+            --teo-ink: #b8460a;
+        }
+        .visually-hidden-h { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+        .crumb { margin: 0 0 6px; font-size: 14px; }
+        .crumb a { color: var(--muted); text-decoration: none; }
+        .crumb a:hover { color: var(--accent); text-decoration: underline; }
+        .rv h1 { margin-bottom: 6px; }
+        .rv-lede { color: var(--muted); max-width: 40rem; margin: 0 0 22px; }
+        .rv .card { margin-bottom: 20px; padding: 22px; }
+        .rv h2 { margin: 0 0 4px; font-size: 1.25rem; }
+        .rv .sub { margin: 0 0 16px; color: var(--muted); font-size: 14px; }
+
+        /* Head-to-head */
+        .h2h {
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            align-items: center;
+            gap: 12px;
+        }
+        .side { display: flex; align-items: center; gap: 12px; }
+        .side-teo { justify-content: flex-end; text-align: right; }
+        .side img { width: 54px; height: 74px; object-fit: cover; border-radius: 8px; border: 1px solid var(--line-strong); background: var(--surface-2); }
+        .side .who { font-weight: 700; font-size: 1.15rem; color: var(--charcoal); }
+        .side .main { font-size: 13px; color: var(--muted); }
+        .score { text-align: center; }
+        .score .nums { font-family: var(--font-head); font-size: clamp(2.2rem, 7vw, 3.4rem); font-weight: 700; line-height: 1; color: var(--charcoal); white-space: nowrap; }
+        .score .dash { color: var(--line-strong); margin: 0 0.15em; }
+        .score .cap { font-size: 13px; color: var(--muted); margin-top: 6px; }
+        .big-split { margin-top: 18px; }
+        .big-split .split { height: 14px; }
+        .big-split-labels { display: flex; justify-content: space-between; margin-top: 6px; font-size: 14px; font-weight: 600; }
+        .lbl-me { color: var(--me-ink); }
+        .lbl-teo { color: var(--teo-ink); }
+
+        .tiles {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 12px;
+            margin-top: 20px;
+            padding: 0;
+            list-style: none;
+        }
+        .tile { background: var(--surface-2); border-radius: 10px; padding: 12px; text-align: center; }
+        .tile .v { display: block; font-family: var(--font-head); font-size: 1.35rem; font-weight: 700; color: var(--charcoal); }
+        .tile .k { display: block; font-size: 13px; color: var(--muted); }
+        .tile .vs { font-size: 13px; color: var(--muted); font-weight: 400; }
+        @media (max-width: 640px) {
+            .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .side img { width: 40px; height: 55px; }
+            .side .main { display: none; }
+            .h2h { grid-template-columns: 1fr 1fr; grid-template-areas: "me teo" "score score"; row-gap: 14px; }
+            .h2h .side:first-child { grid-area: me; }
+            .h2h .side-teo { grid-area: teo; }
+            .h2h .score { grid-area: score; }
+            .rv .card { padding: 16px; }
+        }
+
+        /* Split bar: Myles's wins (teal) then Teo's (orange), 2px surface gap, rounded ends */
+        .split { display: flex; gap: 2px; height: 10px; }
+        .split span { display: block; min-width: 0; }
+        .split .w { background: var(--me); border-radius: 4px 0 0 4px; }
+        .split .l { background: var(--teo); border-radius: 0 4px 4px 0; }
+        .split .w:last-child { border-radius: 4px; }
+        .split .l:first-child { border-radius: 4px; }
+
+        .legend { display: flex; gap: 16px; margin: 0 0 14px; padding: 0; list-style: none; font-size: 13px; color: var(--muted); }
+        .legend li { display: flex; align-items: center; gap: 6px; }
+        .legend i { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+        .legend .k-me { background: var(--me); }
+        .legend .k-teo { background: var(--teo); }
+
+        /* Rows of split bars (years, characters, stages) */
+        .rows { list-style: none; margin: 0; padding: 0; }
+        .row {
+            display: grid;
+            grid-template-columns: minmax(7rem, 11rem) 1fr 6.5rem;
+            align-items: center;
+            gap: 12px;
+            padding: 7px 0;
+            border-top: 1px solid var(--line);
+        }
+        .row:first-child { border-top: 0; }
+        .row .name { display: flex; align-items: center; gap: 8px; min-width: 0; font-size: 14px; color: var(--ink); }
+        .row .name span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .row .name img { width: 22px; height: 30px; object-fit: cover; border-radius: 4px; flex: none; }
+        .row .bar { position: relative; }
+        .row .rec { font-size: 13px; text-align: right; color: var(--ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
+        .row .rec small { color: var(--muted); font-size: 12px; margin-left: 4px; }
+        .row .bar .split { width: var(--w, 100%); }
+        .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+        .two-col h3 { margin: 0 0 8px; font-size: 1rem; }
+        @media (max-width: 760px) { .two-col { grid-template-columns: 1fr; gap: 18px; } }
+        @media (max-width: 480px) { .row { grid-template-columns: 6.5rem 1fr 5.6rem; gap: 8px; } }
+
+        /* Games per month: stacked columns, wins below losses, on a shared baseline */
+        .months { position: relative; }
+        .months svg { display: block; width: 100%; height: auto; overflow: visible; }
+        .months .grid line { stroke: var(--line); stroke-width: 1; }
+        .months .axis text { fill: var(--muted); font-size: 11px; }
+        .months rect.w { fill: var(--me); }
+        .months rect.l { fill: var(--teo); }
+        .months .hit { fill: transparent; cursor: default; }
+        .months .hit:hover + g rect, .months .col.on rect { opacity: 0.8; }
+
+        /* Matchup grid: my characters down, Teo's across; cell tint = who wins that matchup */
+        .grid-wrap { overflow-x: auto; }
+        table.mu { border-collapse: separate; border-spacing: 3px; font-size: 13px; }
+        table.mu th { font-weight: 600; color: var(--muted); padding: 4px; }
+        table.mu thead th { vertical-align: bottom; }
+        table.mu thead img, table.mu tbody th img { width: 26px; height: 36px; object-fit: cover; border-radius: 4px; display: block; margin: 0 auto 2px; }
+        table.mu tbody th { text-align: left; white-space: nowrap; }
+        table.mu tbody th img { display: inline-block; vertical-align: middle; margin: 0 6px 0 0; }
+        table.mu td { min-width: 62px; height: 46px; text-align: center; border-radius: 6px; color: var(--ink); font-variant-numeric: tabular-nums; line-height: 1.25; }
+        table.mu td small { display: block; font-size: 11px; color: var(--ink); opacity: 0.8; }
+        table.mu td.none { background: var(--surface-2); color: var(--muted); }
+        .scale { display: flex; align-items: center; gap: 8px; margin-top: 12px; font-size: 12px; color: var(--muted); }
+        .scale .ramp { width: 160px; height: 10px; border-radius: 4px; background: linear-gradient(90deg, #f6b48e, #eef0f3 50%, #8fd0c9); }
+
+        /* Recent games */
+        table.recent { width: 100%; border-collapse: collapse; font-size: 14px; }
+        table.recent th { text-align: left; font-size: 12px; color: var(--muted); font-weight: 600; padding: 6px 8px; border-bottom: 1px solid var(--line); }
+        table.recent td { padding: 7px 8px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+        table.recent td img { width: 20px; height: 27px; object-fit: cover; border-radius: 3px; vertical-align: middle; margin-right: 6px; }
+        .res { display: inline-block; min-width: 2.2rem; text-align: center; font-weight: 700; font-size: 12px; padding: 2px 6px; border-radius: 999px; }
+        .res-w { background: #ccefeb; color: #0b5953; }
+        .res-l { background: #fde3d3; color: #9a3a08; }
+        @media (max-width: 600px) { table.recent .opt { display: none; } }
+
+        .note { font-size: 13px; color: var(--muted); margin: 14px 0 0; }
+
+        /* One tooltip for every chart */
+        .tip {
+            position: fixed;
+            z-index: 50;
+            pointer-events: none;
+            background: var(--charcoal);
+            color: var(--on-dark);
+            font-size: 13px;
+            line-height: 1.4;
+            padding: 7px 10px;
+            border-radius: 8px;
+            box-shadow: var(--shadow-pop);
+            max-width: 16rem;
+        }
+        .tip b { color: #fff; }
+        [data-tip] { cursor: default; }
+        [data-tip]:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    </style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header" id="top">
+    <nav class="site-nav" aria-label="Main">
+        <a class="site-brand" href="index.html"><img src="redhead.png" alt="" width="26" height="26">Myles Barrett</a>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="projects.html">Projects</a></li>
+            <li><a href="games.html">Games</a></li>
+            <li><a href="anime.html">Anime</a></li>
+            <li><a href="melee.html" aria-current="page">Melee</a></li>
+            <li><a href="speedrun.html">Speedruns</a></li>
+        </ul>
+    </nav>
+</header>
+
+<main id="main" class="wrap rv">
+<p class="crumb"><a href="melee.html">← Melee</a></p>
+<h1>Rivalry: Teo</h1>
+<p class="rv-lede">Every online Slippi game between me and Teo, read from my replays. <span id="span-text"></span></p>
+
+<section class="card" aria-labelledby="h2h-title">
+    <h2 id="h2h-title" class="visually-hidden-h">Head to head</h2>
+    <div class="h2h">
+        <div class="side">
+            <img id="me-img" src="img/melee/random.png" alt="">
+            <div><div class="who lbl-me">Myles</div><div class="main" id="me-main"></div></div>
+        </div>
+        <div class="score">
+            <div class="nums" id="score" aria-describedby="score-cap">–</div>
+            <div class="cap" id="score-cap">games won</div>
+        </div>
+        <div class="side side-teo">
+            <div><div class="who lbl-teo">Teo</div><div class="main" id="teo-main"></div></div>
+            <img id="teo-img" src="img/melee/random.png" alt="">
+        </div>
+    </div>
+    <div class="big-split">
+        <div class="split" id="big-split"></div>
+        <div class="big-split-labels"><span class="lbl-me" id="me-pct"></span><span class="lbl-teo" id="teo-pct"></span></div>
+    </div>
+    <ul class="tiles" id="tiles"></ul>
+</section>
+
+<section class="card" aria-labelledby="time-title">
+    <h2 id="time-title">Over time</h2>
+    <p class="sub">Games each month, split by who won.</p>
+    <ul class="legend"><li><i class="k-me"></i>Myles won</li><li><i class="k-teo"></i>Teo won</li></ul>
+    <div class="months" id="months"></div>
+    <h3 style="margin:20px 0 8px;font-size:1rem">By year</h3>
+    <ul class="rows" id="years"></ul>
+</section>
+
+<section class="card" aria-labelledby="chars-title">
+    <h2 id="chars-title">Characters</h2>
+    <p class="sub">Who we picked and how it went. Records are my wins–Teo’s wins; bar length is games played.</p>
+    <ul class="legend"><li><i class="k-me"></i>Myles won</li><li><i class="k-teo"></i>Teo won</li></ul>
+    <div class="two-col">
+        <div><h3>My characters</h3><ul class="rows" id="my-chars"></ul></div>
+        <div><h3>Teo's characters</h3><ul class="rows" id="teo-chars"></ul></div>
+    </div>
+</section>
+
+<section class="card" aria-labelledby="mu-title">
+    <h2 id="mu-title">Matchups</h2>
+    <p class="sub">My record in each matchup, my character down the side and Teo's across the top. Characters with at least 5 games.</p>
+    <div class="grid-wrap"><table class="mu" id="mu"></table></div>
+    <div class="scale" aria-hidden="true"><span>Teo wins more</span><span class="ramp"></span><span>I win more</span></div>
+</section>
+
+<section class="card" aria-labelledby="stage-title">
+    <h2 id="stage-title">Stages</h2>
+    <p class="sub">My record on each stage. Bar length is games played.</p>
+    <ul class="legend"><li><i class="k-me"></i>Myles won</li><li><i class="k-teo"></i>Teo won</li></ul>
+    <ul class="rows" id="stages"></ul>
+</section>
+
+<section class="card" aria-labelledby="recent-title">
+    <h2 id="recent-title">Recent games</h2>
+    <p class="sub">The last 15 finished games.</p>
+    <div class="grid-wrap">
+        <table class="recent">
+            <thead><tr><th scope="col">Date</th><th scope="col">Me</th><th scope="col">Teo</th><th scope="col" class="opt">Stage</th><th scope="col">Result</th></tr></thead>
+            <tbody id="recent"></tbody>
+        </table>
+    </div>
+    <p class="note" id="method-note"></p>
+</section>
+</main>
+
+<footer class="site-footer">
+    <div class="wrap">
+        <p>© Myles Barrett <span aria-hidden="true">·</span> <a href="#top">Back to top ↑</a></p>
+        <ul>
+            <li><a href="https://www.instagram.com/myles.barrett/">Instagram</a></li>
+            <li><a href="https://www.flickr.com/people/139442410@N05/">Flickr</a></li>
+            <li><a href="mailto:mylesdakotahbarrett@gmail.com">Email</a></li>
+        </ul>
+    </div>
+</footer>
+
+<script>
+(function () {
+    'use strict';
+
+    var SLUG = function (name) {
+        return name.toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+    };
+    function portrait(name) { return 'img/melee/' + (name === 'Other' ? 'random' : SLUG(name)) + '.png'; }
+    function el(tag, cls, text) {
+        var e = document.createElement(tag);
+        if (cls) e.className = cls;
+        if (text !== undefined) e.textContent = text;
+        return e;
+    }
+    function pct(w, l) { return w + l ? Math.round(100 * w / (w + l)) : 0; }
+    function rec(w, l) { return w + '–' + l; }
+    var MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    function localDate(at) { return new Date(at + 'Z'); }
+    function fmtDate(d) { return MONTHS[d.getMonth()] + ' ' + d.getDate() + ', ' + d.getFullYear(); }
+
+    // Tooltip: any element with data-tip (text, or HTML built only from our own numbers and names).
+    var tip = el('div', 'tip');
+    tip.hidden = true;
+    document.body.appendChild(tip);
+    function showTip(target, x, y) {
+        tip.innerHTML = target.getAttribute('data-tip');
+        tip.hidden = false;
+        var r = tip.getBoundingClientRect();
+        var left = Math.min(window.innerWidth - r.width - 8, Math.max(8, x - r.width / 2));
+        var top = y - r.height - 12;
+        if (top < 8) top = y + 16;
+        tip.style.left = left + 'px';
+        tip.style.top = top + 'px';
+    }
+    document.addEventListener('pointerover', function (e) {
+        var t = e.target.closest && e.target.closest('[data-tip]');
+        if (t) showTip(t, e.clientX, e.clientY);
+    });
+    document.addEventListener('pointermove', function (e) {
+        var t = e.target.closest && e.target.closest('[data-tip]');
+        if (t) showTip(t, e.clientX, e.clientY); else tip.hidden = true;
+    });
+    document.addEventListener('pointerout', function (e) {
+        if (!e.relatedTarget || !(e.relatedTarget.closest && e.relatedTarget.closest('[data-tip]'))) tip.hidden = true;
+    });
+    document.addEventListener('focusin', function (e) {
+        var t = e.target.closest && e.target.closest('[data-tip]');
+        if (!t) { tip.hidden = true; return; }
+        var r = t.getBoundingClientRect();
+        showTip(t, r.left + r.width / 2, r.top);
+    });
+    document.addEventListener('focusout', function () { tip.hidden = true; });
+    window.addEventListener('scroll', function () { tip.hidden = true; }, { passive: true });
+
+    function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+
+    function splitBar(w, l) {
+        var s = el('div', 'split');
+        if (w) { var a = el('span', 'w'); a.style.flex = w + ' 0 0'; s.appendChild(a); }
+        if (l) { var b = el('span', 'l'); b.style.flex = l + ' 0 0'; s.appendChild(b); }
+        return s;
+    }
+
+    function tally(games, key) {
+        var m = new Map();
+        games.forEach(function (g) {
+            var k = key(g);
+            if (!m.has(k)) m.set(k, { key: k, w: 0, l: 0 });
+            m.get(k)[g.result === 'W' ? 'w' : 'l']++;
+        });
+        return Array.from(m.values());
+    }
+
+    // A list of rows: name, split bar scaled to the most-played row, record and win %.
+    function rows(list, ul, opts) {
+        var max = Math.max.apply(null, list.map(function (r) { return r.w + r.l; }));
+        list.forEach(function (r) {
+            var n = r.w + r.l;
+            var li = el('li', 'row');
+            var name = el('div', 'name');
+            if (opts.portraits) {
+                var img = el('img');
+                img.src = portrait(r.key);
+                img.alt = '';
+                img.width = 22; img.height = 30;
+                img.onerror = function () { this.src = 'img/melee/random.png'; };
+                name.appendChild(img);
+            }
+            name.appendChild(el('span', '', r.label || r.key));
+            li.appendChild(name);
+            var bar = el('div', 'bar');
+            bar.style.setProperty('--w', Math.max(6, 100 * n / max) + '%');
+            bar.appendChild(splitBar(r.w, r.l));
+            bar.tabIndex = 0;
+            bar.setAttribute('data-tip', '<b>' + esc(r.label || r.key) + '</b><br>' + n + ' games · I won ' + r.w + ', Teo won ' + r.l + ' (' + pct(r.w, r.l) + '% mine)');
+            bar.setAttribute('aria-label', (r.label || r.key) + ': ' + rec(r.w, r.l) + ', ' + pct(r.w, r.l) + ' percent won');
+            li.appendChild(bar);
+            var recEl = el('div', 'rec', rec(r.w, r.l));
+            recEl.appendChild(el('small', '', pct(r.w, r.l) + '%'));
+            li.appendChild(recEl);
+            ul.appendChild(li);
+        });
+    }
+
+    function render(all) {
+        var games = all.filter(function (g) { return g.result === 'W' || g.result === 'L'; });
+        var quits = all.length - games.length;
+        var W = games.filter(function (g) { return g.result === 'W'; }).length;
+        var L = games.length - W;
+
+        var first = localDate(all[0].at), last = localDate(all[all.length - 1].at);
+        document.getElementById('span-text').textContent =
+            MONTHS[first.getMonth()] + ' ' + first.getFullYear() + ' to ' + MONTHS[last.getMonth()] + ' ' + last.getFullYear() + '.';
+
+        // Head to head
+        document.getElementById('score').innerHTML = W + '<span class="dash">–</span>' + L;
+        document.getElementById('score').setAttribute('aria-label', 'Myles ' + W + ', Teo ' + L);
+        var big = document.getElementById('big-split');
+        var bs = splitBar(W, L);
+        while (bs.firstChild) big.appendChild(bs.firstChild);
+        document.getElementById('me-pct').textContent = 'Myles ' + pct(W, L) + '%';
+        document.getElementById('teo-pct').textContent = 'Teo ' + (100 - pct(W, L)) + '%';
+
+        var myChars = tally(games, function (g) { return g.me; }).sort(function (a, b) { return (b.w + b.l) - (a.w + a.l); });
+        var teoChars = tally(games, function (g) { return g.teo; }).sort(function (a, b) { return (b.w + b.l) - (a.w + a.l); });
+        document.getElementById('me-img').src = portrait(myChars[0].key);
+        document.getElementById('teo-img').src = portrait(teoChars[0].key);
+        document.getElementById('me-main').textContent = 'Most played: ' + myChars[0].key;
+        document.getElementById('teo-main').textContent = 'Most played: ' + teoChars[0].key;
+
+        // Tiles
+        var secs = all.reduce(function (s, g) { return s + g.secs; }, 0);
+        var four = { me: 0, teo: 0 };
+        var streak = { me: 0, teo: 0 }, run = 0, runWho = '';
+        games.forEach(function (g) {
+            if (g.result === 'W' && g.stocks[0] === 4) four.me++;
+            if (g.result === 'L' && g.stocks[1] === 4) four.teo++;
+            var who = g.result === 'W' ? 'me' : 'teo';
+            run = who === runWho ? run + 1 : 1;
+            runWho = who;
+            if (run > streak[who]) streak[who] = run;
+        });
+        var avg = games.reduce(function (s, g) { return s + g.secs; }, 0) / games.length;
+        var tiles = [
+            [games.length.toLocaleString('en-US'), 'games played'],
+            [Math.round(secs / 3600) + ' h', 'played together'],
+            [streak.me + ' <span class="vs">vs</span> ' + streak.teo, 'longest win streak (me vs Teo)'],
+            [four.me + ' <span class="vs">vs</span> ' + four.teo, 'four-stock wins (me vs Teo)'],
+        ];
+        var ul = document.getElementById('tiles');
+        tiles.forEach(function (t) {
+            var li = el('li', 'tile');
+            var v = el('span', 'v'); v.innerHTML = t[0];
+            li.appendChild(v);
+            li.appendChild(el('span', 'k', t[1]));
+            ul.appendChild(li);
+        });
+
+        // Games per month (stacked columns)
+        drawMonths(games);
+
+        // Years
+        var years = tally(games, function (g) { return String(localDate(g.at).getFullYear()); })
+            .sort(function (a, b) { return a.key.localeCompare(b.key); });
+        rows(years, document.getElementById('years'), {});
+
+        // Characters (fold rarely played ones into Other)
+        function fold(list, min) {
+            var keep = list.filter(function (r) { return r.w + r.l >= min; });
+            var rest = list.filter(function (r) { return r.w + r.l < min; });
+            if (rest.length) {
+                keep.push({ key: 'Other', label: 'Other (' + rest.length + ')', w: rest.reduce(function (s, r) { return s + r.w; }, 0), l: rest.reduce(function (s, r) { return s + r.l; }, 0), other: true });
+            }
+            return keep;
+        }
+        rows(fold(myChars, 5), document.getElementById('my-chars'), { portraits: true });
+        rows(fold(teoChars, 5), document.getElementById('teo-chars'), { portraits: true });
+
+        // Matchup grid
+        drawMatchups(games, myChars, teoChars);
+
+        // Stages
+        var stages = tally(games, function (g) { return g.stage; }).sort(function (a, b) { return (b.w + b.l) - (a.w + a.l); });
+        rows(fold(stages, 3), document.getElementById('stages'), {});
+
+        // Recent games
+        var tb = document.getElementById('recent');
+        games.slice(-15).reverse().forEach(function (g) {
+            var tr = el('tr');
+            tr.appendChild(el('td', '', fmtDate(localDate(g.at))));
+            [g.me, g.teo].forEach(function (c) {
+                var td = el('td');
+                var img = el('img'); img.src = portrait(c); img.alt = ''; img.width = 20; img.height = 27;
+                td.appendChild(img);
+                td.appendChild(document.createTextNode(c));
+                tr.appendChild(td);
+            });
+            tr.appendChild(el('td', 'opt', g.stage));
+            var td = el('td');
+            var won = g.result === 'W';
+            var stocks = won ? g.stocks[0] : g.stocks[1];
+            td.appendChild(el('span', 'res ' + (won ? 'res-w' : 'res-l'), won ? 'Won' : 'Lost'));
+            td.appendChild(el('span', '', ' by ' + stocks + ' stock' + (stocks === 1 ? '' : 's')));
+            tr.appendChild(td);
+            tb.appendChild(tr);
+        });
+
+        document.getElementById('method-note').textContent =
+            'Online games only: replays of offline games don’t say who was playing. ' + quits +
+            ' games where someone quit before the end aren’t counted. Average game: ' +
+            Math.floor(avg / 60) + ' min ' + String(Math.round(avg % 60)).padStart(2, '0') + ' s.';
+    }
+
+    function drawMonths(games) {
+        var by = new Map();
+        games.forEach(function (g) {
+            var d = localDate(g.at);
+            var k = d.getFullYear() * 12 + d.getMonth();
+            if (!by.has(k)) by.set(k, { w: 0, l: 0 });
+            by.get(k)[g.result === 'W' ? 'w' : 'l']++;
+        });
+        var keys = Array.from(by.keys());
+        var k0 = Math.min.apply(null, keys), k1 = Math.max.apply(null, keys);
+        var startYear = Math.floor(k0 / 12), endYear = Math.floor(k1 / 12);
+        k0 = startYear * 12; k1 = endYear * 12 + 11;
+        var n = k1 - k0 + 1;
+        var maxN = Math.max.apply(null, Array.from(by.values()).map(function (v) { return v.w + v.l; }));
+        var step = maxN > 100 ? 50 : maxN > 40 ? 20 : 10;
+        var top = Math.ceil(maxN / step) * step;
+        var W = 960, H = 220, padL = 30, padB = 22, padT = 8;
+        var cw = (W - padL) / n;
+        var bw = Math.max(2, cw - 2);
+        var y = function (v) { return padT + (H - padT - padB) * (1 - v / top); };
+        var NS = 'http://www.w3.org/2000/svg';
+        var svg = document.createElementNS(NS, 'svg');
+        svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+        svg.setAttribute('role', 'img');
+        svg.setAttribute('aria-label', 'Games per month from ' + startYear + ' to ' + endYear + ', split by who won. The By year list below has the same numbers.');
+        function add(parent, tag, attrs) {
+            var e = document.createElementNS(NS, tag);
+            Object.keys(attrs).forEach(function (a) { e.setAttribute(a, attrs[a]); });
+            parent.appendChild(e);
+            return e;
+        }
+        var grid = add(svg, 'g', { 'class': 'grid' });
+        var axis = add(svg, 'g', { 'class': 'axis' });
+        for (var v = 0; v <= top; v += step) {
+            add(grid, 'line', { x1: padL, x2: W, y1: y(v), y2: y(v) });
+            var t = add(axis, 'text', { x: padL - 6, y: y(v) + 4, 'text-anchor': 'end' });
+            t.textContent = v;
+        }
+        for (var yr = startYear; yr <= endYear; yr++) {
+            var x = padL + (yr * 12 - k0) * cw;
+            var tx = add(axis, 'text', { x: x + 2, y: H - 6 });
+            tx.textContent = yr;
+            if (yr > startYear) add(grid, 'line', { x1: x, x2: x, y1: padT, y2: H - padB });
+        }
+        by.forEach(function (c, k) {
+            var x = padL + (k - k0) * cw + (cw - bw) / 2;
+            var g = add(svg, 'g', { 'class': 'col' });
+            var base = y(0);
+            if (c.w) {
+                var hw = base - y(c.w);
+                add(g, 'rect', { 'class': 'w', x: x, y: base - hw, width: bw, height: Math.max(1, hw - (c.l ? 1 : 0)), rx: Math.min(2, bw / 2) });
+            }
+            if (c.l) {
+                var hl = y(c.w) - y(c.w + c.l);
+                add(g, 'rect', { 'class': 'l', x: x, y: y(c.w + c.l), width: bw, height: Math.max(1, hl - (c.w ? 1 : 0)), rx: Math.min(2, bw / 2) });
+            }
+            var label = MONTHS[k % 12] + ' ' + Math.floor(k / 12);
+            var hit = add(svg, 'rect', { 'class': 'hit', x: padL + (k - k0) * cw, y: padT, width: cw, height: H - padT - padB });
+            hit.setAttribute('data-tip', '<b>' + label + '</b><br>' + (c.w + c.l) + ' games · I won ' + c.w + ', Teo won ' + c.l);
+        });
+        document.getElementById('months').appendChild(svg);
+    }
+
+    function drawMatchups(games, myChars, teoChars) {
+        var mine = myChars.filter(function (r) { return r.w + r.l >= 5; }).map(function (r) { return r.key; });
+        var his = teoChars.filter(function (r) { return r.w + r.l >= 5; }).map(function (r) { return r.key; });
+        var cell = new Map();
+        games.forEach(function (g) {
+            var k = g.me + '|' + g.teo;
+            if (!cell.has(k)) cell.set(k, { w: 0, l: 0 });
+            cell.get(k)[g.result === 'W' ? 'w' : 'l']++;
+        });
+        // Diverging tint: orange (Teo ahead) - light grey (even) - teal (me ahead); strength grows with the lead
+        // and with how many games back it up, so one-game cells stay pale.
+        function tint(w, l) {
+            var p = w / (w + l), n = w + l;
+            var lead = Math.abs(p - 0.5) * 2 * Math.min(1, n / 8);
+            var to = p >= 0.5 ? [143, 208, 201] : [246, 180, 142];
+            var mid = [238, 240, 243];
+            var c = mid.map(function (m, i) { return Math.round(m + (to[i] - m) * lead); });
+            return 'rgb(' + c.join(',') + ')';
+        }
+        var table = document.getElementById('mu');
+        var thead = el('thead'), hr = el('tr');
+        var corner = el('th'); corner.innerHTML = '<span style="font-size:11px">Me ↓ · Teo →</span>';
+        hr.appendChild(corner);
+        his.forEach(function (c) {
+            var th = el('th'); th.scope = 'col';
+            var img = el('img'); img.src = portrait(c); img.alt = ''; img.width = 26; img.height = 36;
+            th.appendChild(img);
+            th.appendChild(document.createTextNode(c));
+            hr.appendChild(th);
+        });
+        thead.appendChild(hr);
+        table.appendChild(thead);
+        var tb = el('tbody');
+        mine.forEach(function (m) {
+            var tr = el('tr');
+            var th = el('th'); th.scope = 'row';
+            var img = el('img'); img.src = portrait(m); img.alt = ''; img.width = 26; img.height = 36;
+            th.appendChild(img);
+            th.appendChild(document.createTextNode(m));
+            tr.appendChild(th);
+            his.forEach(function (t) {
+                var c = cell.get(m + '|' + t);
+                var td = el('td');
+                if (!c) { td.className = 'none'; td.textContent = '–'; td.setAttribute('aria-label', 'no games'); }
+                else {
+                    td.style.background = tint(c.w, c.l);
+                    td.textContent = rec(c.w, c.l);
+                    td.appendChild(el('small', '', pct(c.w, c.l) + '%'));
+                    td.tabIndex = 0;
+                    td.setAttribute('data-tip', '<b>' + esc(m) + ' vs ' + esc(t) + '</b><br>' + (c.w + c.l) + ' games · I won ' + c.w + ', Teo won ' + c.l);
+                }
+                tr.appendChild(td);
+            });
+            tb.appendChild(tr);
+        });
+        table.appendChild(tb);
+    }
+
+    fetch('data/rival-teo.json', { cache: 'no-cache' })
+        .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+        .then(function (d) { render(d.games); })
+        .catch(function () {
+            document.querySelector('.rv-lede').textContent = 'The rivalry data couldn’t be loaded. Try refreshing the page.';
+        });
+})();
+</script>
+</body>
+</html>
