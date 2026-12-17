@@ -226,3 +226,4 @@ reached from the homepage and Projects).
 - A1 (Dec 15): Games page totals on desktop and tablet: four even columns, so the two overall totals and six platforms make two full rows instead of leaving 3DS and Wii U alone on a second row. Phones unchanged (two columns). Branch `a1/22-polish-games-totals-grid`.
 - A1 (Dec 15): Frog Game page: "Projects" in the nav gets an outlined teal pill (the section the game belongs to), so the nav shows where you are; the filled pill stays for the page you're on. Style is in site.css (`aria-current="true"`) for any future sub-page. Branch `a1/22-polish-froggame-nav-section`.
 
+- A1 (Dec 17): Phone nav: all six links (Home ... Speedruns) fit on one row from 360px wide, instead of "Speedruns" dropping to a second row; the header is 87px tall instead of 124px. Slightly tighter pills (0.86rem text). Desktop unchanged; very narrow screens still wrap. Branch `a1/22-polish-phone-nav-one-row`.
