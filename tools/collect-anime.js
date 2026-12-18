@@ -34,8 +34,12 @@ function year(s) {
 }
 
 // MAL serves a 192x272 cover; drop the cache-buster query.
+// The list gives a 192x272 thumbnail (".../r/192x272/images/anime/13/77968.jpg"). Use the large cover instead
+// (".../images/anime/13/77968l.jpg", 318x450 or bigger), the one MyAnimeList shows on its own pages, so posters stay sharp.
 function cover(s) {
-    return (s || '').replace(/\?.*$/, '') || null;
+    s = (s || '').replace(/\?.*$/, '');
+    if (!s) return null;
+    return s.replace(/\/r\/\d+x\d+\//, '/').replace(/(\/images\/anime\/\d+\/\d+)\.(jpg|webp)$/, '$1l.$2');
 }
 
 async function main() {
