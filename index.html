@@ -119,17 +119,6 @@
             .interests { grid-template-columns: repeat(2, 1fr); }
             .interest:last-child:nth-child(odd) { grid-column: 1 / -1; }
         }
-        /* Phones keep two cards per row with slightly smaller type (an odd last card spans the row), so the cards take half the scrolling;
-           only very narrow screens (under 360px) fall back to one card per row. */
-        @media (max-width: 520px) {
-            .interests { gap: 0.75rem; }
-            .interest { padding: 0.9rem 0.85rem 1rem; }
-            .interest h3 { font-size: 1.05rem; }
-            .interest p { font-size: 0.9rem; line-height: 1.5; }
-            .interest .stat { font-size: 1.15rem; line-height: 1.3; }
-            .interest .more, .photo-links { font-size: 0.92rem; }
-            .photo-links { flex-wrap: wrap; gap: 0.2rem 0.9rem; }
-        }
         @media (max-width: 359px) { .interests { grid-template-columns: 1fr; } }
         .interest {
             display: flex;
@@ -149,10 +138,23 @@
             font-size: 1.5rem;
             color: var(--accent);
             margin: 0 0 0.25rem;
+            white-space: nowrap;
         }
         /* The card's link sits on the bottom edge, so the links line up across a row of cards. */
         .interest .more { display: inline-block; margin-top: auto; padding-top: 0.6rem; font-weight: 600; color: var(--accent); }
         .photo-links { display: flex; gap: 1rem; margin-top: auto; padding-top: 0.6rem; font-weight: 600; }
+        /* Phones keep two cards per row with slightly smaller type (an odd last card spans the row), so the cards take half the scrolling.
+           This block comes after the base card rules so it wins (it used to sit above them and was overridden);
+           only very narrow screens (under 360px) fall back to one card per row. */
+        @media (max-width: 520px) {
+            .interests { gap: 0.75rem; }
+            .interest { padding: 0.9rem 0.85rem 1rem; }
+            .interest h3 { font-size: 1.05rem; }
+            .interest p { font-size: 0.9rem; line-height: 1.5; }
+            .interest .stat { font-size: 1.15rem; line-height: 1.3; }
+            .interest .more, .photo-links { font-size: 0.92rem; }
+            .photo-links { flex-wrap: wrap; gap: 0.2rem 0.9rem; }
+        }
 
         .contact { padding: 1.5rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; }
         .contact h2 { margin-bottom: 0.2rem; }
