@@ -41,6 +41,8 @@
             font-size: 15px;
         }
         .control-search { flex: 1 1 240px; }
+        /* Phones: search and Sort by share one row, like the Games page */
+        @media (max-width: 640px) { .control-search { flex: 1 1 110px; min-width: 0; } }
         .controls input,
         .controls select {
             width: 100%;
