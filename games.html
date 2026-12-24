@@ -393,6 +393,26 @@
         @media (prefers-reduced-motion: reduce) {
             .chip > span { transition: none; }
         }
+        /* Phones: the platforms are one row you swipe sideways (they took four rows). It runs to the screen edges, so a chip
+           is cut off at the side to show there are more. The padding leaves room for the focus ring. */
+        @media (max-width: 640px) {
+            .chips {
+                flex-wrap: nowrap;
+                overflow-x: auto;
+                margin: -6px -1.25rem 0;
+                padding: 6px 1.25rem;
+                scroll-padding: 0 1.25rem;
+            }
+            .chip { flex: none; }
+            /* The invisible checkbox covers its whole chip, not one corner of it */
+            .chip input { inset: 0; width: 100%; height: 100%; margin: 0; pointer-events: none; }
+            .chip > span { white-space: nowrap; }
+        }
+        /* Touch screens swipe, so no scrollbar there; a mouse in a narrow window keeps it. */
+        @media (max-width: 640px) and (pointer: coarse) {
+            .chips { scrollbar-width: none; }
+            .chips::-webkit-scrollbar { display: none; }
+        }
 
         .hours {
             text-align: right;
@@ -1045,6 +1065,10 @@
 
         els.search.addEventListener('input', update);
         els.platform.addEventListener('change', onPlatformChange);
+        // Phones: the chips are one sideways row, so bring a cut-off chip fully into view when it's tapped or tabbed to.
+        els.platform.addEventListener('focusin', function (e) {
+            e.target.closest('.chip').scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'instant' });
+        });
         els.sort.addEventListener('change', update);
         els.more.addEventListener('click', function (e) {
             if (e.target !== els.more.firstChild) return;
