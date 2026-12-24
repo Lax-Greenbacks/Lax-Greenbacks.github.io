@@ -60,6 +60,14 @@
         .game-input .btn { cursor: pointer; font: inherit; font-weight: 600; }
         .visually-hidden { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 
+        /* Wide screens: the scene on the left, its text and the command box beside it, so the command box
+           is on screen without scrolling (the game is timed). Narrower screens stack them. */
+        @media (min-width: 900px) {
+            .game { max-width: none; display: grid; grid-template-columns: minmax(0, 1fr) 20rem; }
+            .game-bar { grid-column: 1 / -1; }
+            .game-body { padding: 1.25rem; border-left: 1px solid var(--line); }
+        }
+
         @media (max-width: 640px) {
             .game-bar { flex-direction: column; align-items: flex-start; gap: 0.2rem; }
         }
