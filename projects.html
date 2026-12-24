@@ -27,7 +27,7 @@
     <style>
         /* Projects page only */
 
-        .projects { grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); margin-bottom: 1.1rem; }
+        .projects { grid-template-columns: repeat(var(--cols, 1), minmax(0, 1fr)); margin-bottom: 1.1rem; }
         .project { display: flex; flex-direction: column; overflow: hidden; }
         .project-img {
             display: block;
@@ -43,6 +43,20 @@
         .project-body .tags { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-bottom: 0.75rem; }
         .project-body p { color: var(--muted); }
         .project-links { margin-top: auto; display: flex; flex-wrap: wrap; gap: 0.4rem 1.1rem; font-weight: 600; }
+        /* Three per row on desktop, two on tablets, one on phones. If the last card would sit alone on its row, it turns
+           sideways and fills the row, with its picture as wide as the column above it. */
+        @media (min-width: 660px) and (max-width: 979.98px) {
+            .projects { --cols: 2; }
+            .project:last-child:nth-child(2n+1) { grid-column: 1 / -1; flex-direction: row; }
+            .project:last-child:nth-child(2n+1) .project-img { flex: none; width: calc((100% - 1.1rem) / 2); border-bottom: 0; border-right: 1px solid var(--line); }
+            .project:last-child:nth-child(2n+1) .project-body { justify-content: center; }
+        }
+        @media (min-width: 980px) {
+            .projects { --cols: 3; }
+            .project:last-child:nth-child(3n+1) { grid-column: 1 / -1; flex-direction: row; }
+            .project:last-child:nth-child(3n+1) .project-img { flex: none; width: calc((100% - 2.2rem) / 3); border-bottom: 0; border-right: 1px solid var(--line); }
+            .project:last-child:nth-child(3n+1) .project-body { justify-content: center; }
+        }
 
         .minis { margin-bottom: 3.25rem; }
         .mini { padding: 1rem 1.2rem; }
