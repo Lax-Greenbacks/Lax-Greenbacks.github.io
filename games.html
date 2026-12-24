@@ -481,6 +481,9 @@
             margin: 32px 16px;
         }
 
+        .show-all { text-align: center; margin: 16px 0 0; }
+        .show-all .btn { font: inherit; font-weight: 700; cursor: pointer; }
+
         .footnote {
             font-size: 0.85rem;
             color: var(--muted);
@@ -554,6 +557,7 @@
     <p id="game-count" class="count" aria-live="polite"></p>
 
     <ul id="games" class="games"></ul>
+    <p id="games-more" class="show-all" hidden><button type="button" class="btn btn--ghost"></button></p>
     <p id="games-empty" class="empty" hidden>No games match that search.</p>
 
     <p class="footnote">Games under 2 hours (all platforms added together) aren't counted.
@@ -592,6 +596,7 @@
         sort: document.getElementById('game-sort'),
         count: document.getElementById('game-count'),
         list: document.getElementById('games'),
+        more: document.getElementById('games-more'),
         empty: document.getElementById('games-empty')
     };
 
@@ -993,6 +998,12 @@
             update();
         }
 
+        // A long list starts with its first 100 rows and a "Show all" button under them. Search, platforms and
+        // sorting always work on every game; once "Show all" is pressed the page stays that way.
+        var FIRST = 100;
+        var showAll = false;
+        var firstCut = null; // first matching row held back
+
         function update() {
             var q = els.search.value.trim().toLowerCase();
             var platforms = pickedPlatforms();
@@ -1014,23 +1025,34 @@
                 li._hoursEl.textContent = fmtHours(h) + (!platforms.length && h !== null && !g.hoursComplete ? '+' : '');
                 li._hoursEl.title = platforms.length && g.platforms.length > on.length ? 'Hours on ' + platformNames(on) + ' (' + fmtHours(g.hours) + ' in all)' : '';
             });
-            var shown = 0;
+            var matches = 0;
             sorted.forEach(function (li) {
                 var match = (!q || li._search.indexOf(q) !== -1) &&
                     (!platforms.length || li._game.platforms.some(function (id) { return platforms.indexOf(id) !== -1; }));
-                li.hidden = !match;
-                if (match) shown++;
+                if (match && ++matches === FIRST + 1) firstCut = li;
+                li.hidden = !match || (!showAll && matches > FIRST);
                 els.list.appendChild(li);
             });
             var total = items.length;
-            els.count.textContent = shown === total ? total + (total === 1 ? ' game' : ' games')
-                : 'Showing ' + shown + ' of ' + total + ' games';
-            els.empty.hidden = shown !== 0;
+            var cut = !showAll && matches > FIRST;
+            els.count.textContent = (matches === total ? total + (total === 1 ? ' game' : ' games')
+                : matches + ' of ' + total + ' games') + (cut ? ', showing the first ' + FIRST : '');
+            els.more.hidden = !cut;
+            if (cut) els.more.firstChild.textContent = 'Show all ' + matches + ' games';
+            els.empty.hidden = matches !== 0;
         }
 
         els.search.addEventListener('input', update);
         els.platform.addEventListener('change', onPlatformChange);
         els.sort.addEventListener('change', update);
+        els.more.addEventListener('click', function (e) {
+            if (e.target !== els.more.firstChild) return;
+            var next = firstCut;
+            showAll = true;
+            update();
+            // The button is gone: keep keyboard focus where the list carries on, without moving the page.
+            next.querySelector('summary').focus({ preventScroll: true });
+        });
         update();
     }
 
