@@ -35,9 +35,9 @@
         .page-logo { width: 220px; height: auto; }
 
         .search { padding: 1rem 1.25rem; margin-bottom: 1.25rem; }
-        .search-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 16rem); gap: 0.75rem 1rem; align-items: end; }
+        .search-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 16rem) auto; gap: 0.75rem 1rem; align-items: end; }
         .field-label { display: block; font-weight: 700; color: var(--charcoal); margin-bottom: 0.4rem; }
-        .search input {
+        .search input, .search select {
             width: 100%;
             height: 3.15rem; /* same as the character button, so the boxes and their labels line up */
             padding: 0.6rem 0.9rem;
@@ -47,7 +47,7 @@
             border: 2px solid var(--line-strong);
             border-radius: 8px;
         }
-        .search input:focus { outline: 3px solid var(--accent); outline-offset: 1px; border-color: var(--accent); }
+        .search input:focus, .search select:focus { outline: 3px solid var(--accent); outline-offset: 1px; border-color: var(--accent); }
 
         /* Character picker: a button that opens a listbox of portraits */
         .char-picker { position: relative; }
@@ -200,7 +200,11 @@
         .video-play::after { content: ""; position: absolute; left: 27px; top: 14px; border-style: solid; border-width: 10px 0 10px 17px; border-color: transparent transparent transparent #fff; }
         .video-note { position: absolute; right: 8px; bottom: 8px; padding: 2px 8px; border-radius: 4px; background: rgba(15, 23, 42, .8); color: #fff; font-size: .8rem; }
         @media (max-width: 640px) {
-            .search-row { grid-template-columns: 1fr; }
+            .search-row { grid-template-columns: minmax(0, 1fr); }
+            /* The character picker keeps the full width (long names); Sort by is one short row under it */
+            .field-sort { display: flex; align-items: center; gap: 0.75rem; }
+            .field-sort .field-label { margin: 0; }
+            .field-sort select { width: auto; }
             .page-intro { grid-template-columns: 1fr; gap: 0.75rem; }
             .page-logo { width: 160px; grid-row: 1; justify-self: start; }
 
@@ -390,6 +394,13 @@
                 </button>
                 <ul id="char-list" class="char-list" role="listbox" tabindex="-1" aria-labelledby="char-label" hidden></ul>
             </div>
+        </div>
+        <div class="field field-sort">
+            <label class="field-label" for="melee-sort">Sort by</label>
+            <select id="melee-sort">
+                <option value="old">Oldest</option>
+                <option value="new">Newest</option>
+            </select>
         </div>
     </div>
     <p id="melee-count" class="search-count" aria-live="polite"></p>
@@ -722,6 +733,16 @@
         empty.hidden = shown !== 0;
         table.hidden = shown === 0;
     }
+
+    // ---------- Sorting ----------
+    // The data is oldest first, so newest first is the same rows in reverse.
+    var sort = document.getElementById('melee-sort');
+    function reorder() {
+        (sort.value === 'new' ? rows.slice().reverse() : rows).forEach(function (row) { tbody.appendChild(row); });
+    }
+    sort.addEventListener('change', reorder);
+    // The browser may bring back an earlier pick when returning to the page.
+    if (sort.value === 'new') reorder();
 
     input.addEventListener('input', update);
     update();
