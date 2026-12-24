@@ -205,9 +205,10 @@ a:hover { color: var(--accent-dark); }
 :root[data-theme="dark"] .theme-toggle .sun { display: block; }
 
 @media (max-width: 640px) {
-    .theme-item { margin-left: 0.2rem; }
-    .site-nav { justify-content: center; padding: 0.6rem 0.4rem 0.5rem; }
-    .site-nav ul { justify-content: center; gap: 0; }
+    .site-nav { position: relative; justify-content: center; padding: 0.6rem 0.4rem 0.5rem; }
+    /* The light/dark button sits in the top right corner, level with the name, so it doesn't push the links onto a second row */
+    .theme-item { position: absolute; top: 0.45rem; right: 0.75rem; margin: 0; }
+    .site-nav ul { flex-basis: 100%; justify-content: center; gap: 0; }
     /* Six links fit on one row from 360px wide, so the header stays one line shorter on phones */
     .site-nav li a { padding: 0.4rem 0.36rem; font-size: 0.86rem; }
     main { padding-top: 1.75rem; }
