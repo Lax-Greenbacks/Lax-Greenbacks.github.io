@@ -212,29 +212,42 @@
                 overflow: hidden;
                 clip: rect(0 0 0 0);
             }
-            #melee, #melee tbody, #melee tr, #melee td { display: block; width: auto; }
+            #melee, #melee tbody, #melee td { display: block; width: auto; }
+            /* Compact card, three lines: opponent + result / characters / tournament + date (muted).
+               About half the height of one labelled line per field, so the 134 sets scroll in half the distance. */
             #melee tbody tr {
-                margin: 0 0 0.75rem;
-                padding: 0.5rem 0.9rem;
+                display: grid;
+                grid-template-columns: minmax(0, 1fr) auto;
+                grid-template-areas: "opp res" "chars chars" "event date";
+                align-items: center;
+                gap: 0.3rem 0.75rem;
+                margin: 0 0 0.6rem;
+                padding: 0.65rem 0.9rem 0.7rem;
                 background: var(--surface);
                 border: 1px solid var(--line);
                 border-radius: var(--radius);
                 box-shadow: var(--shadow);
             }
+            #melee tbody tr[hidden] { display: none; }
             #melee tbody tr:nth-child(even) { background: var(--surface); }
-            #melee td {
-                border: 0;
-                padding: 0.25rem 0;
-                display: flex;
-                flex-wrap: wrap;
-                align-items: center;
-                gap: 4px 12px;
-            }
+            #melee td { position: relative; border: 0; padding: 0; min-width: 0; }
+            #melee td:nth-child(1) { grid-area: opp; font-weight: 700; font-size: 1.05rem; overflow-wrap: anywhere; }
+            #melee td:nth-child(2) { grid-area: chars; }
+            #melee td:nth-child(3) { grid-area: event; }
+            #melee td:nth-child(4) { grid-area: date; white-space: nowrap; align-self: start; }
+            #melee td:nth-child(5) { grid-area: res; justify-self: end; }
+            #melee td:nth-child(3), #melee td:nth-child(4) { font-size: 0.88rem; color: var(--muted); }
+            #melee .char { margin: 1px 12px 1px 0; }
+            /* The field names ("Opponent", "Date"...) are still read out by screen readers, just not shown. */
             #melee td::before {
-                content: attr(data-label);
-                flex: 0 0 6.5em;
-                font-weight: 700;
-                color: var(--charcoal);
+                content: attr(data-label) ": ";
+                position: absolute;
+                width: 1px;
+                height: 1px;
+                overflow: hidden;
+                clip: rect(0 0 0 0);
+                clip-path: inset(50%);
+                white-space: nowrap;
             }
         }
         .videos { margin-bottom: 1.5rem; }

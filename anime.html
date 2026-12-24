@@ -139,6 +139,16 @@
         }
         .title-card a:hover h2 { color: var(--accent); }
         .meta { font-size: 13px; color: var(--muted); margin: 0; }
+        /* Phones: three posters per row (like most poster apps) instead of two large ones, so the 51 titles take about
+           half the scrolling. Screens under 360px get two (they used to drop to one huge poster per row). */
+        @media (max-width: 520px) {
+            .anime { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px 10px; }
+            .poster { border-radius: 8px; }
+            .title-card h2 { font-size: 13px; margin-top: 6px; overflow-wrap: break-word; }
+            .meta { font-size: 12px; }
+            .fav { top: 5px; left: 5px; padding: 1px 6px; font-size: 11px; }
+        }
+        @media (max-width: 359px) { .anime { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
         .empty, .notice { color: var(--muted); }
         .source { font-size: 13px; color: var(--muted); margin-top: 2rem; }
@@ -146,7 +156,7 @@
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
-<header class="site-header">
+<header class="site-header" id="top">
     <nav class="site-nav" aria-label="Main">
         <a class="site-brand" href="index.html"><img src="redhead.png" alt="" width="26" height="26">Myles Barrett</a>
         <ul>
@@ -197,7 +207,7 @@
 
 <footer class="site-footer">
     <div class="wrap">
-        <p>© Myles Barrett</p>
+        <p>© Myles Barrett <span aria-hidden="true">·</span> <a href="#top">Back to top ↑</a></p>
         <ul>
             <li><a href="https://www.instagram.com/myles.barrett/">Instagram</a></li>
             <li><a href="https://www.flickr.com/people/139442410@N05/">Flickr</a></li>

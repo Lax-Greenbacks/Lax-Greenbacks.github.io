@@ -208,7 +208,8 @@ a:hover { color: var(--accent-dark); }
     .theme-item { margin-left: 0.2rem; }
     .site-nav { justify-content: center; padding: 0.6rem 0.4rem 0.5rem; }
     .site-nav ul { justify-content: center; gap: 0; }
-    .site-nav li a { padding: 0.4rem 0.5rem; font-size: 0.9rem; }
+    /* Six links fit on one row from 360px wide, so the header stays one line shorter on phones */
+    .site-nav li a { padding: 0.4rem 0.36rem; font-size: 0.86rem; }
     main { padding-top: 1.75rem; }
 }
 
