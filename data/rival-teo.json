@@ -539,6 +539,23 @@
     {"at": "2026-05-13T04:19:51", "me": "Captain Falcon", "teo": "Captain Falcon", "stage": "Dream Land", "colors": [3, 4], "result": "W", "stocks": [1, 0], "secs": 178},
     {"at": "2026-05-13T04:23:06", "me": "Ganondorf", "teo": "Captain Falcon", "stage": "Final Destination", "colors": [2, 4], "result": "Q", "stocks": [4, 4], "secs": 2},
     {"at": "2026-05-13T04:23:16", "me": "Ganondorf", "teo": "Ganondorf", "stage": "Yoshi's Story", "colors": [0, 2], "result": "W", "stocks": [1, 0], "secs": 186},
-    {"at": "2026-05-13T04:26:38", "me": "Young Link", "teo": "Ganondorf", "stage": "Yoshi's Story", "colors": [4, 2], "result": "L", "stocks": [0, 1], "secs": 237}
+    {"at": "2026-05-13T04:26:38", "me": "Young Link", "teo": "Ganondorf", "stage": "Yoshi's Story", "colors": [4, 2], "result": "L", "stocks": [0, 1], "secs": 237},
+    {"at": "2026-12-27T06:12:32", "me": "Samus", "teo": "Fox", "stage": "Fountain of Dreams", "colors": [3, 2], "result": "W", "stocks": [2, 0], "secs": 133},
+    {"at": "2026-12-27T06:14:52", "me": "Samus", "teo": "Fox", "stage": "Final Destination", "colors": [3, 2], "result": "L", "stocks": [0, 1], "secs": 158},
+    {"at": "2026-12-27T06:17:36", "me": "Samus", "teo": "Fox", "stage": "Battlefield", "colors": [3, 2], "result": "W", "stocks": [1, 0], "secs": 292},
+    {"at": "2026-12-27T06:22:36", "me": "Samus", "teo": "Fox", "stage": "Pokémon Stadium", "colors": [3, 2], "result": "L", "stocks": [0, 1], "secs": 218},
+    {"at": "2026-12-27T06:26:23", "me": "Samus", "teo": "Fox", "stage": "Final Destination", "colors": [3, 2], "result": "L", "stocks": [0, 1], "secs": 271},
+    {"at": "2026-12-27T06:31:06", "me": "Samus", "teo": "Fox", "stage": "Dream Land", "colors": [3, 2], "result": "W", "stocks": [1, 0], "secs": 263},
+    {"at": "2026-12-27T06:35:35", "me": "Captain Falcon", "teo": "Fox", "stage": "Battlefield", "colors": [3, 2], "result": "L", "stocks": [0, 1], "secs": 244},
+    {"at": "2026-12-27T06:40:03", "me": "Captain Falcon", "teo": "Captain Falcon", "stage": "Pokémon Stadium", "colors": [3, 4], "result": "W", "stocks": [2, 0], "secs": 178},
+    {"at": "2026-12-27T06:43:13", "me": "Young Link", "teo": "Ganondorf", "stage": "Yoshi's Story", "colors": [4, 2], "result": "W", "stocks": [1, 0], "secs": 176},
+    {"at": "2026-12-27T06:46:18", "me": "Young Link", "teo": "Roy", "stage": "Fountain of Dreams", "colors": [4, 2], "result": "L", "stocks": [0, 2], "secs": 159},
+    {"at": "2026-12-27T06:49:08", "me": "Young Link", "teo": "Roy", "stage": "Fountain of Dreams", "colors": [4, 2], "result": "L", "stocks": [0, 1], "secs": 217},
+    {"at": "2026-12-27T06:53:02", "me": "Young Link", "teo": "Fox", "stage": "Yoshi's Story", "colors": [4, 2], "result": "L", "stocks": [0, 3], "secs": 117},
+    {"at": "2026-12-27T06:55:15", "me": "Sheik", "teo": "Fox", "stage": "Yoshi's Story", "colors": [3, 2], "result": "W", "stocks": [1, 0], "secs": 180},
+    {"at": "2026-12-27T06:58:24", "me": "Sheik", "teo": "Fox", "stage": "Final Destination", "colors": [3, 2], "result": "L", "stocks": [0, 1], "secs": 204},
+    {"at": "2026-12-27T07:02:07", "me": "Samus", "teo": "Fox", "stage": "Dream Land", "colors": [3, 2], "result": "W", "stocks": [1, 0], "secs": 254},
+    {"at": "2026-12-27T07:06:37", "me": "Samus", "teo": "Fox", "stage": "Fountain of Dreams", "colors": [3, 2], "result": "W", "stocks": [2, 0], "secs": 155},
+    {"at": "2026-12-27T07:09:22", "me": "Samus", "teo": "Fox", "stage": "Yoshi's Story", "colors": [3, 2], "result": "L", "stocks": [0, 1], "secs": 156}
   ]
 }
