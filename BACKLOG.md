@@ -1,6 +1,6 @@
 # Site backlog
 
-A1 takes the **first task marked `[ ]` whose page has no open `a1/*` branch**, one task per run.
+WA1 (Website Agent 1, called A1 in the older notes below) takes the **first task marked `[ ]` whose page has no open `wa1/*` branch**.
 Myles reorders, adds, or edits tasks here (on `master`). Notes under a task are instructions for it.
 
 Status: `[ ]` todo · `[~]` branch pushed, waiting on Myles · `[x]` merged
@@ -176,7 +176,7 @@ reached from the homepage and Projects).
 ### 18. [~] Refresh stats on a schedule
 - A1: `tools/collect-all.js` runs each collector whose keys are non-empty (or only the ones named: `node tools/collect-all.js steam xbox`), redacts their output, then regenerates `data/gaming-stats.json` (drops malformed rows, sorts by platform then title so later diffs stay small, refuses to write if a key value is in it) and runs check-titles. A1.md now has the Monday refresh step. First run is included in this branch as its own commit: 438 games, 12,342 h. Branch `a1/18-collect-all`.
 - `tools/collect-all.js` runs whichever collectors have keys, then regenerates `data/gaming-stats.json`.
-- From then on, A1 runs it at the start of the first run each Monday and ships the updated data file on its own `a1/stats-<date>` branch.
+- Every Friday, WA1 runs it, adds new Slippi matches against Teo (`tools/slippi_rival.py --add`), and ships the updated data files on their own `wa1/stats-<date>` branch.
 
 ### 19. [~] Repo hygiene
 - A1: `.gitignore` for `.vs/` and `*.psd`; `.vs/` (8 files) and `Untitled-2.psd` untracked with `git rm --cached` (still on disk here). Branch `a1/19-repo-hygiene`.
