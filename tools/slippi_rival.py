@@ -7,7 +7,11 @@ A replay is UBJSON: {"raw": [events], "metadata": {...}}. From the raw events th
   Game Start (0x36): stage, each port's character and player type
   Post-frame (0x38): stocks and percent per port, frame by frame
   Game End (0x39):   how the game ended, who quit (LRAS), and placings on newer replays
-Usage: python -I tools/slippi_rival.py data/rival-teo.json <out.json> <folder-or-zip> ...
+Usage: python -I tools/slippi_rival.py [--add] data/rival-teo.json <folder-or-zip> ...
+
+--add keeps every game already in the file and only adds new ones. Use it for refreshes: most older replays are
+no longer in the Slippi folder, so a plain run there would drop those games. A plain run rebuilds the file from
+scratch and needs every replay.
 """
 import json
 import os
@@ -208,10 +212,22 @@ def quit_while_behind(g, me, teo):
 
 
 def main():
-    out_path = sys.argv[1]
+    args = sys.argv[1:]
+    add = '--add' in args
+    args = [a for a in args if a != '--add']
+    if len(args) < 2:
+        raise SystemExit('Usage: slippi_rival.py [--add] <out.json> <folder-or-zip> ...')
+    out_path = args[0]
+    for a in args[1:]:
+        if not os.path.exists(a):
+            raise SystemExit('Not found: ' + a)
+    kept = []
+    if add:
+        with open(out_path, encoding='utf-8') as f:
+            kept = json.load(f)['games']
     games = []
     skipped = {'unreadable': 0, 'offline': 0, 'not vs Teo': 0, 'not 1v1': 0}
-    for name, data in sources(sys.argv[2:]):
+    for name, data in sources(args[1:]):
         try:
             g = parse(data)
         except Exception:
@@ -258,6 +274,13 @@ def main():
         })
         if quit:
             games[-1]['quit'] = True
+    if add:
+        have = {g['at'] for g in kept}
+        new = [g for g in games if g['at'] not in have]
+        print('added', len(new), 'new games to', len(kept))
+        if not new:
+            return
+        games = kept + new
     games.sort(key=lambda r: r['at'])
     with open(out_path, 'w', encoding='utf-8', newline='\n') as f:
         f.write('{\n  "_comment": "Every online Slippi game between Myles and Teo, read from Myles\'s replays by tools/slippi_rival.py. result: W = Myles won, L = Teo won, Q = quit before anyone won. quit: true = the loser quit on their last two stocks, so it counts as a loss for them. stocks: [Myles, Teo] left at the end. colors: [Myles, Teo] costume number, 0 = default, in character select order. at: UTC.",\n')
