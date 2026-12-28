@@ -8,7 +8,8 @@
     --surface: #ffffff;     /* cards */
     --surface-2: #eef0f3;   /* light slate panels, footer */
     --line: #e2e5ea;
-    --line-strong: #c9ced6; /* input borders, photo rings */
+    --line-strong: #c9ced6; /* stronger edges, photo rings */
+    --field-line: #808a99;  /* input and select borders, 3.5:1 on cards (AA needs 3:1) */
     --ink: #1b1e24;         /* body text, ~15.6:1 on --bg */
     --muted: #565d6b;       /* secondary text, ~6.2:1 on --bg, 5.8:1 on --surface-2 */
     --charcoal: #161a21;    /* ink: nav, headings (name kept so pages don't change) */
@@ -29,6 +30,7 @@
     --font-head: "Segoe UI Variable Display", "SF Pro Display", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
     --radius: 12px;
     --shadow: 0 1px 2px rgba(16, 24, 40, 0.05), 0 4px 14px rgba(16, 24, 40, 0.06);
+    --shadow-hover: 0 2px 4px rgba(16, 24, 40, 0.05), 0 10px 24px rgba(16, 24, 40, 0.1);
     --shadow-pop: 0 10px 28px rgba(16, 24, 40, 0.16);
     --max: 1040px;
     color-scheme: light;
@@ -42,6 +44,7 @@
     --surface-2: #1d222b;
     --line: #2a303a;
     --line-strong: #3d4451;
+    --field-line: #667282;  /* 3.4:1 or better on cards and fields */
     --ink: #e6e9ee;         /* ~15:1 on --bg */
     --muted: #a2aab7;       /* ~7.9:1 on --bg, 6.8:1 on --surface-2 */
     --charcoal: #f2f4f7;    /* headings */
@@ -57,6 +60,7 @@
     --on-accent: #042f2a;
     --field: #12161c;
     --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 4px 14px rgba(0, 0, 0, 0.35);
+    --shadow-hover: 0 2px 4px rgba(0, 0, 0, 0.4), 0 12px 28px rgba(0, 0, 0, 0.55);
     --shadow-pop: 0 10px 28px rgba(0, 0, 0, 0.55);
     color-scheme: dark;
 }
@@ -204,10 +208,19 @@ a:hover { color: var(--accent-dark); }
 .theme-toggle .sun, :root[data-theme="dark"] .theme-toggle .moon { display: none; }
 :root[data-theme="dark"] .theme-toggle .sun { display: block; }
 
+/* Tablets: slightly tighter links, so the name, links and light/dark button stay on one row */
+@media (min-width: 641px) and (max-width: 800px) {
+    .site-nav { column-gap: 0.5rem; }
+    .site-nav ul { gap: 0; }
+    .site-nav li a { padding: 0.45rem 0.4rem; font-size: 0.9rem; }
+}
 @media (max-width: 640px) {
-    .theme-item { margin-left: 0.2rem; }
-    .site-nav { justify-content: center; padding: 0.6rem 0.4rem 0.5rem; }
-    .site-nav ul { justify-content: center; gap: 0; }
+    .site-nav { position: relative; justify-content: center; padding: 0.6rem 0.4rem 0.5rem; }
+    /* The light/dark button sits in the top right corner, level with the name, so it doesn't push the links onto a second row */
+    .theme-item { position: absolute; top: 0.45rem; right: 0.75rem; margin: 0; }
+    /* Keeps the name clear of that button when the browser's text size is turned up */
+    .site-brand { margin: 0 2.85rem; }
+    .site-nav ul { flex-basis: 100%; justify-content: center; gap: 0; }
     /* Six links fit on one row from 360px wide, so the header stays one line shorter on phones */
     .site-nav li a { padding: 0.4rem 0.36rem; font-size: 0.86rem; }
     main { padding-top: 1.75rem; }
@@ -304,12 +317,12 @@ main { padding: 2.5rem 0 3rem; }
    the lift only moves when motion is OK, the shadow always shows. */
 .card.feature:focus-within, .card.project:focus-within {
     border-color: var(--line-strong);
-    box-shadow: 0 2px 4px rgba(16, 24, 40, 0.05), 0 10px 24px rgba(16, 24, 40, 0.1);
+    box-shadow: var(--shadow-hover);
 }
 @media (hover: hover) {
     .card.feature:hover, .card.project:hover {
         border-color: var(--line-strong);
-        box-shadow: 0 2px 4px rgba(16, 24, 40, 0.05), 0 10px 24px rgba(16, 24, 40, 0.1);
+        box-shadow: var(--shadow-hover);
     }
 }
 

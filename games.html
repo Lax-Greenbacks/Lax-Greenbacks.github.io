@@ -125,13 +125,14 @@
         .controls select {
             box-sizing: border-box;
             width: 100%;
+            height: 50px; /* same for both, so the boxes and their labels line up */
             padding: 9px 12px;
             font: inherit;
             font-weight: normal;
             font-size: 17px;
             color: var(--ink);
             background: var(--field);
-            border: 2px solid var(--line-strong);
+            border: 2px solid var(--field-line);
             border-radius: 8px;
         }
 
@@ -324,7 +325,7 @@
             font-weight: 800;
             border-radius: 5px;
         }
-        .meta-good { background: #2f8a3e; color: #fff; border-color: #2f8a3e; }
+        .meta-good { background: #2c823a; color: #fff; border-color: #2c823a; } /* white on it: 4.8:1 */
         .meta-mixed { background: #f2c94c; color: #3d2f00; border-color: #e3b833; }
         .meta-bad { background: #c9423a; color: #fff; border-color: #c9423a; }
         .meta-link { margin: 0.6rem 0 0.2rem; font-size: 0.92rem; color: var(--muted); }
@@ -391,6 +392,26 @@
         }
         @media (prefers-reduced-motion: reduce) {
             .chip > span { transition: none; }
+        }
+        /* Phones: the platforms are one row you swipe sideways (they took four rows). It runs to the screen edges, so a chip
+           is cut off at the side to show there are more. The padding leaves room for the focus ring. */
+        @media (max-width: 640px) {
+            .chips {
+                flex-wrap: nowrap;
+                overflow-x: auto;
+                margin: -6px -1.25rem 0;
+                padding: 6px 1.25rem;
+                scroll-padding: 0 1.25rem;
+            }
+            .chip { flex: none; }
+            /* The invisible checkbox covers its whole chip, not one corner of it */
+            .chip input { inset: 0; width: 100%; height: 100%; margin: 0; pointer-events: none; }
+            .chip > span { white-space: nowrap; }
+        }
+        /* Touch screens swipe, so no scrollbar there; a mouse in a narrow window keeps it. */
+        @media (max-width: 640px) and (pointer: coarse) {
+            .chips { scrollbar-width: none; }
+            .chips::-webkit-scrollbar { display: none; }
         }
 
         .hours {
@@ -481,6 +502,9 @@
             margin: 32px 16px;
         }
 
+        .show-all { text-align: center; margin: 16px 0 0; }
+        .show-all .btn { font: inherit; font-weight: 700; cursor: pointer; }
+
         .footnote {
             font-size: 0.85rem;
             color: var(--muted);
@@ -554,6 +578,7 @@
     <p id="game-count" class="count" aria-live="polite"></p>
 
     <ul id="games" class="games"></ul>
+    <p id="games-more" class="show-all" hidden><button type="button" class="btn btn--ghost"></button></p>
     <p id="games-empty" class="empty" hidden>No games match that search.</p>
 
     <p class="footnote">Games under 2 hours (all platforms added together) aren't counted.
@@ -592,6 +617,7 @@
         sort: document.getElementById('game-sort'),
         count: document.getElementById('game-count'),
         list: document.getElementById('games'),
+        more: document.getElementById('games-more'),
         empty: document.getElementById('games-empty')
     };
 
@@ -993,6 +1019,12 @@
             update();
         }
 
+        // A long list starts with its first 100 rows and a "Show all" button under them. Search, platforms and
+        // sorting always work on every game; once "Show all" is pressed the page stays that way.
+        var FIRST = 100;
+        var showAll = false;
+        var firstCut = null; // first matching row held back
+
         function update() {
             var q = els.search.value.trim().toLowerCase();
             var platforms = pickedPlatforms();
@@ -1014,23 +1046,38 @@
                 li._hoursEl.textContent = fmtHours(h) + (!platforms.length && h !== null && !g.hoursComplete ? '+' : '');
                 li._hoursEl.title = platforms.length && g.platforms.length > on.length ? 'Hours on ' + platformNames(on) + ' (' + fmtHours(g.hours) + ' in all)' : '';
             });
-            var shown = 0;
+            var matches = 0;
             sorted.forEach(function (li) {
                 var match = (!q || li._search.indexOf(q) !== -1) &&
                     (!platforms.length || li._game.platforms.some(function (id) { return platforms.indexOf(id) !== -1; }));
-                li.hidden = !match;
-                if (match) shown++;
+                if (match && ++matches === FIRST + 1) firstCut = li;
+                li.hidden = !match || (!showAll && matches > FIRST);
                 els.list.appendChild(li);
             });
             var total = items.length;
-            els.count.textContent = shown === total ? total + (total === 1 ? ' game' : ' games')
-                : 'Showing ' + shown + ' of ' + total + ' games';
-            els.empty.hidden = shown !== 0;
+            var cut = !showAll && matches > FIRST;
+            els.count.textContent = (matches === total ? total + (total === 1 ? ' game' : ' games')
+                : matches + ' of ' + total + ' games') + (cut ? ', showing the first ' + FIRST : '');
+            els.more.hidden = !cut;
+            if (cut) els.more.firstChild.textContent = 'Show all ' + matches + ' games';
+            els.empty.hidden = matches !== 0;
         }
 
         els.search.addEventListener('input', update);
         els.platform.addEventListener('change', onPlatformChange);
+        // Phones: the chips are one sideways row, so bring a cut-off chip fully into view when it's tapped or tabbed to.
+        els.platform.addEventListener('focusin', function (e) {
+            e.target.closest('.chip').scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'instant' });
+        });
         els.sort.addEventListener('change', update);
+        els.more.addEventListener('click', function (e) {
+            if (e.target !== els.more.firstChild) return;
+            var next = firstCut;
+            showAll = true;
+            update();
+            // The button is gone: keep keyboard focus where the list carries on, without moving the page.
+            next.querySelector('summary').focus({ preventScroll: true });
+        });
         update();
     }
 
