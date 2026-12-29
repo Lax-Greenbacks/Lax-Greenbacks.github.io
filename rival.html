@@ -44,6 +44,25 @@
         .rv h2 { margin: 0 0 4px; font-size: 1.25rem; }
         .rv .sub { margin: 0 0 16px; color: var(--muted); font-size: 14px; }
 
+        /* Jump links to each section; they wrap onto a second row on phones, so all five are always in view */
+        .jump { margin: 0 0 20px; }
+        .jump ul { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+        .jump a {
+            display: block;
+            padding: 0.35rem 0.85rem;
+            border: 1px solid var(--field-line);
+            border-radius: 999px;
+            background: var(--surface);
+            color: var(--ink);
+            font-size: 14px;
+            font-weight: 600;
+            text-decoration: none;
+            white-space: nowrap;
+        }
+        .jump a:hover { border-color: var(--accent); color: var(--accent); }
+        .rv section[id] { scroll-margin-top: 14px; }
+        @media (max-width: 480px) { .jump a { padding: 0.45rem 0.85rem; } }
+
         /* Head-to-head */
         .h2h {
             display: grid;
@@ -219,6 +238,16 @@
 <h1>Rivalry: Teo</h1>
 <p class="rv-lede">Every online Slippi game between me and Teo, read from my replays. <span id="span-text"></span></p>
 
+<nav class="jump" aria-label="On this page">
+    <ul>
+        <li><a href="#over-time">Over time</a></li>
+        <li><a href="#characters">Characters</a></li>
+        <li><a href="#matchups">Matchups</a></li>
+        <li><a href="#by-stage">Stages</a></li>
+        <li><a href="#recent-games">Recent games</a></li>
+    </ul>
+</nav>
+
 <section class="card" aria-labelledby="h2h-title">
     <h2 id="h2h-title" class="visually-hidden-h">Head to head</h2>
     <div class="h2h">
@@ -242,7 +271,7 @@
     <ul class="tiles" id="tiles"></ul>
 </section>
 
-<section class="card" aria-labelledby="time-title">
+<section class="card" id="over-time" aria-labelledby="time-title">
     <h2 id="time-title">Over time</h2>
     <p class="sub">Games each month, split by who won.</p>
     <ul class="legend"><li><i class="k-me"></i>Myles won</li><li><i class="k-teo"></i>Teo won</li></ul>
@@ -251,7 +280,7 @@
     <ul class="rows" id="years"></ul>
 </section>
 
-<section class="card" aria-labelledby="chars-title">
+<section class="card" id="characters" aria-labelledby="chars-title">
     <h2 id="chars-title">Characters</h2>
     <p class="sub">Who we picked and how it went. Records are my wins–Teo’s wins; bar length is games played.</p>
     <ul class="legend"><li><i class="k-me"></i>Myles won</li><li><i class="k-teo"></i>Teo won</li></ul>
@@ -261,21 +290,21 @@
     </div>
 </section>
 
-<section class="card" aria-labelledby="mu-title">
+<section class="card" id="matchups" aria-labelledby="mu-title">
     <h2 id="mu-title">Matchups</h2>
     <p class="sub">My record in each matchup, my character down the side and Teo's across the top. My characters with at least 7 games, Teo's with at least 5.</p>
     <div class="grid-wrap"><table class="mu" id="mu"></table></div>
     <div class="scale" aria-hidden="true"><span>Teo wins more</span><span class="ramp"></span><span>I win more</span></div>
 </section>
 
-<section class="card" aria-labelledby="stage-title">
+<section class="card" id="by-stage" aria-labelledby="stage-title">
     <h2 id="stage-title">Stages</h2>
     <p class="sub">My record on each stage. Bar length is games played.</p>
     <ul class="legend"><li><i class="k-me"></i>Myles won</li><li><i class="k-teo"></i>Teo won</li></ul>
     <ul class="rows" id="stages"></ul>
 </section>
 
-<section class="card" aria-labelledby="recent-title">
+<section class="card" id="recent-games" aria-labelledby="recent-title">
     <h2 id="recent-title">Recent games</h2>
     <p class="sub">The last 15 finished games.</p>
     <div class="grid-wrap">
@@ -697,7 +726,12 @@
 
     fetch('data/rival-teo.json', { cache: 'no-cache' })
         .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
-        .then(function (d) { render(d.games); })
+        .then(function (d) {
+            render(d.games);
+            // The sections grow once the data is in, so a link straight to one (rival.html#matchups) has to land again.
+            var target = document.getElementById(location.hash.slice(1));
+            if (target) target.scrollIntoView({ behavior: 'instant' });
+        })
         .catch(function () {
             document.querySelector('.rv-lede').textContent = 'The rivalry data couldn’t be loaded. Try refreshing the page.';
         });
