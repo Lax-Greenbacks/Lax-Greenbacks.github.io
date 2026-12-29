@@ -255,8 +255,7 @@
             </a>
             <a class="card interest" href="games.html">
                 <h3>Gaming stats</h3>
-                <span class="stat" id="games-stat" hidden></span>
-                <p id="games-text">Hours and achievements across Steam, Xbox, PlayStation and Nintendo.</p>
+                <p>Games and achievements across Steam, Xbox, PlayStation and Nintendo.</p>
                 <span class="platform-marks" aria-hidden="true">
                     <span class="mark mark-steam"></span><span class="mark mark-xbox"></span><span class="mark mark-playstation"></span><span class="mark mark-switch"></span>
                 </span>
@@ -298,38 +297,5 @@
     </div>
 </footer>
 
-<script src="js/games-core.js"></script>
-<script>
-// Live gaming-stats teaser, using the same data and rules as games.html.
-// If anything fails, the card keeps its plain text.
-(function () {
-    var Core = window.GamesCore;
-    if (!Core || !window.fetch) return;
-    function getJSON(url, fallback) {
-        return fetch(url, { cache: 'no-cache' }).then(function (r) {
-            if (!r.ok) throw new Error(url + ': ' + r.status);
-            return r.json();
-        }).catch(function (err) {
-            if (fallback !== undefined) return fallback;
-            throw err;
-        });
-    }
-    Promise.all([
-        getJSON('data/gaming-stats.json'),
-        getJSON('data/manual-games.json', []),
-        getJSON('data/title-aliases.json', {})
-    ]).then(function (data) {
-        var result = Core.combine(data[0].concat(data[1]), data[2]);
-        var hours = Math.round(result.totals.hours);
-        var games = result.games.length;
-        if (!hours || !games) return;
-        var stat = document.getElementById('games-stat');
-        stat.textContent = hours.toLocaleString() + ' hours';
-        stat.hidden = false;
-        document.getElementById('games-text').textContent =
-            'Across ' + games.toLocaleString() + ' games on Steam, Xbox, PlayStation and Nintendo.';
-    }).catch(function () { /* keep the static text */ });
-})();
-</script>
 </body>
 </html>
