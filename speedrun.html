@@ -87,6 +87,19 @@
         .run-about { color: var(--muted); max-width: 40rem; }
         .run-links { display: flex; flex-wrap: wrap; gap: 0.6rem 1.2rem; font-weight: 600; }
 
+        /* Desktop: the video sits beside the run's details, so the whole card fits on one screen and fills the page width.
+           In em, so larger browser text goes back to the stacked card instead of squeezing the details. */
+        @media (min-width: 62.5em) {
+            .runs { max-width: none; }
+            .run { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); }
+            .run-video { height: 100%; min-height: 100%; }
+            .run-body { display: flex; flex-direction: column; justify-content: center; }
+            .run-head { flex-wrap: nowrap; gap: 0.5rem 1rem; }
+            .run-time { flex: none; }
+            .run-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem; }
+            .run-stats li { padding: 0.5rem 0.9rem; }
+            .run-links { gap: 0.3rem 1.2rem; }
+        }
         @media (max-width: 640px) {
             .run-time { text-align: left; }
             /* Two facts per row instead of a column of four */
