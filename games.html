@@ -340,6 +340,18 @@
         }
         .stat .label .picon { color: var(--charcoal); }
 
+        /* Phones: the platforms are small tiles, four per row (mark, name, hours, games), so the list starts much higher up.
+           In em, so larger browser text goes back to two per row. */
+        @media (min-width: 22.5em) and (max-width: 599px) {
+            .totals { gap: 8px 6px; }
+            .totals .stat:not(.stat-main) { flex-basis: calc(25% - 6px); display: flex; flex-direction: column; padding: 9px 2px 8px; }
+            .totals .stat:not(.stat-main) .label { order: -1; font-size: 12px; }
+            .totals .stat:not(.stat-main) .platform { flex-direction: column; gap: 3px; }
+            .totals .stat:not(.stat-main) .picon { height: 14px; }
+            .totals .stat:not(.stat-main) .value { font-size: 17px; }
+            .totals .stat .count { margin: 0; font-size: 12px; }
+        }
+
         /* Platform filter: a row of chips (checkboxes, so several platforms can be picked) with each platform's mark */
         .platform-filter {
             border: 0;
