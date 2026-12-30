@@ -506,14 +506,6 @@
             font-variant-numeric: tabular-nums;
         }
 
-        .empty {
-            color: var(--muted);
-            text-align: center;
-            font-size: 18px;
-            font-style: italic;
-            margin: 32px 16px;
-        }
-
         .show-all { text-align: center; margin: 16px 0 0; }
         .show-all .btn { font: inherit; font-weight: 700; cursor: pointer; }
 
@@ -591,7 +583,10 @@
 
     <ul id="games" class="games"></ul>
     <p id="games-more" class="show-all" hidden><button type="button" class="btn btn--ghost"></button></p>
-    <p id="games-empty" class="empty" hidden>No games match that search.</p>
+    <div id="games-empty" class="no-results" hidden>
+        <p>No games match that search.</p>
+        <button type="button" class="btn btn--ghost">Clear search and filters</button>
+    </div>
 
     <p class="footnote">Games under 2 hours (all platforms added together) aren't counted.
         A game played on more than one platform is one row with the hours added up; open it to see each platform.
@@ -1082,6 +1077,12 @@
             e.target.closest('.chip').scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'instant' });
         });
         els.sort.addEventListener('change', update);
+        els.empty.querySelector('button').addEventListener('click', function () {
+            els.search.value = '';
+            Array.prototype.forEach.call(els.platform.querySelectorAll('input'), function (i) { i.checked = i === allBox; });
+            update();
+            els.search.focus();
+        });
         els.more.addEventListener('click', function (e) {
             if (e.target !== els.more.firstChild) return;
             var next = firstCut;

@@ -287,6 +287,11 @@ main { padding: 2.5rem 0 3rem; }
     color: var(--charcoal);
 }
 
+/* A search or filter with no matches (Games, Anime, Melee): one line and a button that clears everything */
+.no-results { text-align: center; color: var(--muted); margin: 2rem 1rem; }
+.no-results p { margin: 0 0 0.9rem; }
+.no-results .btn { font: inherit; font-weight: 700; cursor: pointer; }
+
 /* ---------- Footer ---------- */
 .site-footer {
     border-top: 1px solid var(--line);

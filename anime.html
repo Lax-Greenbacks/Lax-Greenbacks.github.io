@@ -153,7 +153,7 @@
         }
         @media (max-width: 359px) { .anime { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
-        .empty, .notice { color: var(--muted); }
+        .notice { color: var(--muted); }
         .source { font-size: 13px; color: var(--muted); margin-top: 2rem; }
     </style>
 </head>
@@ -203,7 +203,10 @@
 
     <p id="notice" class="notice" hidden></p>
     <ul id="anime" class="anime"></ul>
-    <p id="anime-empty" class="empty" hidden>Nothing matches that search.</p>
+    <div id="anime-empty" class="no-results" hidden>
+        <p>Nothing matches that search.</p>
+        <button type="button" class="btn btn--ghost">Clear search and filters</button>
+    </div>
 
     <p class="source">From my <a href="https://myanimelist.net/animelist/LaxGreenbacks?status=2">MyAnimeList</a>. Cover art from MyAnimeList.</p>
 </main>
@@ -302,6 +305,12 @@
 
     els.search.addEventListener('input', update);
     els.sort.addEventListener('change', update);
+    els.empty.querySelector('button').addEventListener('click', function () {
+        els.search.value = '';
+        document.querySelector('input[name="type"][value=""]').checked = true;
+        update();
+        els.search.focus();
+    });
     document.querySelectorAll('input[name="type"]').forEach(function (r) { r.addEventListener('change', update); });
 })();
 </script>

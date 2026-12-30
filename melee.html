@@ -136,7 +136,6 @@
         }
         .record-bar span { display: block; height: 100%; width: 0; background: var(--accent); border-radius: 999px 0 0 999px; transition: width 0.3s ease; }
         @media (prefers-reduced-motion: reduce) { .record-bar span { transition: none; } }
-        .search-empty { font-style: italic; color: var(--muted); text-align: center; margin: 2rem 1rem; }
 
         .table-card { overflow-x: auto; }
         .table-card:has(#melee[hidden]) { display: none; }
@@ -432,7 +431,10 @@
 </tbody>
 </table>
 </div>
-<p id="melee-empty" class="search-empty" hidden>No sets match that search.</p>
+<div id="melee-empty" class="no-results" hidden>
+    <p>No sets match that search.</p>
+    <button type="button" class="btn btn--ghost">Clear search and filters</button>
+</div>
 
 <p class="credit">Character portraits: Super Smash Bros. Melee character select portraits, ripped by Random Talking Bush,
     from <a href="https://www.spriters-resource.com/">The Spriters Resource</a>. Super Smash Bros. Melee &copy; Nintendo / HAL Laboratory.</p>
@@ -755,6 +757,11 @@
     if (sort.value === 'new') reorder();
 
     input.addEventListener('input', update);
+    empty.querySelector('button').addEventListener('click', function () {
+        input.value = '';
+        choose(0); // "All characters"; also updates the list
+        input.focus();
+    });
     update();
 })();
 </script>
