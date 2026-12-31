@@ -203,7 +203,10 @@
         .res { display: inline-block; min-width: 2.2rem; text-align: center; font-weight: 700; font-size: 12px; padding: 2px 6px; border-radius: 999px; }
         .res-w { background: #ccefeb; color: #0b5953; }
         .res-l { background: #fde3d3; color: #9a3a08; }
-        table.recent .ch { display: inline-flex; align-items: center; line-height: 1.2; }
+        /* Dark mode: deep tints with light text (9:1 or better), like the Win / Loss badges on the Melee page */
+        :root[data-theme="dark"] .res-w { background: #123b37; color: #7ff0e0; }
+        :root[data-theme="dark"] .res-l { background: #4a2412; color: #ffc7a3; }
+        table.recent .ch { display: inline-flex; align-items: center; vertical-align: middle; line-height: 1.2; }
         table.recent .ch img { flex: none; }
         table.recent .date { white-space: nowrap; }
         /* Phones: year and stock count drop under the date and the Won/Lost pill, names wrap beside their portrait */
