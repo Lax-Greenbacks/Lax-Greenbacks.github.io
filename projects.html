@@ -92,6 +92,13 @@
             }
         }
 
+        /* Desktop: a write-up's facts on the left, its picture on the right (stacked on tablets and phones) */
+        .story-split > .figure { max-width: 42rem; }
+        @media (min-width: 860px) {
+            .story-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2rem; align-items: center; margin-bottom: 1.5rem; }
+            .story-split .facts, .story-split .figure { margin: 0; }
+        }
+
         .gallery {
             display: grid;
             gap: 0.6rem;
@@ -100,6 +107,8 @@
             margin: 1rem 0 1.5rem;
             padding: 0;
         }
+        /* Ten scenes: two even rows of five from tablets up */
+        @media (min-width: 641px) { .gallery { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
         .gallery a { display: block; border-radius: 6px; }
         .gallery img {
             display: block;
@@ -250,22 +259,23 @@
 </article>
 
 <article class="card story" id="frog-game" aria-labelledby="frog-title">
-    <div class="story-text">
-        <p class="eyebrow">Browser game · June 2023</p>
-        <h2 id="frog-title">Frog Game</h2>
-        <ul class="facts">
-            <li>Text-based puzzle game, made in HTML and JavaScript for this site.</li>
-            <li>Based on the fable of the Scorpion and the Frog.</li>
-            <li>Type commands to solve each scene before the timer runs out; scenes change with your input.</li>
-            <li><a href="froggame.html">Play Frog Game</a>.</li>
-        </ul>
-
+    <div class="story-split">
+        <div class="story-text">
+            <p class="eyebrow">Browser game · June 2023</p>
+            <h2 id="frog-title">Frog Game</h2>
+            <ul class="facts">
+                <li>Text-based puzzle game, made in HTML and JavaScript for this site.</li>
+                <li>Based on the fable of the Scorpion and the Frog.</li>
+                <li>Type commands to solve each scene before the timer runs out; scenes change with your input.</li>
+                <li><a href="froggame.html">Play Frog Game</a>.</li>
+            </ul>
+        </div>
         <figure class="figure">
             <img src="startscreen.webp" width="2100" height="1500" alt="Frog Game initial screen" loading="lazy">
             <figcaption>Initial screen</figcaption>
         </figure>
-        <p>Scenes (tap one for full size):</p>
     </div>
+    <p>Scenes (tap one for full size):</p>
 
     <ul class="gallery" aria-label="Frog Game scenes">
         <li><a href="scene1.webp"><img src="scene1.webp" width="2100" height="1500" alt="Scene 1" loading="lazy"></a></li>
