@@ -177,6 +177,11 @@
         .scale { display: flex; align-items: center; gap: 8px; margin-top: 12px; font-size: 12px; color: var(--muted); }
         .scale span:not(.ramp) { white-space: nowrap; }
         .scale .ramp { flex: 0 1 160px; height: 10px; border-radius: 4px; background: linear-gradient(90deg, var(--mu-teo), var(--mu-even) 50%, var(--mu-me)); }
+        /* Wider screens: the grid fills the card, with Teo's columns all the same width (at least 64px each, then it scrolls) */
+        @media (min-width: 600px) {
+            table.mu { width: 100%; min-width: calc(10rem + 3px + var(--cols, 5) * 67px); table-layout: fixed; }
+            table.mu thead tr > :first-child { width: 10rem; }
+        }
         /* Phones: smaller cells and two-line names, so all of Teo's columns fit without scrolling sideways */
         @media (max-width: 560px) {
             table.mu { border-spacing: 2px; font-size: 12px; }
@@ -707,6 +712,7 @@
             return 'rgb(' + c.join(',') + ')';
         }
         var table = document.getElementById('mu');
+        table.style.setProperty('--cols', his.length);
         // Long one-word names may split in two on phones (soft hyphen: invisible unless used)
         var SPLIT = { Ganondorf: 'Ganon\u00addorf', Jigglypuff: 'Jiggly\u00adpuff' };
         function label(c) { return SPLIT[c] || c; }
