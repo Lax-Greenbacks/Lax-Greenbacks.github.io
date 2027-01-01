@@ -316,6 +316,12 @@ main { padding: 2.5rem 0 3rem; }
     padding: 0;
 }
 .site-footer p { margin: 0; }
+/* Phones and touch screens: each footer link can be tapped in a 40px tall area, not just on the 20px of text.
+   The negative margin keeps the footer looking the same; the wider row gap keeps the two rows' areas apart. */
+@media (max-width: 640px), (pointer: coarse) {
+    .site-footer a { display: inline-block; padding: 10px 4px; margin: -10px -4px; }
+    .site-footer .wrap { row-gap: 1.25rem; }
+}
 
 /* Project cards (homepage "Featured projects" and the Projects page) rise a little on hover or keyboard focus,
    like the homepage interest cards. Hover only on devices that really hover (no stuck lift after a tap on phones);
