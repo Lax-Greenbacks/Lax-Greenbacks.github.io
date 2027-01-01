@@ -405,6 +405,12 @@
         @media (prefers-reduced-motion: reduce) {
             .chip > span { transition: none; }
         }
+        /* Small laptops and landscape tablets: slightly tighter chips, so all the platforms stay on one row
+           instead of Wii U dropping to a row of its own. */
+        @media (min-width: 641px) and (max-width: 1060px) {
+            .chips { gap: 6px; }
+            .chip > span { gap: 5px; padding: 6px 9px; }
+        }
         /* Phones: the platforms are one row you swipe sideways (they took four rows). It runs to the screen edges, so a chip
            is cut off at the side to show there are more. The padding leaves room for the focus ring. */
         @media (max-width: 640px) {
