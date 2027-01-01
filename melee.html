@@ -151,6 +151,18 @@
         #melee tbody tr:nth-child(even) { background: var(--row-alt); }
         #melee tbody tr:hover { background: var(--surface-2); }
         #melee tbody tr:last-child td { border-bottom: 0; }
+        /* A heading row where each year starts, with the record for the sets shown from that year. */
+        #melee tbody tr.melee-year, #melee tbody tr.melee-year:hover { background: var(--surface-2); }
+        #melee tbody tr.melee-year th {
+            position: static;
+            background: none;
+            color: var(--ink);
+            font-size: 0.95rem;
+            letter-spacing: normal;
+            text-transform: none;
+            padding-top: 0.75rem;
+        }
+        .melee-year span { margin-left: 0.6rem; font-weight: 400; color: var(--muted); }
         /* in rem, so dates can wrap again when the browser's text size is turned up */
         @media (min-width: 43.75rem) { #melee td:nth-child(4) { white-space: nowrap; } }
 
@@ -252,6 +264,16 @@
             #melee td:nth-child(5) { grid-area: res; justify-self: end; }
             #melee td:nth-child(3), #melee td:nth-child(4) { font-size: 0.88rem; color: var(--muted); }
             #melee .char { margin: 1px 12px 1px 0; }
+            /* Phones: the year is a plain heading between the cards, not a card of its own. */
+            #melee tbody tr.melee-year, #melee tbody tr.melee-year:hover {
+                display: block;
+                margin: 0 0 0.5rem;
+                padding: 0;
+                background: none;
+                border: 0;
+                box-shadow: none;
+            }
+            #melee tbody tr.melee-year th { display: block; border: 0; padding: 0.5rem 0.2rem 0; font-size: 1.05rem; }
             /* The field names ("Opponent", "Date"...) are still read out by screen readers, just not shown. */
             #melee td::before {
                 content: attr(data-label) ": ";
@@ -744,6 +766,43 @@
         recordBar.firstChild.style.width = (shown ? wins / shown * 100 : 0) + '%';
         empty.hidden = shown !== 0;
         table.hidden = shown === 0;
+        placeYears();
+    }
+
+    // ---------- Year headings ----------
+    // Rebuilt after every search, pick or sort: one before the first set shown from each year.
+    var yearRows = [];
+    function placeYears() {
+        yearRows.forEach(function (r) { tbody.removeChild(r); });
+        yearRows = [];
+        var totals = {};
+        rows.forEach(function (row) {
+            if (row.hidden) return;
+            var year = row.querySelector('time').dateTime.slice(0, 4);
+            var t = totals[year] || (totals[year] = { shown: 0, wins: 0 });
+            t.shown++;
+            if (row.dataset.win === '1') t.wins++;
+        });
+        var previous = null;
+        Array.prototype.slice.call(tbody.rows).forEach(function (row) {
+            if (row.hidden) return;
+            var year = row.querySelector('time').dateTime.slice(0, 4);
+            if (year === previous) return;
+            previous = year;
+            var t = totals[year];
+            var heading = document.createElement('tr');
+            heading.className = 'melee-year';
+            var th = document.createElement('th');
+            th.colSpan = 5;
+            th.scope = 'colgroup';
+            th.textContent = year;
+            var record = document.createElement('span');
+            record.textContent = t.shown + (t.shown === 1 ? ' set' : ' sets') + ' \u00b7 ' + t.wins + '-' + (t.shown - t.wins);
+            th.appendChild(record);
+            heading.appendChild(th);
+            tbody.insertBefore(heading, row);
+            yearRows.push(heading);
+        });
     }
 
     // ---------- Sorting ----------
@@ -751,6 +810,7 @@
     var sort = document.getElementById('melee-sort');
     function reorder() {
         (sort.value === 'new' ? rows.slice().reverse() : rows).forEach(function (row) { tbody.appendChild(row); });
+        placeYears();
     }
     sort.addEventListener('change', reorder);
     // The browser may bring back an earlier pick when returning to the page.
